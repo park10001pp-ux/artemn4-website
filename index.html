@@ -1,0 +1,244 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>ARTEMN4 — Official</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #090909;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  padding: 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #252525;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+nav a {
+  color: #aaa;
+  text-decoration: none;
+  font-size: 13px;
+  margin-left: 12px;
+}
+
+.hero {
+  padding: 100px 20px;
+  text-align: center;
+  background: radial-gradient(circle, #292929, #090909 70%);
+}
+
+.hero p {
+  color: #aaa;
+  letter-spacing: 5px;
+  font-size: 12px;
+}
+
+.hero h1 {
+  font-size: clamp(45px, 12vw, 85px);
+  margin: 20px 0;
+  letter-spacing: 5px;
+}
+
+.hero button {
+  background: white;
+  color: black;
+  border: none;
+  padding: 14px 28px;
+  border-radius: 30px;
+  font-weight: bold;
+  margin-top: 20px;
+}
+
+section {
+  padding: 55px 20px;
+  max-width: 850px;
+  margin: auto;
+}
+
+h2 {
+  font-size: 27px;
+  margin-bottom: 25px;
+}
+
+.card {
+  background: #171717;
+  border: 1px solid #292929;
+  border-radius: 15px;
+  padding: 20px;
+  margin-bottom: 15px;
+}
+
+.muted {
+  color: #999;
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+.track {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+button {
+  cursor: pointer;
+}
+
+.small-btn {
+  background: white;
+  color: black;
+  border: none;
+  padding: 10px 17px;
+  border-radius: 20px;
+  font-weight: bold;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.links a {
+  color: white;
+  background: #202020;
+  border: 1px solid #333;
+  padding: 13px 18px;
+  border-radius: 25px;
+  text-decoration: none;
+}
+
+.release {
+  border: 1px solid #444;
+  background: linear-gradient(135deg,#242424,#101010);
+}
+
+footer {
+  text-align: center;
+  padding: 35px;
+  color: #777;
+  border-top: 1px solid #252525;
+  font-size: 13px;
+}
+
+#karaoke {
+  line-height: 2.2;
+  color: #777;
+  text-align: center;
+  font-size: 18px;
+  margin: 20px 0;
+}
+
+#karaoke .active {
+  color: white;
+  font-weight: bold;
+}
+
+@media(max-width:500px) {
+  nav a { font-size: 11px; margin-left: 6px; }
+  header { padding: 17px 12px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">ARTEMN4</div>
+  <nav>
+    <a href="#music">Музыка</a>
+    <a href="#about">Обо мне</a>
+    <a href="#social">Ссылки</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <p>OFFICIAL ARTIST WEBSITE</p>
+  <h1>ARTEMN4</h1>
+  <p>MUSIC • TRAP • HIP-HOP</p>
+  <button onclick="document.getElementById('music').scrollIntoView({behavior:'smooth'})">
+    МОЯ МУЗЫКА ↓
+  </button>
+</div>
+
+<section id="music">
+  <h2>Дискография</h2>
+
+  <div class="card track">
+    <div>
+      <b>Мои треки</b>
+      <p class="muted">Здесь появятся все мои релизы</p>
+    </div>
+    <span>🎵</span>
+  </div>
+
+  <div class="card">
+    <b>Караоке</b>
+    <p class="muted">Скоро здесь можно будет слушать песни и следить за текстом</p>
+    <div id="karaoke">Выбери песню</div>
+  </div>
+</section>
+
+<section id="upcoming">
+  <h2>Скоро</h2>
+
+  <div class="card release">
+    <p class="muted">UPCOMING RELEASE</p>
+    <h3>Новый релиз</h3>
+    <p class="muted">Дата выхода будет объявлена позже</p>
+    <br>
+    <button class="small-btn" onclick="alert('Ссылка на Pre-save скоро появится!')">
+      PRE-SAVE
+    </button>
+  </div>
+</section>
+
+<section id="about">
+  <h2>Обо мне</h2>
+  <div class="card">
+    <h3>ARTEMN4</h3>
+    <p class="muted">
+      Музыкант и битмейкер. Создаю музыку,
+      экспериментирую со звучанием и развиваюсь
+      в музыкальной индустрии.
+    </p>
+  </div>
+</section>
+
+<section id="social">
+  <h2>Мои площадки</h2>
+  <div class="links">
+    <a href="https://t.me/artemn4">Telegram</a>
+    <a href="https://vk.com/artemn4">VK</a>
+    <a href="https://www.tiktok.com/@artemn4official">TikTok</a>
+    <a href="https://youtube.com/">YouTube</a>
+  </div>
+</section>
+
+<footer>
+  © 2026 ARTEMN4. ALL RIGHTS RESERVED.
+</footer>
+
+</body>
+</html>
