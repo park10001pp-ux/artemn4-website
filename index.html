@@ -5,9 +5,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090909">
-<title>ARTEMN4 — Official</title>
+<title>ARTEMN4 — Official Website</title>
 
 <style>
+:root {
+  --accent: #b7a0ff;
+  --accent-rgb: 183,160,255;
+  --bg: #090909;
+  --card: #151515;
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -15,9 +22,10 @@
 }
 
 body {
-  background: #090909;
+  background: var(--bg);
   color: white;
   font-family: Arial, sans-serif;
+  transition: background .8s, --accent .8s;
 }
 
 header {
@@ -26,6 +34,11 @@ header {
   justify-content: space-between;
   align-items: center;
   border-bottom: 1px solid #252525;
+  position: sticky;
+  top: 0;
+  background: rgba(9,9,9,.92);
+  backdrop-filter: blur(15px);
+  z-index: 10;
 }
 
 .logo {
@@ -42,9 +55,12 @@ nav a {
 }
 
 .hero {
-  padding: 100px 20px;
+  padding: 110px 20px;
   text-align: center;
-  background: radial-gradient(circle, #292929, #090909 70%);
+  background:
+    radial-gradient(circle,
+    rgba(var(--accent-rgb),.24),
+    transparent 70%);
 }
 
 .hero p {
@@ -54,64 +70,77 @@ nav a {
 }
 
 .hero h1 {
-  font-size: clamp(45px, 12vw, 85px);
-  margin: 20px 0;
+  font-size: clamp(45px,12vw,90px);
+  margin: 22px 0;
   letter-spacing: 5px;
-}
-
-.hero button {
-  background: white;
-  color: black;
-  border: none;
-  padding: 14px 28px;
-  border-radius: 30px;
-  font-weight: bold;
-  margin-top: 20px;
-}
-
-section {
-  padding: 55px 20px;
-  max-width: 850px;
-  margin: auto;
-}
-
-h2 {
-  font-size: 27px;
-  margin-bottom: 25px;
-}
-
-.card {
-  background: #171717;
-  border: 1px solid #292929;
-  border-radius: 15px;
-  padding: 20px;
-  margin-bottom: 15px;
-}
-
-.muted {
-  color: #999;
-  font-size: 14px;
-  margin-top: 8px;
-}
-
-.track {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
+  text-shadow: 0 0 40px rgba(var(--accent-rgb),.35);
 }
 
 button {
   cursor: pointer;
 }
 
-.small-btn {
-  background: white;
+.main-btn {
+  background: var(--accent);
   color: black;
   border: none;
-  padding: 10px 17px;
-  border-radius: 20px;
+  padding: 15px 28px;
+  border-radius: 30px;
   font-weight: bold;
+  margin-top: 25px;
+}
+
+section {
+  padding: 60px 20px;
+  max-width: 900px;
+  margin: auto;
+}
+
+h2 {
+  font-size: 28px;
+  margin-bottom: 25px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid #292929;
+  border-radius: 17px;
+  padding: 20px;
+  margin-bottom: 16px;
+}
+
+.muted {
+  color: #999;
+  font-size: 14px;
+  margin-top: 9px;
+}
+
+.release {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.cover {
+  width: 115px;
+  height: 115px;
+  object-fit: cover;
+  border-radius: 12px;
+  background: #252525;
+}
+
+.track-info {
+  flex: 1;
+}
+
+.small-btn {
+  background: var(--accent);
+  color: black;
+  border: none;
+  padding: 11px 18px;
+  border-radius: 25px;
+  font-weight: bold;
+  margin-top: 15px;
 }
 
 .links {
@@ -124,13 +153,41 @@ button {
   color: white;
   background: #202020;
   border: 1px solid #333;
-  padding: 13px 18px;
+  padding: 14px 19px;
   border-radius: 25px;
   text-decoration: none;
 }
 
-.release {
-  border: 1px solid #444;
+.links a:hover {
+  border-color: var(--accent);
+}
+
+#player {
+  width: 100%;
+  margin-top: 20px;
+  accent-color: var(--accent);
+}
+
+#karaoke {
+  text-align: center;
+  line-height: 2.2;
+  margin: 25px 0;
+  color: #777;
+  font-size: 17px;
+}
+
+.lyric-line.active {
+  color: var(--accent);
+  font-weight: bold;
+  text-shadow: 0 0 15px rgba(var(--accent-rgb),.4);
+}
+
+.lyric-line {
+  transition: color .2s;
+}
+
+.upcoming {
+  border-color: rgba(var(--accent-rgb),.5);
   background: linear-gradient(135deg,#242424,#101010);
 }
 
@@ -142,22 +199,11 @@ footer {
   font-size: 13px;
 }
 
-#karaoke {
-  line-height: 2.2;
-  color: #777;
-  text-align: center;
-  font-size: 18px;
-  margin: 20px 0;
-}
-
-#karaoke .active {
-  color: white;
-  font-weight: bold;
-}
-
 @media(max-width:500px) {
-  nav a { font-size: 11px; margin-left: 6px; }
   header { padding: 17px 12px; }
+  nav a { font-size: 11px; margin-left: 6px; }
+  .release { gap: 13px; }
+  .cover { width: 90px; height: 90px; }
 }
 </style>
 </head>
@@ -168,8 +214,8 @@ footer {
   <div class="logo">ARTEMN4</div>
   <nav>
     <a href="#music">Музыка</a>
+    <a href="#upcoming">Релизы</a>
     <a href="#about">Обо мне</a>
-    <a href="#social">Ссылки</a>
   </nav>
 </header>
 
@@ -177,41 +223,27 @@ footer {
   <p>OFFICIAL ARTIST WEBSITE</p>
   <h1>ARTEMN4</h1>
   <p>MUSIC • TRAP • HIP-HOP</p>
-  <button onclick="document.getElementById('music').scrollIntoView({behavior:'smooth'})">
-    МОЯ МУЗЫКА ↓
+  <button class="main-btn"
+  onclick="document.getElementById('music').scrollIntoView({behavior:'smooth'})">
+    СЛУШАТЬ МУЗЫКУ ↓
   </button>
 </div>
 
 <section id="music">
   <h2>Дискография</h2>
-
-  <div class="card track">
-    <div>
-      <b>Мои треки</b>
-      <p class="muted">Здесь появятся все мои релизы</p>
-    </div>
-    <span>🎵</span>
-  </div>
+  <div id="tracks"></div>
 
   <div class="card">
-    <b>Караоке</b>
-    <p class="muted">Скоро здесь можно будет слушать песни и следить за текстом</p>
-    <div id="karaoke">Выбери песню</div>
+    <h3 id="nowPlaying">Выбери трек</h3>
+    <p class="muted">ARTEMN4 PLAYER</p>
+    <audio id="player" controls></audio>
+    <div id="karaoke">Текст песни появится здесь</div>
   </div>
 </section>
 
 <section id="upcoming">
-  <h2>Скоро</h2>
-
-  <div class="card release">
-    <p class="muted">UPCOMING RELEASE</p>
-    <h3>Новый релиз</h3>
-    <p class="muted">Дата выхода будет объявлена позже</p>
-    <br>
-    <button class="small-btn" onclick="alert('Ссылка на Pre-save скоро появится!')">
-      PRE-SAVE
-    </button>
-  </div>
+  <h2>Следующие релизы</h2>
+  <div id="upcomingList"></div>
 </section>
 
 <section id="about">
@@ -219,9 +251,9 @@ footer {
   <div class="card">
     <h3>ARTEMN4</h3>
     <p class="muted">
-      Музыкант и битмейкер. Создаю музыку,
-      экспериментирую со звучанием и развиваюсь
-      в музыкальной индустрии.
+      Музыкант и битмейкер из Кирова.
+      Создаю музыку, экспериментирую
+      со звучанием и развиваюсь в музыкальной индустрии.
     </p>
   </div>
 </section>
@@ -229,16 +261,289 @@ footer {
 <section id="social">
   <h2>Мои площадки</h2>
   <div class="links">
-    <a href="https://t.me/artemn4">Telegram</a>
-    <a href="https://vk.com/artemn4">VK</a>
-    <a href="https://www.tiktok.com/@artemn4official">TikTok</a>
-    <a href="https://youtube.com/">YouTube</a>
+    <a href="https://t.me/artemn4" target="_blank">Telegram</a>
+    <a href="https://vk.com/artemn4" target="_blank">VK</a>
+    <a href="https://www.tiktok.com/@artemn4official" target="_blank">TikTok</a>
+    <a href="https://youtube.com/" target="_blank">YouTube</a>
   </div>
 </section>
 
 <footer>
   © 2026 ARTEMN4. ALL RIGHTS RESERVED.
 </footer>
+
+<script>
+
+// =================================
+// НАСТРОЙКА РЕЛИЗОВ
+// =================================
+
+const tracks = [
+
+  // Пример будущего релиза:
+  {
+    name: "Название трека",
+    date: "2027-01-15",
+    cover: "cover.jpg",
+    audio: "",
+    color: "#b7a0ff",
+    presave: "https://example.com",
+    platforms: {
+      "Яндекс Музыка": "",
+      "VK Музыка": "",
+      "Spotify": "",
+      "Apple Music": ""
+    },
+    lyrics: [
+      {time: 0, text: "Первая строка песни"},
+      {time: 5, text: "Вторая строка песни"},
+      {time: 10, text: "Третья строка песни"}
+    ]
+  }
+
+];
+
+// =================================
+// АВТОМАТИЧЕСКАЯ ТЕМА
+// =================================
+
+function updateTheme() {
+  const today = new Date();
+  today.setHours(0,0,0,0);
+
+  const released = tracks
+    .filter(t => new Date(t.date + "T00:00:00") <= today)
+    .sort((a,b) => b.date.localeCompare(a.date));
+
+  const latest = released[0];
+
+  const color = latest ? latest.color : "#b7a0ff";
+
+  document.documentElement.style.setProperty(
+    "--accent", color
+  );
+
+  const rgb = hexToRgb(color);
+
+  document.documentElement.style.setProperty(
+    "--accent-rgb",
+    `${rgb.r},${rgb.g},${rgb.b}`
+  );
+
+  document.querySelector('meta[name="theme-color"]')
+    .setAttribute("content", "#090909");
+}
+
+function hexToRgb(hex) {
+  const value = hex.replace("#","");
+  const number = parseInt(value,16);
+
+  return {
+    r: (number >> 16) & 255,
+    g: (number >> 8) & 255,
+    b: number & 255
+  };
+}
+
+// =================================
+// ОТОБРАЖЕНИЕ МУЗЫКИ
+// =================================
+
+const tracksContainer = document.getElementById("tracks");
+const upcomingContainer = document.getElementById("upcomingList");
+const player = document.getElementById("player");
+
+function formatDate(date) {
+  return new Date(date + "T00:00:00")
+    .toLocaleDateString("ru-RU", {
+      day: "numeric",
+      month: "long",
+      year: "numeric"
+    });
+}
+
+function render() {
+  const today = new Date();
+  today.setHours(0,0,0,0);
+
+  tracksContainer.innerHTML = "";
+  upcomingContainer.innerHTML = "";
+
+  tracks
+    .filter(t => new Date(t.date + "T00:00:00") <= today)
+    .sort((a,b) => b.date.localeCompare(a.date))
+    .forEach((t,index) => {
+
+      const card = document.createElement("div");
+      card.className = "card release";
+
+      const img = document.createElement("img");
+      img.className = "cover";
+      img.src = t.cover;
+      img.alt = t.name;
+
+      const info = document.createElement("div");
+      info.className = "track-info";
+
+      const title = document.createElement("h3");
+      title.textContent = t.name;
+
+      const date = document.createElement("p");
+      date.className = "muted";
+      date.textContent = formatDate(t.date);
+
+      const button = document.createElement("button");
+      button.className = "small-btn";
+      button.textContent = "СЛУШАТЬ";
+      button.onclick = () => playTrack(t);
+
+      info.append(title,date,button);
+      card.append(img,info);
+
+      const platformLinks = document.createElement("div");
+      platformLinks.className = "links";
+      platformLinks.style.marginTop = "15px";
+
+      Object.entries(t.platforms || {}).forEach(([name,url]) => {
+        if (!url) return;
+
+        const a = document.createElement("a");
+        a.href = url;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.textContent = name;
+        platformLinks.append(a);
+      });
+
+      card.append(platformLinks);
+      tracksContainer.append(card);
+    });
+
+  tracks
+    .filter(t => new Date(t.date + "T00:00:00") > today)
+    .sort((a,b) => a.date.localeCompare(b.date))
+    .forEach(t => {
+
+      const card = document.createElement("div");
+      card.className = "card upcoming release";
+
+      const img = document.createElement("img");
+      img.className = "cover";
+      img.src = t.cover;
+      img.alt = t.name;
+
+      const info = document.createElement("div");
+      info.className = "track-info";
+
+      const label = document.createElement("p");
+      label.className = "muted";
+      label.textContent = "UPCOMING RELEASE";
+
+      const title = document.createElement("h3");
+      title.textContent = t.name;
+
+      const date = document.createElement("p");
+      date.className = "muted";
+      date.textContent = formatDate(t.date);
+
+      info.append(label,title,date);
+
+      if (t.presave) {
+        const button = document.createElement("button");
+        button.className = "small-btn";
+        button.textContent = "PRE-SAVE";
+        button.onclick = () => window.open(t.presave,"_blank");
+        info.append(button);
+      }
+
+      card.append(img,info);
+      upcomingContainer.append(card);
+    });
+
+  if (!tracks.length) {
+    tracksContainer.textContent = "Скоро здесь появятся мои треки.";
+    upcomingContainer.textContent = "Новые релизы скоро появятся.";
+  }
+}
+
+// =================================
+// МУЗЫКАЛЬНЫЙ ПЛЕЕР И КАРАОКЕ
+// =================================
+
+let currentTrack = null;
+
+function playTrack(track) {
+  if (!track.audio) {
+    alert("Сначала добавь аудиофайл этого трека.");
+    return;
+  }
+
+  currentTrack = track;
+  player.src = track.audio;
+
+  document.getElementById("nowPlaying").textContent =
+    track.name;
+
+  player.play();
+
+  renderLyrics();
+}
+
+function renderLyrics() {
+  const box = document.getElementById("karaoke");
+  box.innerHTML = "";
+
+  if (!currentTrack || !currentTrack.lyrics.length) {
+    box.textContent = "Текст песни пока не добавлен.";
+    return;
+  }
+
+  currentTrack.lyrics.forEach((line,index) => {
+    const div = document.createElement("div");
+    div.className = "lyric-line";
+    div.textContent = line.text;
+    div.id = "line-" + index;
+    box.append(div);
+  });
+}
+
+player.addEventListener("timeupdate", () => {
+  if (!currentTrack) return;
+
+  const lyrics = currentTrack.lyrics;
+  let active = -1;
+
+  lyrics.forEach((line,index) => {
+    if (player.currentTime >= line.time) {
+      active = index;
+    }
+  });
+
+  lyrics.forEach((line,index) => {
+    const element = document.getElementById("line-" + index);
+    if (!element) return;
+
+    element.classList.toggle("active",index === active);
+  });
+
+  const activeLine = document.getElementById("line-" + active);
+
+  if (activeLine) {
+    activeLine.scrollIntoView({
+      behavior: "smooth",
+      block: "nearest"
+    });
+  }
+});
+
+// =================================
+// ЗАПУСК
+// =================================
+
+updateTheme();
+render();
+
+</script>
 
 </body>
 </html>
