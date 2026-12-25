@@ -10,265 +10,142 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-
 body{
 background:linear-gradient(135deg,#100b19,#09070e 45%,#171024);
-background-attachment:fixed;
-color:#fff;
-font-family:Arial,sans-serif;
-min-height:100vh;
-overflow-x:hidden;
+background-attachment:fixed;color:#fff;font-family:Arial,sans-serif;
+min-height:100vh;overflow-x:hidden;
 }
-
 body::before{
-content:"";
-position:fixed;
-inset:0;
+content:"";position:fixed;inset:0;
 background:radial-gradient(ellipse at 50% 0%,#6e43a51c,transparent 55%);
-pointer-events:none;
-z-index:-1;
+pointer-events:none;z-index:-1;
 }
-
 header{
-padding:25px 7%;
-display:flex;
-justify-content:space-between;
-align-items:center;
-border-bottom:1px solid #392b49;
-background:#0d0915cc;
-backdrop-filter:blur(15px);
-position:relative;
-z-index:10;
+padding:25px 7%;display:flex;justify-content:space-between;
+align-items:center;border-bottom:1px solid #392b49;
+background:#0d0915cc;backdrop-filter:blur(15px);
+position:relative;z-index:10;
 }
-
-.logo{
-font-size:25px;
-font-weight:900;
-letter-spacing:2px;
-text-transform:none;
-animation:logoAppear 1.2s ease both;
-}
-
-nav a{
-color:#aaa;
-text-decoration:none;
-margin-left:20px;
-font-size:13px;
-transition:.3s;
-}
-
+.logo{font-size:25px;font-weight:900;letter-spacing:2px;animation:logoAppear 1.2s ease both}
+nav a{color:#aaa;text-decoration:none;margin-left:20px;font-size:13px;transition:.3s}
 nav a:hover{color:#c3a6ff}
-
 main{max-width:1100px;margin:auto;padding:55px 20px}
-
-.hero{
-text-align:center;
-padding:55px 0 65px;
-}
-
+.hero{text-align:center;padding:55px 0 65px}
 .hero h1{
-font-size:clamp(42px,9vw,85px);
-letter-spacing:5px;
-text-transform:none;
-animation:logoAppear 1.3s ease both;
-text-shadow:0 0 35px #b99aff44;
+font-size:clamp(42px,9vw,85px);letter-spacing:5px;
+animation:logoAppear 1.3s ease both;text-shadow:0 0 35px #b99aff44;
 }
-
-.hero p{
-color:#a99bb8;
-margin-top:15px;
-letter-spacing:3px;
-animation:fadeUp 1.3s ease .2s both;
-}
-
-.section{
-margin-bottom:65px;
-opacity:0;
-transform:translateY(25px);
-transition:opacity .8s ease,transform .8s ease;
-}
-
-.section.visible{
-opacity:1;
-transform:translateY(0);
-}
-
+.hero p{color:#a99bb8;margin-top:15px;letter-spacing:3px;animation:fadeUp 1.3s ease .2s both}
+.section{margin-bottom:65px;opacity:0;transform:translateY(25px);transition:opacity .8s ease,transform .8s ease}
+.section.visible{opacity:1;transform:translateY(0)}
 h2{font-size:25px;margin-bottom:25px}
-
 .album,.track,.release,.about-card{
 background:linear-gradient(135deg,#1b1525,#13101a);
-border:1px solid #392b49;
-border-radius:18px;
-padding:20px;
+border:1px solid #392b49;border-radius:18px;padding:20px;
 transition:border-color .3s,box-shadow .3s,transform .3s;
 }
-
 .album:hover,.track:hover,.release:hover,.about-card:hover{
-border-color:#8060aa;
-box-shadow:0 8px 35px #9b70e51a;
+border-color:#8060aa;box-shadow:0 8px 35px #9b70e51a;
 }
-
 .album-top{display:flex;gap:22px;align-items:center}
-
-.album-cover{
-width:180px;
-height:180px;
-object-fit:cover;
-border-radius:12px;
-box-shadow:0 8px 25px #0007;
-}
-
+.album-cover{width:180px;height:180px;object-fit:cover;border-radius:12px;box-shadow:0 8px 25px #0007}
 .album-info h3{font-size:27px;margin-bottom:10px}
-
 .muted{color:#a99bb8;font-size:14px}
-
 button{
-background:#b99aff;
-color:#100b18;
-border:0;
-padding:12px 19px;
-border-radius:9px;
-font-weight:bold;
-cursor:pointer;
-margin-top:17px;
-transition:.25s;
+background:#b99aff;color:#100b18;border:0;padding:12px 19px;
+border-radius:9px;font-weight:bold;cursor:pointer;margin-top:17px;transition:.25s;
 }
-
-button:hover{
-background:#d1bdff;
-transform:translateY(-2px);
-box-shadow:0 5px 20px #b99aff55;
-}
-
+button:hover{background:#d1bdff;transform:translateY(-2px);box-shadow:0 5px 20px #b99aff55}
 .album-tracks{display:none;margin-top:25px}
 .album-tracks.open{display:block}
-
 .track-list{display:grid;gap:12px;margin-top:20px}
-
 .track{display:flex;align-items:center;gap:15px}
-
-.track img{
-width:76px;
-height:76px;
-object-fit:cover;
-border-radius:9px;
-}
-
+.track img{width:76px;height:76px;object-fit:cover;border-radius:9px}
 .track-info{flex:1;min-width:0}
 .track-info h3{font-size:16px;margin-bottom:6px}
 .track button{margin:0;padding:10px 15px}
-
+.track-actions{display:flex;align-items:center;gap:8px}
+.lyrics-button{
+width:40px;height:40px;padding:0;margin:0;
+background:#302143;color:#d0b6ff;border:1px solid #624b7c;
+font-size:17px;flex-shrink:0;
+}
+.lyrics-button:hover{background:#49315f}
 .release{display:flex;align-items:center;gap:20px}
-
 .question{
-width:100px;
-height:100px;
-flex-shrink:0;
-display:grid;
-place-items:center;
-background:#302143;
-border-radius:12px;
-font-size:55px;
-color:#c5a8ff;
+width:100px;height:100px;flex-shrink:0;display:grid;place-items:center;
+background:#302143;border-radius:12px;font-size:55px;color:#c5a8ff;
 box-shadow:0 0 25px #b99aff18;
 }
-
 .platform-group{margin-bottom:30px}
-
-.platform-heading{
-color:#a99bb8;
-font-size:13px;
-letter-spacing:2px;
-text-transform:uppercase;
-margin-bottom:14px;
-}
-
-.platform-grid{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:13px;
-}
-
+.platform-heading{color:#a99bb8;font-size:13px;letter-spacing:2px;text-transform:uppercase;margin-bottom:14px}
+.platform-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
 .platform{
-display:flex;
-align-items:center;
-gap:14px;
-min-height:72px;
-padding:14px 18px;
+display:flex;align-items:center;gap:14px;min-height:72px;padding:14px 18px;
 background:linear-gradient(135deg,#21182c,#110e17);
-border:1px solid #392b49;
-border-radius:13px;
-color:white;
-text-decoration:none;
-transition:.25s;
+border:1px solid #392b49;border-radius:13px;color:white;text-decoration:none;transition:.25s;
 }
-
-.platform:hover{
-border-color:#a987e8;
-background:#261b35;
-transform:translateY(-3px);
-box-shadow:0 8px 25px #9b70e522;
-}
-
+.platform:hover{border-color:#a987e8;background:#261b35;transform:translateY(-3px);box-shadow:0 8px 25px #9b70e522}
 .platform-icon{
-width:42px;
-height:42px;
-flex-shrink:0;
-display:grid;
-place-items:center;
-border-radius:11px;
-background:#352646;
-color:#d0b6ff;
-font-weight:900;
-font-size:18px;
+width:42px;height:42px;flex-shrink:0;display:grid;place-items:center;
+border-radius:11px;background:#352646;color:#d0b6ff;font-weight:900;font-size:18px;
 }
-
 .platform-name{font-size:15px;font-weight:bold}
 .links-note{color:#81768e;font-size:12px;margin-top:18px}
-
 .about-card{padding:30px}
-
-.about-card p{
-color:#b9afc5;
-font-size:15px;
-line-height:1.9;
-margin-bottom:16px;
-}
-
+.about-card p{color:#b9afc5;font-size:15px;line-height:1.9;margin-bottom:16px}
 .about-card p:last-child{margin-bottom:0}
-
 .now{
-position:fixed;
-bottom:15px;
-left:50%;
-transform:translateX(-50%);
-background:#21182c;
-border:1px solid #55416c;
-border-radius:30px;
-padding:12px 20px;
-font-size:13px;
-display:none;
-max-width:90%;
-z-index:20;
-box-shadow:0 5px 25px #0008;
+position:fixed;bottom:15px;left:50%;transform:translateX(-50%);
+background:#21182c;border:1px solid #55416c;border-radius:30px;
+padding:12px 20px;font-size:13px;display:none;max-width:90%;
+z-index:20;box-shadow:0 5px 25px #0008;
 }
+
+/* Окно текста песни */
+.lyrics-overlay{
+position:fixed;inset:0;background:#05030bd9;backdrop-filter:blur(12px);
+z-index:100;display:none;align-items:center;justify-content:center;padding:18px;
+}
+.lyrics-overlay.open{display:flex}
+.lyrics-window{
+width:100%;max-width:650px;max-height:85vh;overflow:hidden;
+background:linear-gradient(145deg,#21182d,#100c17);
+border:1px solid #55416c;border-radius:20px;
+box-shadow:0 20px 80px #000a;
+animation:fadeUp .3s ease both;
+display:flex;flex-direction:column;
+}
+.lyrics-header{
+padding:22px 24px;border-bottom:1px solid #392b49;
+display:flex;justify-content:space-between;align-items:center;
+}
+.lyrics-header h3{font-size:20px}
+.lyrics-header p{color:#a99bb8;font-size:13px;margin-top:5px}
+.lyrics-close{
+width:38px;height:38px;padding:0;margin:0;background:#302143;
+color:white;font-size:23px;border:1px solid #55416c;
+}
+.lyrics-content{
+padding:25px 24px 35px;overflow-y:auto;
+color:#d9d0e4;font-size:16px;line-height:1.9;
+white-space:pre-line;
+}
+.lyrics-content p{margin-bottom:22px}
+.lyrics-content p:last-child{margin-bottom:0}
+.lyrics-content::-webkit-scrollbar{width:5px}
+.lyrics-content::-webkit-scrollbar-thumb{background:#624b7c;border-radius:10px}
 
 footer{text-align:center;color:#756b80;padding:30px;font-size:12px}
-
 @keyframes logoAppear{
 from{opacity:0;transform:translateY(18px);filter:blur(7px)}
 to{opacity:1;transform:translateY(0);filter:blur(0)}
 }
-
 @keyframes fadeUp{
 from{opacity:0;transform:translateY(15px)}
 to{opacity:1;transform:translateY(0)}
 }
-
-@media(max-width:700px){
-.platform-grid{grid-template-columns:repeat(2,1fr)}
-}
-
+@media(max-width:700px){.platform-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){
 header{padding:20px;flex-direction:column;gap:17px}
 nav a{margin:0 7px;font-size:12px}
@@ -279,21 +156,20 @@ main{padding:30px 15px}
 .track{gap:10px;padding:12px}
 .track img{width:60px;height:60px}
 .track-info h3{font-size:14px}
+.track-actions{gap:6px}
 .track button{padding:9px;font-size:11px}
+.lyrics-button{width:35px;height:35px;padding:0;font-size:15px}
 .release{align-items:flex-start}
 .platform{padding:12px 10px;gap:9px}
 .platform-icon{width:35px;height:35px;font-size:15px}
 .platform-name{font-size:13px}
 .about-card{padding:20px}
 .about-card p{font-size:14px}
+.lyrics-content{font-size:15px;padding:20px}
 }
-
 @media(prefers-reduced-motion:reduce){
 html{scroll-behavior:auto}
-*,*::before,*::after{
-animation:none!important;
-transition:none!important;
-}
+*,*::before,*::after{animation:none!important;transition:none!important}
 .section{opacity:1;transform:none}
 }
 </style>
@@ -311,7 +187,6 @@ transition:none!important;
 </header>
 
 <main>
-
 <section class="hero">
 <h1>Artemn4</h1>
 <p>ARTIST · BEATMAKER</p>
@@ -358,62 +233,99 @@ transition:none!important;
 <h3>Сделал</h3>
 <p class="muted">Artemn4 feat. Bubrusuk</p>
 <p class="muted" style="margin-top:7px">28.12.2026</p>
-<a href="https://band.link/TkELz" target="_blank" rel="noopener">
-<button>PRE-SAVE</button>
-</a>
+<a href="https://band.link/TkELz" target="_blank" rel="noopener"><button>PRE-SAVE</button></a>
 </div>
 </div>
 </section>
 
 <section class="section" id="platforms">
 <h2>Мои площадки</h2>
-
 <div class="platform-group">
 <p class="platform-heading">Социальные сети</p>
 <div class="platform-grid">
-<a class="platform" href="https://t.me/artemn4" target="_blank" rel="noopener">
-<span class="platform-icon">TG</span>
-<span class="platform-name">Telegram</span>
-</a>
-<a class="platform" href="https://vk.ru/artemn4" target="_blank" rel="noopener">
-<span class="platform-icon">VK</span>
-<span class="platform-name">ВКонтакте</span>
-</a>
-<a class="platform" href="https://www.tiktok.com/@artemn4official" target="_blank" rel="noopener">
-<span class="platform-icon">♪</span>
-<span class="platform-name">TikTok</span>
-</a>
+<a class="platform" href="https://t.me/artemn4" target="_blank" rel="noopener"><span class="platform-icon">TG</span><span class="platform-name">Telegram</span></a>
+<a class="platform" href="https://vk.ru/artemn4" target="_blank" rel="noopener"><span class="platform-icon">VK</span><span class="platform-name">ВКонтакте</span></a>
+<a class="platform" href="https://www.tiktok.com/@artemn4official" target="_blank" rel="noopener"><span class="platform-icon">♪</span><span class="platform-name">TikTok</span></a>
 </div>
 </div>
-
 <div class="platform-group">
 <p class="platform-heading">Музыкальные площадки</p>
 <div class="platform-grid">
-<a class="platform" href="https://music.yandex.ru/artist/20632926" target="_blank" rel="noopener">
-<span class="platform-icon">Я</span>
-<span class="platform-name">Яндекс Музыка</span>
-</a>
-<a class="platform" href="https://vk.ru/artist/artemn4_mty5njc4nze2ng" target="_blank" rel="noopener">
-<span class="platform-icon">VK</span>
-<span class="platform-name">VK Музыка</span>
-</a>
-<a class="platform" href="https://music.apple.com/us/artist/artemn4/1709206586" target="_blank" rel="noopener">
-<span class="platform-icon">♪</span>
-<span class="platform-name">Apple Music</span>
-</a>
-<a class="platform" href="https://open.spotify.com/album/4mDvueiXhOthiFN8i7eMk4" target="_blank" rel="noopener">
-<span class="platform-icon">S</span>
-<span class="platform-name">Spotify</span>
-</a>
+<a class="platform" href="https://music.yandex.ru/artist/20632926" target="_blank" rel="noopener"><span class="platform-icon">Я</span><span class="platform-name">Яндекс Музыка</span></a>
+<a class="platform" href="https://vk.ru/artist/artemn4_mty5njc4nze2ng" target="_blank" rel="noopener"><span class="platform-icon">VK</span><span class="platform-name">VK Музыка</span></a>
+<a class="platform" href="https://music.apple.com/us/artist/artemn4/1709206586" target="_blank" rel="noopener"><span class="platform-icon">♪</span><span class="platform-name">Apple Music</span></a>
+<a class="platform" href="https://open.spotify.com/album/4mDvueiXhOthiFN8i7eMk4" target="_blank" rel="noopener"><span class="platform-icon">S</span><span class="platform-name">Spotify</span></a>
 </div>
 </div>
 <p class="links-note">Artemn4 — слушай музыку на удобной платформе.</p>
 </section>
-
 </main>
 
 <div class="now" id="nowPlaying">Сейчас играет: <span id="playingName"></span></div>
 <audio id="player" preload="none"></audio>
+
+<!-- Окно текста Транжиры -->
+<div class="lyrics-overlay" id="lyricsOverlay">
+<div class="lyrics-window">
+<div class="lyrics-header">
+<div>
+<h3>Транжира</h3>
+<p>Artemn4 feat. Bubrusuk</p>
+</div>
+<button class="lyrics-close" id="closeLyrics" aria-label="Закрыть">×</button>
+</div>
+<div class="lyrics-content">
+<p>Йо, новый сниппак? Может, мерч?
+Не, бро, мерч потом. А, я понял.
+Artemn4, разъеби бит.</p>
+
+<p>Из кармана выпирает Glock (по).
+У них нету вопросов:
+если доебался — тебе красный dot на лоб.
+Если нужны брюлики — покажи мне love.
+У меня есть шутки (деньги), а ты ещё broke.
+Эти lame’ы меня хейтят, но им не поможет Бог (не поможет).</p>
+
+<p>Эй, детка, прыгай ко мне в Mansory.
+Если ты в палёных траках — я не буду тебя трахать.
+Я big spender, по-русски — транжира.
+Да, я снял TikTok, теперь я исполнитель,
+но я не употребляю **** (нет).</p>
+
+<p>Я как Power Ranger — делаю гуап.
+Убил типа на блоке (shot), но это стендап (ха-ха).
+Дропнул REAL TALK, и люди знают строчки (прррр).
+G.O.A.T, как collector — не считаю money (деньги).
+Забрал твою bae — ей хочется раздеться (прррр).</p>
+
+<p>Эй, детка, прыгай ко мне в Mansory.
+Если ты в палёных траках — я не буду тебя трахать.
+Я big spender, по-русски — транжира.
+Да, я снял TikTok, теперь я исполнитель,
+но я не употребляю ****</p>
+
+<p>Думаешь, я вру в текстах? Нет.
+То, что меня хейтят lame’ы — мне реально похуй, нет.
+Показал им Glock — перестали хейтить.
+Теперь я ебу игру (игру),
+и я делаю SWAG, но я не жирный man (суслик).</p>
+
+<p>Эй, детка, прыгай ко мне в Mansory.
+Если ты в палёных траках — я не буду тебя трахать.
+Я big spender, по-русски — транжира.
+Да, я снял TikTok, теперь я исполнитель,
+но я не употребляю ****</p>
+
+<p>Не верили в меня — теперь кричат: «респект» (no cap).
+Говорили: «не взлетишь», — а щас знают мой tag (это правда).</p>
+
+<p>Говорили, что не выйдет,
+но щас знают каждый трек
+и просят со мной фотку (факт).</p>
+</div>
+</div>
+</div>
+
 <footer>© 2026 Artemn4. ALL RIGHTS RESERVED.</footer>
 
 <script>
@@ -452,8 +364,10 @@ title.textContent=track.name;
 const artist=document.createElement("p");
 artist.className="muted";
 artist.textContent=track.artist;
-
 info.append(title,artist);
+
+const actions=document.createElement("div");
+actions.className="track-actions";
 
 const button=document.createElement("button");
 button.textContent="СЛУШАТЬ";
@@ -462,11 +376,15 @@ button.addEventListener("click",()=>{
 if(currentButton===button&&!player.paused){
 player.pause();
 button.textContent="СЛУШАТЬ";
-currentButton=null;
 return;
 }
 
 if(currentButton)currentButton.textContent="СЛУШАТЬ";
+
+if(currentButton===button&&player.src){
+player.play().then(()=>button.textContent="ПАУЗА").catch(()=>alert("Не удалось продолжить воспроизведение."));
+return;
+}
 
 player.pause();
 player.src=encodeURI(track.audio);
@@ -477,10 +395,7 @@ button.textContent="ЗАГРУЗКА...";
 playingName.textContent=track.name;
 nowPlaying.style.display="block";
 
-const playPromise=player.play();
-
-if(playPromise!==undefined){
-playPromise.then(()=>{
+player.play().then(()=>{
 button.textContent="ПАУЗА";
 }).catch(()=>{
 button.textContent="СЛУШАТЬ";
@@ -488,10 +403,24 @@ currentButton=null;
 nowPlaying.style.display="none";
 alert("Не удалось запустить трек. Проверь имя аудиофайла в папке audio.");
 });
-}
 });
 
-card.append(img,info,button);
+actions.append(button);
+
+/* Кнопка текста только у Транжиры */
+if(track.name==="Транжира"){
+const lyricsButton=document.createElement("button");
+lyricsButton.className="lyrics-button";
+lyricsButton.textContent="Т";
+lyricsButton.title="Открыть текст песни";
+lyricsButton.setAttribute("aria-label","Открыть текст песни");
+lyricsButton.addEventListener("click",()=>{
+document.getElementById("lyricsOverlay").classList.add("open");
+});
+actions.append(lyricsButton);
+}
+
+card.append(img,info,actions);
 container.append(card);
 }
 
@@ -503,6 +432,22 @@ const content=document.getElementById("albumTracks");
 const button=document.getElementById("albumButton");
 content.classList.toggle("open");
 button.textContent=content.classList.contains("open")?"ЗАКРЫТЬ АЛЬБОМ":"ОТКРЫТЬ АЛЬБОМ";
+});
+
+document.getElementById("closeLyrics").addEventListener("click",()=>{
+document.getElementById("lyricsOverlay").classList.remove("open");
+});
+
+document.getElementById("lyricsOverlay").addEventListener("click",(event)=>{
+if(event.target.id==="lyricsOverlay"){
+event.currentTarget.classList.remove("open");
+}
+});
+
+document.addEventListener("keydown",(event)=>{
+if(event.key==="Escape"){
+document.getElementById("lyricsOverlay").classList.remove("open");
+}
 });
 
 player.addEventListener("ended",()=>{
@@ -517,7 +462,10 @@ currentButton.textContent="СЛУШАТЬ";
 }
 });
 
-/* Плавное появление разделов */
+player.addEventListener("play",()=>{
+if(currentButton)currentButton.textContent="ПАУЗА";
+});
+
 const sections=document.querySelectorAll(".section");
 
 if("IntersectionObserver" in window){
@@ -529,12 +477,10 @@ observer.unobserve(entry.target);
 }
 });
 },{threshold:0.12});
-
 sections.forEach(section=>observer.observe(section));
 }else{
 sections.forEach(section=>section.classList.add("visible"));
 }
 </script>
-
 </body>
 </html>
