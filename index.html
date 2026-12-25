@@ -32,8 +32,6 @@ body {
   transition: background .5s;
 }
 
-a { color: inherit; }
-
 header {
   position: sticky;
   top: 0;
@@ -42,7 +40,7 @@ header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: rgba(9,7,17,.88);
+  background: rgba(9,7,17,.9);
   backdrop-filter: blur(20px);
   border-bottom: 1px solid var(--border);
 }
@@ -75,12 +73,11 @@ nav a:hover { color: var(--accent); }
   align-items: center;
   text-align: center;
   padding: 90px 20px;
-  background:
-    radial-gradient(
-      ellipse at center,
-      rgba(var(--accent-rgb),.2),
-      transparent 65%
-    );
+  background: radial-gradient(
+    ellipse at center,
+    rgba(var(--accent-rgb),.2),
+    transparent 65%
+  );
 }
 
 .eyebrow {
@@ -104,10 +101,7 @@ nav a:hover { color: var(--accent); }
   font-size: 12px;
 }
 
-button {
-  cursor: pointer;
-  font-family: inherit;
-}
+button { cursor: pointer; font-family: inherit; }
 
 .main-btn {
   margin-top: 35px;
@@ -144,20 +138,11 @@ h2 {
   margin-bottom: 30px;
 }
 
-.album-title {
-  font-size: 23px;
-  margin: 40px 0 8px;
-}
-
 .muted {
   color: #999;
   font-size: 13px;
   line-height: 1.7;
   margin-top: 8px;
-}
-
-.album-description {
-  margin-bottom: 20px;
 }
 
 .card {
@@ -180,13 +165,32 @@ h2 {
   gap: 20px;
 }
 
-.cover {
+.cover-wrap {
   width: 115px;
   height: 115px;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.cover {
+  width: 100%;
+  height: 100%;
   object-fit: cover;
   border-radius: 13px;
-  background: #292438;
-  flex-shrink: 0;
+  display: block;
+}
+
+.cover-fallback {
+  display: none;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  border-radius: 13px;
+  background: #211b32;
+  color: var(--accent);
+  font-size: 35px;
+  font-weight: bold;
 }
 
 .track-info {
@@ -199,8 +203,25 @@ h2 {
   overflow-wrap: anywhere;
 }
 
-.small-btn {
-  margin-top: 14px;
+.album-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  cursor: pointer;
+}
+
+.album-card .cover-wrap {
+  width: 145px;
+  height: 145px;
+}
+
+.album-card h3 {
+  font-size: 24px;
+  letter-spacing: 1px;
+}
+
+.album-open {
+  margin-top: 15px;
   padding: 11px 20px;
   border: none;
   border-radius: 30px;
@@ -209,45 +230,63 @@ h2 {
   font-weight: bold;
 }
 
-.player-card {
-  margin-top: 40px;
-  border-color: rgba(var(--accent-rgb),.5);
-  padding: 25px;
+.album-content {
+  display: none;
+  margin-top: 18px;
 }
 
-#player {
-  width: 100%;
-  margin-top: 20px;
-  accent-color: var(--accent);
-}
+.album-content.open { display: block; }
 
-#karaoke {
-  text-align: center;
-  color: #888;
-  line-height: 2;
-  margin-top: 22px;
-}
-
-.links {
+.track-card {
   display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-.links a {
-  background: #1c1928;
+  align-items: center;
+  gap: 15px;
+  background: rgba(255,255,255,.025);
   border: 1px solid var(--border);
-  padding: 14px 20px;
-  border-radius: 30px;
-  text-decoration: none;
-  font-size: 13px;
-  transition: .3s;
+  border-radius: 15px;
+  padding: 13px;
+  margin-top: 12px;
 }
 
-.links a:hover {
-  border-color: var(--accent);
-  color: var(--accent);
+.track-card .cover-wrap {
+  width: 75px;
+  height: 75px;
 }
+
+.track-card .track-info h3 { font-size: 16px; }
+
+.small-btn {
+  margin-top: 12px;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 30px;
+  background: var(--accent);
+  color: #100d18;
+  font-weight: bold;
+}
+
+.single-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.single-card .cover-wrap {
+  width: 110px;
+  height: 110px;
+}
+
+.now-playing {
+  margin-top: 25px;
+  padding: 15px 20px;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  color: #aaa;
+  font-size: 13px;
+  background: #11101a;
+}
+
+.now-playing strong { color: var(--accent); }
 
 .upcoming {
   background:
@@ -283,31 +322,30 @@ h2 {
   font-weight: 900;
 }
 
-.release-live .question-cover {
-  display: none;
-}
+.release-cover { display: none; }
 
-.release-live .cover {
-  display: block;
-}
+.release-live .question-cover { display: none; }
+.release-live .release-cover { display: block; }
+.release-live .presave-btn { display: none; }
 
-.release-live .presave-btn {
-  display: none;
-}
-
-.release-live .release-links {
+.links {
   display: flex;
-}
-
-.release-links {
-  display: none;
-  gap: 10px;
   flex-wrap: wrap;
-  margin-top: 15px;
+  gap: 12px;
 }
 
-.release-links a {
-  font-size: 12px;
+.links a {
+  background: #1c1928;
+  border: 1px solid var(--border);
+  padding: 14px 20px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-size: 13px;
+  transition: .3s;
+}
+
+.links a:hover {
+  border-color: var(--accent);
   color: var(--accent);
 }
 
@@ -325,12 +363,23 @@ footer {
   nav { gap: 10px; }
   nav a { font-size: 10px; }
   .hero { min-height: 470px; }
-  .release { gap: 13px; }
-  .cover, .question-cover {
+  .album-card { gap: 13px; }
+  .album-card .cover-wrap {
+    width: 100px;
+    height: 100px;
+  }
+  .album-card h3 { font-size: 19px; }
+  .cover-wrap { width: 90px; height: 90px; }
+  .single-card { gap: 13px; }
+  .single-card .cover-wrap {
+    width: 85px;
+    height: 85px;
+  }
+  .question-cover {
     width: 90px;
     height: 90px;
+    font-size: 55px;
   }
-  .question-cover { font-size: 55px; }
   .card { padding: 14px; }
   h2 { font-size: 27px; }
 }
@@ -362,19 +411,34 @@ footer {
   <p class="section-label">DISCOGRAPHY</p>
   <h2>Моя музыка</h2>
 
-  <h3 class="album-title">15 YOUNG</h3>
-  <p class="muted album-description">Альбом • 4 трека</p>
-  <div id="albumTracks"></div>
+  <div class="card">
+    <div class="album-card" onclick="toggleAlbum()">
+      <div class="cover-wrap">
+        <img class="cover" src="covers/15%20young.jpg"
+          alt="15 Young" onerror="coverError(this)">
+        <div class="cover-fallback">15</div>
+      </div>
+      <div class="track-info">
+        <h3>15 YOUNG</h3>
+        <p class="muted">Альбом • 4 трека</p>
+        <button class="album-open" id="albumButton">
+          ОТКРЫТЬ АЛЬБОМ ↓
+        </button>
+      </div>
+    </div>
 
-  <h3 class="album-title">Синглы</h3>
+    <div class="album-content" id="albumContent"></div>
+  </div>
+
+  <h2 style="margin-top:50px">Синглы</h2>
   <div id="singleTracks"></div>
 
-  <div class="card player-card">
-    <h3 id="nowPlaying">Выбери трек</h3>
-    <p class="muted">ARTEMN4 PLAYER</p>
-    <audio id="player" controls preload="metadata"></audio>
-    <div id="karaoke">Тексты песен скоро появятся.</div>
+  <div class="now-playing">
+    Сейчас играет: <strong id="nowPlaying">ничего</strong>
+    <p id="playerStatus" class="muted">Выбери трек для прослушивания.</p>
   </div>
+
+  <audio id="player" preload="none"></audio>
 </section>
 
 <section id="upcoming">
@@ -384,30 +448,24 @@ footer {
   <div class="card upcoming" id="newRelease">
     <div class="release">
       <div class="question-cover" id="questionCover">?</div>
-      <img class="cover" id="releaseCover"
-        src="covers/Сделал.jpg"
-        alt="Обложка Сделал"
-        style="display:none">
+
+      <div class="cover-wrap release-cover">
+        <img class="cover" id="releaseCover"
+          src="covers/Сделал.jpg" alt="Сделал"
+          onerror="coverError(this)">
+        <div class="cover-fallback">?</div>
+      </div>
 
       <div class="track-info">
         <h3 id="releaseTitle">Скоро — Сделал</h3>
         <p class="muted">ARTEMN4 feat. Bubrusuk</p>
-        <p class="muted" id="releaseStatus">
-          Релиз • 28.12.2026
-        </p>
+        <p class="muted" id="releaseStatus">Релиз • 28.12.2026</p>
 
         <a class="presave-btn"
-          id="presaveButton"
           href="https://band.link/TkELz"
-          target="_blank"
-          rel="noopener noreferrer">
+          target="_blank" rel="noopener noreferrer">
           PRE-SAVE ↗
         </a>
-
-        <div class="release-links">
-          <a href="https://band.link/TkELz"
-            target="_blank">Слушать релиз ↗</a>
-        </div>
       </div>
     </div>
   </div>
@@ -434,7 +492,6 @@ footer {
     <a href="https://vk.ru/artemn4" target="_blank">VK ↗</a>
     <a href="https://www.tiktok.com/@artemn4official"
       target="_blank">TikTok ↗</a>
-    <a href="https://youtube.com/" target="_blank">YouTube ↗</a>
   </div>
 </section>
 
@@ -459,51 +516,31 @@ footer {
 
 <script>
 
-// =====================================
-// НАСТРОЙКИ НОВОГО РЕЛИЗА
-// =====================================
-
-// Пока false — релиз ещё не вышел.
-// После появления трека на площадках
-// поменяй false на true.
-
+// false — релиз ещё не вышел.
+// true — трек уже доступен на площадках.
 const RELEASE_LIVE = false;
 
-// Цвета оформления после релиза.
-// Позже можно подобрать их под обложку.
-
-const RELEASE_COLORS = {
-  accent: "#b7a0ff",
-  rgb: "183,160,255",
-  background: "#090711",
-  card: "#151321",
-  border: "#302943"
-};
-
-// =====================================
-// СТАРЫЕ ТРЕКИ
-// =====================================
-
+// Названия и пути к трекам
 const albumTracks = [
-  {
-    name: "Big Drip",
-    cover: "covers/Big Drip.jpg",
-    audio: "audio/Big Drip.m4a"
-  },
   {
     name: "Бро",
     cover: "covers/Бро.jpg",
     audio: "audio/Бро.m4a"
   },
   {
-    name: "Стопнули",
-    cover: "covers/Стопнули.jpg",
-    audio: "audio/Стопнули.m4a"
+    name: "Big Drip",
+    cover: "covers/Big Drip.jpg",
+    audio: "audio/Big Drip.m4a"
   },
   {
     name: "15 Young",
-    cover: "covers/15 Young.jpg",
+    cover: "covers/15 young.jpg",
     audio: "audio/15 Young.m4a"
+  },
+  {
+    name: "Стопнули",
+    cover: "covers/Стопнули.jpg",
+    audio: "audio/Стопнули.m4a"
   }
 ];
 
@@ -525,145 +562,129 @@ const singleTracks = [
   }
 ];
 
-// =====================================
-// ЦВЕТА САЙТА
-// =====================================
-
-function updateTheme() {
-  const root = document.documentElement;
-
-  root.style.setProperty("--accent", RELEASE_COLORS.accent);
-  root.style.setProperty("--accent-rgb", RELEASE_COLORS.rgb);
-  root.style.setProperty("--bg", RELEASE_COLORS.background);
-  root.style.setProperty("--card", RELEASE_COLORS.card);
-  root.style.setProperty("--border", RELEASE_COLORS.border);
-
-  document.querySelector('meta[name="theme-color"]')
-    .setAttribute("content", RELEASE_COLORS.background);
-}
-
-// =====================================
-// ОТОБРАЖЕНИЕ ТРЕКОВ
-// =====================================
-
-const albumContainer = document.getElementById("albumTracks");
-const singlesContainer = document.getElementById("singleTracks");
 const player = document.getElementById("player");
-
 let currentTrack = null;
 
-function renderTracks(tracks, container) {
-  container.innerHTML = "";
-
-  tracks.forEach(track => {
-    const card = document.createElement("div");
-    card.className = "card release";
-
-    const img = document.createElement("img");
-    img.className = "cover";
-    img.src = track.cover;
-    img.alt = track.name;
-
-    img.onerror = () => {
-      img.style.visibility = "hidden";
-    };
-
-    const info = document.createElement("div");
-    info.className = "track-info";
-
-    const title = document.createElement("h3");
-    title.textContent = track.name;
-
-    const subtitle = document.createElement("p");
-    subtitle.className = "muted";
-    subtitle.textContent = "ARTEMN4";
-
-    const button = document.createElement("button");
-    button.className = "small-btn";
-    button.textContent = "СЛУШАТЬ";
-    button.onclick = () => playTrack(track);
-
-    info.append(title, subtitle, button);
-    card.append(img, info);
-    container.append(card);
-  });
+// Если обложка не найдена — показываем заглушку,
+// а не оставляем пустое место.
+function coverError(img) {
+  img.style.display = "none";
+  const fallback = img.nextElementSibling;
+  if (fallback) fallback.style.display = "flex";
 }
 
-// =====================================
-// ПЛЕЕР
-// =====================================
+// Открытие и закрытие альбома
+function toggleAlbum() {
+  const content = document.getElementById("albumContent");
+  const button = document.getElementById("albumButton");
 
-function playTrack(track) {
+  content.classList.toggle("open");
+
+  button.textContent = content.classList.contains("open")
+    ? "ЗАКРЫТЬ АЛЬБОМ ↑"
+    : "ОТКРЫТЬ АЛЬБОМ ↓";
+}
+
+// Создание карточки трека
+function createTrackCard(track, isAlbumTrack = false) {
+  const card = document.createElement("div");
+  card.className = isAlbumTrack ? "track-card" : "card single-card";
+
+  const wrap = document.createElement("div");
+  wrap.className = "cover-wrap";
+
+  const img = document.createElement("img");
+  img.className = "cover";
+  img.src = encodeURI(track.cover);
+  img.alt = track.name;
+  img.onerror = function() { coverError(this); };
+
+  const fallback = document.createElement("div");
+  fallback.className = "cover-fallback";
+  fallback.textContent = "?";
+
+  wrap.append(img, fallback);
+
+  const info = document.createElement("div");
+  info.className = "track-info";
+
+  const title = document.createElement("h3");
+  title.textContent = track.name;
+
+  const subtitle = document.createElement("p");
+  subtitle.className = "muted";
+  subtitle.textContent = "ARTEMN4";
+
+  const button = document.createElement("button");
+  button.className = "small-btn";
+  button.textContent = "СЛУШАТЬ";
+  button.onclick = () => playTrack(track, button);
+
+  info.append(title, subtitle, button);
+  card.append(wrap, info);
+
+  return card;
+}
+
+// Альбомные треки
+const albumContent = document.getElementById("albumContent");
+
+albumTracks.forEach(track => {
+  albumContent.appendChild(createTrackCard(track, true));
+});
+
+// Отдельные синглы
+const singlesContainer = document.getElementById("singleTracks");
+
+singleTracks.forEach(track => {
+  singlesContainer.appendChild(createTrackCard(track));
+});
+
+// Запуск музыки
+function playTrack(track, button) {
   currentTrack = track;
 
-  player.src = track.audio;
+  document.getElementById("nowPlaying").textContent = track.name;
+  document.getElementById("playerStatus").textContent = "Загрузка трека...";
 
-  document.getElementById("nowPlaying").textContent =
-    track.name;
-
-  document.getElementById("karaoke").textContent =
-    "Тексты песен пока недоступны.";
-
+  player.src = encodeURI(track.audio);
   player.load();
 
-  player.play().catch(() => {
-    document.getElementById("karaoke").textContent =
-      "Не удалось запустить трек. Проверь аудиофайл.";
+  player.play().then(() => {
+    document.getElementById("playerStatus").textContent = "Воспроизведение";
+  }).catch(() => {
+    document.getElementById("playerStatus").textContent =
+      "Не удалось запустить. Проверь аудиофайл в папке audio.";
   });
 }
+
+player.addEventListener("ended", () => {
+  document.getElementById("playerStatus").textContent = "Трек закончился";
+});
 
 player.addEventListener("error", () => {
   if (!currentTrack) return;
 
-  document.getElementById("karaoke").textContent =
-    "Ошибка загрузки аудио. Проверь файл в папке audio.";
+  document.getElementById("playerStatus").textContent =
+    "Ошибка загрузки. Проверь название и формат аудиофайла.";
 });
 
-// =====================================
-// НОВЫЙ РЕЛИЗ
-// =====================================
-
+// Будущий релиз
 function updateRelease() {
   const release = document.getElementById("newRelease");
-  const cover = document.getElementById("releaseCover");
-  const question = document.getElementById("questionCover");
   const title = document.getElementById("releaseTitle");
   const status = document.getElementById("releaseStatus");
 
   if (RELEASE_LIVE) {
     release.classList.add("release-live");
-
-    question.style.display = "none";
-    cover.style.display = "block";
-
     title.textContent = "Сделал";
     status.textContent = "УЖЕ ВЫШЕЛ • СЛУШАЙ";
-
-    cover.onerror = () => {
-      cover.style.display = "none";
-      question.style.display = "flex";
-      question.textContent = "ARTEMN4";
-    };
-
   } else {
     release.classList.remove("release-live");
-
-    cover.style.display = "none";
-    question.style.display = "flex";
-
     title.textContent = "Скоро — Сделал";
     status.textContent = "Релиз • 28.12.2026";
   }
 }
-
-// =====================================
-// ЗАПУСК
-// =====================================
-
-updateTheme();
-
-renderTracks(albumTracks, albumContainer);
-renderTracks(singleTracks, singlesContainer);
 
 updateRelease();
 
