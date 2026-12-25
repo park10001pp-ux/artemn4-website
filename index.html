@@ -1,5 +1,285 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>ARTEMN4 — Official Website</title>
 
-n id="music">
+<style>
+:root {
+  --accent: #b7a0ff;
+  --accent-rgb: 183,160,255;
+  --bg: #090909;
+  --card: #151515;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  padding: 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #252525;
+  position: sticky;
+  top: 0;
+  background: rgba(9,9,9,.94);
+  backdrop-filter: blur(15px);
+  z-index: 10;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+nav a {
+  color: #aaa;
+  text-decoration: none;
+  font-size: 13px;
+  margin-left: 12px;
+}
+
+nav a:hover {
+  color: var(--accent);
+}
+
+.hero {
+  padding: 110px 20px;
+  text-align: center;
+  background: radial-gradient(
+    circle,
+    rgba(var(--accent-rgb),.24),
+    transparent 70%
+  );
+}
+
+.hero p {
+  color: #aaa;
+  letter-spacing: 5px;
+  font-size: 12px;
+}
+
+.hero h1 {
+  font-size: clamp(45px,12vw,90px);
+  margin: 22px 0;
+  letter-spacing: 5px;
+  text-shadow: 0 0 40px rgba(var(--accent-rgb),.35);
+}
+
+button {
+  cursor: pointer;
+}
+
+.main-btn {
+  background: var(--accent);
+  color: black;
+  border: none;
+  padding: 15px 28px;
+  border-radius: 30px;
+  font-weight: bold;
+  margin-top: 25px;
+}
+
+section {
+  padding: 60px 20px;
+  max-width: 900px;
+  margin: auto;
+}
+
+h2 {
+  font-size: 28px;
+  margin-bottom: 25px;
+}
+
+.album-title {
+  font-size: 21px;
+  margin: 35px 0 17px;
+}
+
+.album-description {
+  color: #999;
+  font-size: 13px;
+  margin-top: -12px;
+  margin-bottom: 20px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid #292929;
+  border-radius: 17px;
+  padding: 20px;
+  margin-bottom: 16px;
+}
+
+.release {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.cover {
+  width: 115px;
+  height: 115px;
+  object-fit: cover;
+  border-radius: 12px;
+  background: #252525;
+  flex-shrink: 0;
+}
+
+.track-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.track-info h3 {
+  overflow-wrap: anywhere;
+}
+
+.muted {
+  color: #999;
+  font-size: 14px;
+  margin-top: 9px;
+}
+
+.small-btn {
+  background: var(--accent);
+  color: black;
+  border: none;
+  padding: 11px 18px;
+  border-radius: 25px;
+  font-weight: bold;
+  margin-top: 15px;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.links a {
+  color: white;
+  background: #202020;
+  border: 1px solid #333;
+  padding: 14px 19px;
+  border-radius: 25px;
+  text-decoration: none;
+}
+
+.links a:hover {
+  border-color: var(--accent);
+}
+
+#player {
+  width: 100%;
+  margin-top: 20px;
+  accent-color: var(--accent);
+}
+
+#karaoke {
+  text-align: center;
+  line-height: 2.2;
+  margin: 25px 0;
+  color: #777;
+  font-size: 17px;
+}
+
+.lyric-line.active {
+  color: var(--accent);
+  font-weight: bold;
+  text-shadow: 0 0 15px rgba(var(--accent-rgb),.4);
+}
+
+.lyric-line {
+  transition: color .2s;
+}
+
+.player-card {
+  border-color: rgba(var(--accent-rgb),.4);
+}
+
+.upcoming {
+  border-color: rgba(var(--accent-rgb),.5);
+  background: linear-gradient(135deg,#242424,#101010);
+}
+
+footer {
+  text-align: center;
+  padding: 35px;
+  color: #777;
+  border-top: 1px solid #252525;
+  font-size: 13px;
+}
+
+@media(max-width:500px) {
+  header {
+    padding: 17px 12px;
+  }
+
+  .logo {
+    font-size: 19px;
+  }
+
+  nav a {
+    font-size: 11px;
+    margin-left: 6px;
+  }
+
+  .release {
+    gap: 13px;
+  }
+
+  .cover {
+    width: 90px;
+    height: 90px;
+  }
+
+  .card {
+    padding: 14px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">ARTEMN4</div>
+  <nav>
+    <a href="#music">Музыка</a>
+    <a href="#upcoming">Релизы</a>
+    <a href="#about">Обо мне</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <p>OFFICIAL ARTIST WEBSITE</p>
+  <h1>ARTEMN4</h1>
+  <p>MUSIC • TRAP • HIP-HOP</p>
+
+  <button class="main-btn" onclick="document.getElementById('music').scrollIntoView({behavior:'smooth'})">
+    СЛУШАТЬ МУЗЫКУ ↓
+  </button>
+</div>
+
+<section id="music">
   <h2>Дискография</h2>
 
   <h3 class="album-title">15 YOUNG</h3>
@@ -170,9 +450,7 @@ function renderTracks(tracks, container) {
 
     const button = document.createElement("button");
     button.className = "small-btn";
-    button.textContent = "СЛУШАТЬ";
-
-    button.onclick = () => playTrack(track);
+    button.textContent = "СЛУШАТЬ"; button.onclick = () => playTrack(track);
 
     info.append(title, subtitle, button);
     card.append(img, info);
@@ -182,7 +460,86 @@ function renderTracks(tracks, container) {
 
 // =================================
 // МУЗЫКАЛЬНЫЙ ПЛЕЕР
-// ===========================
+// =================================
+
+function playTrack(track) {
+  currentTrack = track;
+
+  player.src = track.audio;
+
+  document.getElementById("nowPlaying").textContent =
+    track.name;
+
+  renderLyrics();
+
+  player.load();
+
+  player.play().catch(() => {
+    document.getElementById("karaoke").textContent =
+      "Не удалось запустить трек. Проверь аудиофайл.";
+  });
+}
+
+player.addEventListener("error", () => {
+  if (!currentTrack) return;
+
+  document.getElementById("karaoke").textContent =
+    "Ошибка загрузки аудио. Проверь название файла в папке audio.";
+});
+
+// =================================
+// КАРАОКЕ
+// =================================
+
+function renderLyrics() {
+  const box = document.getElementById("karaoke");
+  box.innerHTML = "";
+
+  if (!currentTrack || !currentTrack.lyrics.length) {
+    box.textContent = "Текст песни пока не добавлен.";
+    return;
+  }
+
+  currentTrack.lyrics.forEach((line, index) => {
+    const div = document.createElement("div");
+
+    div.className = "lyric-line";
+    div.textContent = line.text;
+    div.id = "line-" + index;
+
+    box.append(div);
+  });
+}
+
+player.addEventListener("timeupdate", () => {
+  if (!currentTrack || !currentTrack.lyrics.length) return;
+
+  const lyrics = currentTrack.lyrics;
+  let active = -1;
+
+  lyrics.forEach((line, index) => {
+    if (player.currentTime >= line.time) {
+      active = index;
+    }
+  });
+
+  lyrics.forEach((line, index) => {
+    const element = document.getElementById("line-" + index);
+
+    if (element) {
+      element.classList.toggle("active", index === active);
+    }
+  });
+});
+
+// =================================
+// ЗАПУСК
+// =================================
+
+updateTheme();
+
+renderTracks(albumTracks, albumContainer);
+renderTracks(singleTracks, singlesContainer);
 
 </script>
 
