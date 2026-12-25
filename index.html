@@ -12,12 +12,12 @@
 html{scroll-behavior:smooth}
 body{background:#09070e;color:#fff;font-family:Arial,sans-serif;min-height:100vh}
 header{padding:25px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #292132}
-.logo{font-size:25px;font-weight:900;letter-spacing:2px}
+.logo{font-size:25px;font-weight:900;letter-spacing:2px;text-transform:none}
 nav a{color:#aaa;text-decoration:none;margin-left:20px;font-size:13px}
 nav a:hover{color:#c3a6ff}
 main{max-width:1100px;margin:auto;padding:55px 20px}
 .hero{text-align:center;padding:55px 0 65px}
-.hero h1{font-size:clamp(42px,9vw,85px);letter-spacing:5px}
+.hero h1{font-size:clamp(42px,9vw,85px);letter-spacing:5px;text-transform:none}
 .hero p{color:#a99bb8;margin-top:15px;letter-spacing:3px}
 .section{margin-bottom:65px}
 h2{font-size:25px;margin-bottom:25px}
@@ -41,11 +41,10 @@ button:hover{background:#d1bdff;transform:translateY(-2px)}
 .platform-group{margin-bottom:30px}
 .platform-heading{color:#a99bb8;font-size:13px;letter-spacing:2px;text-transform:uppercase;margin-bottom:14px}
 .platform-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
-.platform{display:flex;align-items:center;gap:14px;min-height:76px;padding:15px 18px;background:linear-gradient(135deg,#191421,#110e17);border:1px solid #30253c;border-radius:13px;color:white;text-decoration:none;transition:.25s}
+.platform{display:flex;align-items:center;gap:14px;min-height:72px;padding:14px 18px;background:linear-gradient(135deg,#191421,#110e17);border:1px solid #30253c;border-radius:13px;color:white;text-decoration:none;transition:.25s}
 .platform:hover{border-color:#a987e8;background:#21182c;transform:translateY(-3px);box-shadow:0 8px 25px #9b70e522}
 .platform-icon{width:42px;height:42px;flex-shrink:0;display:grid;place-items:center;border-radius:11px;background:#2b2039;color:#d0b6ff;font-weight:900;font-size:18px}
 .platform-name{font-size:15px;font-weight:bold}
-.platform-sub{font-size:11px;color:#968aa4;margin-top:5px}
 .links-note{color:#81768e;font-size:12px;margin-top:18px}
 .now{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);background:#21182c;border:1px solid #55416c;border-radius:30px;padding:12px 20px;font-size:13px;display:none;max-width:90%}
 footer{text-align:center;color:#756b80;padding:30px;font-size:12px}
@@ -129,49 +128,45 @@ main{padding:30px 15px}
 <div class="platform-group">
 <p class="platform-heading">Социальные сети</p>
 <div class="platform-grid">
-
 <a class="platform" href="https://t.me/artemn4" target="_blank" rel="noopener">
 <span class="platform-icon">TG</span>
-<span><span class="platform-name">Telegram</span><span class="platform-sub">Мой канал</span></span>
+<span class="platform-name">Telegram</span>
 </a>
 
 <a class="platform" href="https://vk.ru/artemn4" target="_blank" rel="noopener">
 <span class="platform-icon">VK</span>
-<span><span class="platform-name">ВКонтакте</span><span class="platform-sub">Моя страница</span></span>
+<span class="platform-name">ВКонтакте</span>
 </a>
 
 <a class="platform" href="https://www.tiktok.com/@artemn4official" target="_blank" rel="noopener">
 <span class="platform-icon">♪</span>
-<span><span class="platform-name">TikTok</span><span class="platform-sub">Видео и сниппеты</span></span>
+<span class="platform-name">TikTok</span>
 </a>
-
 </div>
 </div>
 
 <div class="platform-group">
-<p class="platform-heading">Слушать музыку</p>
+<p class="platform-heading">Музыкальные площадки</p>
 <div class="platform-grid">
-
 <a class="platform" href="https://music.yandex.ru/artist/20632926" target="_blank" rel="noopener">
 <span class="platform-icon">Я</span>
-<span><span class="platform-name">Яндекс Музыка</span><span class="platform-sub">Слушать треки</span></span>
+<span class="platform-name">Яндекс Музыка</span>
 </a>
 
 <a class="platform" href="https://vk.ru/artist/artemn4_mty5njc4nze2ng" target="_blank" rel="noopener">
 <span class="platform-icon">VK</span>
-<span><span class="platform-name">VK Музыка</span><span class="platform-sub">Слушать треки</span></span>
+<span class="platform-name">VK Музыка</span>
 </a>
 
 <a class="platform" href="https://music.apple.com/us/artist/artemn4/1709206586" target="_blank" rel="noopener">
 <span class="platform-icon">♪</span>
-<span><span class="platform-name">Apple Music</span><span class="platform-sub">Слушать треки</span></span>
+<span class="platform-name">Apple Music</span>
 </a>
 
 <a class="platform" href="https://open.spotify.com/album/4mDvueiXhOthiFN8i7eMk4" target="_blank" rel="noopener">
 <span class="platform-icon">S</span>
-<span><span class="platform-name">Spotify</span><span class="platform-sub">Слушать треки</span></span>
+<span class="platform-name">Spotify</span>
 </a>
-
 </div>
 </div>
 <p class="links-note">Artemn4 — слушай музыку на удобной платформе.</p>
@@ -205,23 +200,17 @@ let currentButton=null;
 function makeTrack(track,container){
 const card=document.createElement("div");
 card.className="track";
-
 const img=document.createElement("img");
 img.src=encodeURI(track.cover);
 img.alt=track.name;
-
 const info=document.createElement("div");
 info.className="track-info";
-
 const title=document.createElement("h3");
 title.textContent=track.name;
-
 const artist=document.createElement("p");
 artist.className="muted";
 artist.textContent=track.artist;
-
 info.append(title,artist);
-
 const button=document.createElement("button");
 button.textContent="СЛУШАТЬ";
 
@@ -233,7 +222,6 @@ currentButton=null;
 return;
 }
 if(currentButton)currentButton.textContent="СЛУШАТЬ";
-
 player.pause();
 player.src=encodeURI(track.audio);
 player.load();
@@ -241,7 +229,6 @@ currentButton=button;
 button.textContent="ЗАГРУЗКА...";
 playingName.textContent=track.name;
 nowPlaying.style.display="block";
-
 const playPromise=player.play();
 if(playPromise!==undefined){
 playPromise.then(()=>{
@@ -254,7 +241,6 @@ alert("Не удалось запустить трек. Проверь имя а
 });
 }
 });
-
 card.append(img,info,button);
 container.append(card);
 }
