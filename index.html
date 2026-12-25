@@ -12,7 +12,6 @@
   --accent: #b7a0ff;
   --accent-rgb: 183,160,255;
   --bg: #090711;
-  --card: #151321;
   --border: #302943;
 }
 
@@ -29,8 +28,9 @@ body {
   color: white;
   font-family: Arial, sans-serif;
   overflow-x: hidden;
-  transition: background .5s;
 }
+
+button { cursor: pointer; font-family: inherit; }
 
 header {
   position: sticky;
@@ -40,7 +40,7 @@ header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: rgba(9,7,17,.9);
+  background: rgba(9,7,17,.92);
   backdrop-filter: blur(20px);
   border-bottom: 1px solid var(--border);
 }
@@ -51,16 +51,12 @@ header {
   letter-spacing: 3px;
 }
 
-nav {
-  display: flex;
-  gap: 22px;
-}
+nav { display: flex; gap: 22px; }
 
 nav a {
   text-decoration: none;
   color: #aaa;
   font-size: 13px;
-  transition: .3s;
 }
 
 nav a:hover { color: var(--accent); }
@@ -101,8 +97,6 @@ nav a:hover { color: var(--accent); }
   font-size: 12px;
 }
 
-button { cursor: pointer; font-family: inherit; }
-
 .main-btn {
   margin-top: 35px;
   padding: 16px 30px;
@@ -111,13 +105,6 @@ button { cursor: pointer; font-family: inherit; }
   background: var(--accent);
   color: #100d18;
   font-weight: 900;
-  letter-spacing: 1px;
-  transition: .3s;
-}
-
-.main-btn:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 0 30px rgba(var(--accent-rgb),.35);
 }
 
 section {
@@ -154,43 +141,15 @@ h2 {
   transition: .3s;
 }
 
-.card:hover {
-  border-color: rgba(var(--accent-rgb),.65);
-  transform: translateY(-2px);
-}
-
-.release {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-}
-
-.cover-wrap {
-  width: 115px;
-  height: 115px;
-  flex-shrink: 0;
-  position: relative;
-}
+.card:hover { border-color: rgba(var(--accent-rgb),.65); }
 
 .cover {
-  width: 100%;
-  height: 100%;
+  width: 115px;
+  height: 115px;
   object-fit: cover;
   border-radius: 13px;
+  flex-shrink: 0;
   display: block;
-}
-
-.cover-fallback {
-  display: none;
-  width: 100%;
-  height: 100%;
-  align-items: center;
-  justify-content: center;
-  border-radius: 13px;
-  background: #211b32;
-  color: var(--accent);
-  font-size: 35px;
-  font-weight: bold;
 }
 
 .track-info {
@@ -203,25 +162,24 @@ h2 {
   overflow-wrap: anywhere;
 }
 
-.album-card {
+.album-header {
   display: flex;
   align-items: center;
   gap: 20px;
-  cursor: pointer;
 }
 
-.album-card .cover-wrap {
+.album-header .cover {
   width: 145px;
   height: 145px;
 }
 
-.album-card h3 {
+.album-header h3 {
   font-size: 24px;
   letter-spacing: 1px;
 }
 
-.album-open {
-  margin-top: 15px;
+.album-open, .small-btn {
+  margin-top: 14px;
   padding: 11px 20px;
   border: none;
   border-radius: 30px;
@@ -232,15 +190,17 @@ h2 {
 
 .album-content {
   display: none;
-  margin-top: 18px;
+  margin-top: 20px;
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
 }
 
 .album-content.open { display: block; }
 
-.track-card {
+.track-card, .single-card {
   display: flex;
   align-items: center;
-  gap: 15px;
+  gap: 16px;
   background: rgba(255,255,255,.025);
   border: 1px solid var(--border);
   border-radius: 15px;
@@ -248,37 +208,19 @@ h2 {
   margin-top: 12px;
 }
 
-.track-card .cover-wrap {
+.track-card .cover {
   width: 75px;
   height: 75px;
 }
 
-.track-card .track-info h3 { font-size: 16px; }
-
-.small-btn {
-  margin-top: 12px;
-  padding: 10px 18px;
-  border: none;
-  border-radius: 30px;
-  background: var(--accent);
-  color: #100d18;
-  font-weight: bold;
-}
-
-.single-card {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-}
-
-.single-card .cover-wrap {
+.single-card .cover {
   width: 110px;
   height: 110px;
 }
 
 .now-playing {
   margin-top: 25px;
-  padding: 15px 20px;
+  padding: 16px 20px;
   border: 1px solid var(--border);
   border-radius: 15px;
   color: #aaa;
@@ -294,6 +236,12 @@ h2 {
     rgba(var(--accent-rgb),.15),transparent 65%),
     #151321;
   border-color: rgba(var(--accent-rgb),.45);
+}
+
+.release {
+  display: flex;
+  align-items: center;
+  gap: 20px;
 }
 
 .question-cover {
@@ -322,12 +270,6 @@ h2 {
   font-weight: 900;
 }
 
-.release-cover { display: none; }
-
-.release-live .question-cover { display: none; }
-.release-live .release-cover { display: block; }
-.release-live .presave-btn { display: none; }
-
 .links {
   display: flex;
   flex-wrap: wrap;
@@ -341,7 +283,6 @@ h2 {
   border-radius: 30px;
   text-decoration: none;
   font-size: 13px;
-  transition: .3s;
 }
 
 .links a:hover {
@@ -363,17 +304,20 @@ footer {
   nav { gap: 10px; }
   nav a { font-size: 10px; }
   .hero { min-height: 470px; }
-  .album-card { gap: 13px; }
-  .album-card .cover-wrap {
+  .album-header { gap: 13px; }
+  .album-header .cover {
     width: 100px;
     height: 100px;
   }
-  .album-card h3 { font-size: 19px; }
-  .cover-wrap { width: 90px; height: 90px; }
-  .single-card { gap: 13px; }
-  .single-card .cover-wrap {
+  .album-header h3 { font-size: 19px; }
+  .cover { width: 90px; height: 90px; }
+  .single-card .cover {
     width: 85px;
     height: 85px;
+  }
+  .track-card .cover {
+    width: 65px;
+    height: 65px;
   }
   .question-cover {
     width: 90px;
@@ -412,12 +356,8 @@ footer {
   <h2>Моя музыка</h2>
 
   <div class="card">
-    <div class="album-card" onclick="toggleAlbum()">
-      <div class="cover-wrap">
-        <img class="cover" src="covers/15%20young.jpg"
-          alt="15 Young" onerror="coverError(this)">
-        <div class="cover-fallback">15</div>
-      </div>
+    <div class="album-header">
+      <img class="cover" src="covers/15%20Young.jpg" alt="15 Young">
       <div class="track-info">
         <h3>15 YOUNG</h3>
         <p class="muted">Альбом • 4 трека</p>
@@ -435,7 +375,7 @@ footer {
 
   <div class="now-playing">
     Сейчас играет: <strong id="nowPlaying">ничего</strong>
-    <p id="playerStatus" class="muted">Выбери трек для прослушивания.</p>
+    <p class="muted" id="playerStatus">Выбери трек для прослушивания.</p>
   </div>
 
   <audio id="player" preload="none"></audio>
@@ -445,22 +385,13 @@ footer {
   <p class="section-label">COMING SOON</p>
   <h2>Новый релиз</h2>
 
-  <div class="card upcoming" id="newRelease">
+  <div class="card upcoming">
     <div class="release">
-      <div class="question-cover" id="questionCover">?</div>
-
-      <div class="cover-wrap release-cover">
-        <img class="cover" id="releaseCover"
-          src="covers/Сделал.jpg" alt="Сделал"
-          onerror="coverError(this)">
-        <div class="cover-fallback">?</div>
-      </div>
-
+      <div class="question-cover">?</div>
       <div class="track-info">
-        <h3 id="releaseTitle">Скоро — Сделал</h3>
+        <h3>Скоро — Сделал</h3>
         <p class="muted">ARTEMN4 feat. Bubrusuk</p>
-        <p class="muted" id="releaseStatus">Релиз • 28.12.2026</p>
-
+        <p class="muted">Релиз • 28.12.2026</p>
         <a class="presave-btn"
           href="https://band.link/TkELz"
           target="_blank" rel="noopener noreferrer">
@@ -515,95 +446,73 @@ footer {
 </footer>
 
 <script>
-
-// false — релиз ещё не вышел.
-// true — трек уже доступен на площадках.
-const RELEASE_LIVE = false;
-
-// Названия и пути к трекам
 const albumTracks = [
   {
     name: "Бро",
-    cover: "covers/Бро.jpg",
-    audio: "audio/Бро.m4a"
+    cover: "covers/15 Young.jpg",
+    audio: "audio/Artemn4, Bubrusuk — Бро.m4a"
   },
   {
     name: "Big Drip",
-    cover: "covers/Big Drip.jpg",
-    audio: "audio/Big Drip.m4a"
+    cover: "covers/15 Young.jpg",
+    audio: "audio/Artemn4 — Big Drip.m4a"
   },
   {
     name: "15 Young",
-    cover: "covers/15 young.jpg",
-    audio: "audio/15 Young.m4a"
+    cover: "covers/15 Young.jpg",
+    audio: "audio/Artemn4 — 15 Young.m4a"
   },
   {
     name: "Стопнули",
-    cover: "covers/Стопнули.jpg",
-    audio: "audio/Стопнули.m4a"
+    cover: "covers/15 Young.jpg",
+    audio: "audio/Artemn4, Bubrusuk — Стопнули.m4a"
   }
 ];
 
 const singleTracks = [
   {
     name: "Транжира",
-    cover: "covers/Транжира.jpg",
-    audio: "audio/Транжира.m4a"
+    cover: "covers/ТРАНЖИРА.jpg",
+    audio: "audio/Artemn4, Bubrusuk — Транжира.m4a"
   },
   {
     name: "REAL TALK",
     cover: "covers/REAL TALK.jpg",
-    audio: "audio/REAL TALK.m4a"
+    audio: "audio/Artemn4 — REAL TALK.m4a"
   },
   {
     name: "BABY",
     cover: "covers/BABY.jpg",
-    audio: "audio/BABY.m4a"
+    audio: "audio/Artemn4 — BABY.m4a"
   }
 ];
 
+const albumContent = document.getElementById("albumContent");
+const albumButton = document.getElementById("albumButton");
+const singlesContainer = document.getElementById("singleTracks");
 const player = document.getElementById("player");
+
 let currentTrack = null;
 
-// Если обложка не найдена — показываем заглушку,
-// а не оставляем пустое место.
-function coverError(img) {
-  img.style.display = "none";
-  const fallback = img.nextElementSibling;
-  if (fallback) fallback.style.display = "flex";
-}
-
-// Открытие и закрытие альбома
-function toggleAlbum() {
-  const content = document.getElementById("albumContent");
-  const button = document.getElementById("albumButton");
-
-  content.classList.toggle("open");
-
-  button.textContent = content.classList.contains("open")
+albumButton.addEventListener("click", () => {
+  albumContent.classList.toggle("open");
+  albumButton.textContent = albumContent.classList.contains("open")
     ? "ЗАКРЫТЬ АЛЬБОМ ↑"
     : "ОТКРЫТЬ АЛЬБОМ ↓";
-}
+});
 
-// Создание карточки трека
-function createTrackCard(track, isAlbumTrack = false) {
+function makeTrackCard(track, isAlbum) {
   const card = document.createElement("div");
-  card.className = isAlbumTrack ? "track-card" : "card single-card";
-
-  const wrap = document.createElement("div");
-  wrap.className = "cover-wrap";
+  card.className = isAlbum ? "track-card" : "card single-card";
 
   const img = document.createElement("img");
   img.className = "cover";
   img.src = encodeURI(track.cover);
   img.alt = track.name;
-  img.onerror = function() { coverError(this); };
 
-  const fallback = document.createElement("div");
-  fallback.className = "cover-fallback";
-  fallback.textContent = "?";
-
-  wrap.append(img, fallback);
+  img.onerror = () => {
+    img.src = "covers/15%20Young.jpg";
+  };
 
   const info = document.createElement("div");
   info.className = "track-info";
@@ -611,41 +520,50 @@ function createTrackCard(track, isAlbumTrack = false) {
   const title = document.createElement("h3");
   title.textContent = track.name;
 
-  const subtitle = document.createElement("p");
-  subtitle.className = "muted";
-  subtitle.textContent = "ARTEMN4";
+  const artist = document.createElement("p");
+  artist.className = "muted";
+  artist.textContent = "ARTEMN4";
 
   const button = document.createElement("button");
   button.className = "small-btn";
   button.textContent = "СЛУШАТЬ";
-  button.onclick = () => playTrack(track, button);
 
-  info.append(title, subtitle, button);
-  card.append(wrap, info);
+  button.addEventListener("click", () => {
+    playTrack(track, button);
+  });
+
+  info.append(title, artist, button);
+  card.append(img, info);
 
   return card;
 }
 
-// Альбомные треки
-const albumContent = document.getElementById("albumContent");
-
 albumTracks.forEach(track => {
-  albumContent.appendChild(createTrackCard(track, true));
+  albumContent.appendChild(makeTrackCard(track, true));
 });
-
-// Отдельные синглы
-const singlesContainer = document.getElementById("singleTracks");
 
 singleTracks.forEach(track => {
-  singlesContainer.appendChild(createTrackCard(track));
+  singlesContainer.appendChild(makeTrackCard(track, false));
 });
 
-// Запуск музыки
 function playTrack(track, button) {
+  if (currentTrack === track && !player.paused) {
+    player.pause();
+    button.textContent = "СЛУШАТЬ";
+    document.getElementById("playerStatus").textContent = "Пауза";
+    return;
+  }
+
   currentTrack = track;
 
+  document.querySelectorAll(".small-btn").forEach(btn => {
+    btn.textContent = "СЛУШАТЬ";
+  });
+
+  button.textContent = "ПАУЗА";
+
   document.getElementById("nowPlaying").textContent = track.name;
-  document.getElementById("playerStatus").textContent = "Загрузка трека...";
+  document.getElementById("playerStatus").textContent = "Загрузка...";
 
   player.src = encodeURI(track.audio);
   player.load();
@@ -653,41 +571,24 @@ function playTrack(track, button) {
   player.play().then(() => {
     document.getElementById("playerStatus").textContent = "Воспроизведение";
   }).catch(() => {
+    button.textContent = "СЛУШАТЬ";
     document.getElementById("playerStatus").textContent =
-      "Не удалось запустить. Проверь аудиофайл в папке audio.";
+      "Не удалось загрузить аудио. Проверь файл.";
   });
 }
 
 player.addEventListener("ended", () => {
   document.getElementById("playerStatus").textContent = "Трек закончился";
+  document.querySelectorAll(".small-btn").forEach(btn => {
+    btn.textContent = "СЛУШАТЬ";
+  });
 });
 
 player.addEventListener("error", () => {
   if (!currentTrack) return;
-
   document.getElementById("playerStatus").textContent =
-    "Ошибка загрузки. Проверь название и формат аудиофайла.";
+    "Ошибка загрузки аудио. Проверь название файла.";
 });
-
-// Будущий релиз
-function updateRelease() {
-  const release = document.getElementById("newRelease");
-  const title = document.getElementById("releaseTitle");
-  const status = document.getElementById("releaseStatus");
-
-  if (RELEASE_LIVE) {
-    release.classList.add("release-live");
-    title.textContent = "Сделал";
-    status.textContent = "УЖЕ ВЫШЕЛ • СЛУШАЙ";
-  } else {
-    release.classList.remove("release-live");
-    title.textContent = "Скоро — Сделал";
-    status.textContent = "Релиз • 28.12.2026";
-  }
-}
-
-updateRelease();
-
 </script>
 
 </body>
