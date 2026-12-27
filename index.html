@@ -230,6 +230,126 @@
 body.release-mode .release-cover{box-shadow:0 0 28px #b99aff55,0 8px 28px #0008;border-color:#c5a8ff99}
 @media(max-width:600px){.release-cover{width:92px;height:92px}}
 
+
+/* REAL TALK / СДЕЛАЛ — палитра с обложки: графит, холодный голубовато-серый и дерево */
+body.release-mode{
+  background:
+    radial-gradient(ellipse at 50% 0%,#cbd6d51c,transparent 48%),
+    linear-gradient(135deg,#171a1b 0%,#252a2b 48%,#111415 100%);
+  color:#edf0ed;
+}
+body.release-mode::before{
+  background:
+    radial-gradient(ellipse at 15% 20%,#a9977418,transparent 42%),
+    radial-gradient(ellipse at 85% 0%,#dbe5e51c,transparent 45%);
+}
+body.release-mode header{
+  background:#15191aeb;
+  border-bottom-color:#596160;
+  box-shadow:0 8px 30px #0005;
+}
+body.release-mode nav a{color:#c0c8c5}
+body.release-mode nav a:hover{color:#e2d2b5}
+body.release-mode .hero h1{
+  color:#e4e9e7;
+  text-shadow:0 0 18px #dce8e855,0 0 48px #a9977440;
+}
+body.release-mode .hero p,
+body.release-mode .muted,
+body.release-mode .platform-heading{color:#b9c3c0}
+body.release-mode h2{color:#e4e9e7}
+body.release-mode .album,
+body.release-mode .track,
+body.release-mode .release,
+body.release-mode .about-card{
+  background:linear-gradient(145deg,#303637,#1c2122 72%,#252729);
+  border-color:#58615f;
+  box-shadow:0 12px 32px #0005,inset 0 1px 0 #ffffff0b;
+}
+body.release-mode .album:hover,
+body.release-mode .track:hover,
+body.release-mode .release:hover,
+body.release-mode .about-card:hover{
+  border-color:#c0ad89;
+  box-shadow:0 12px 35px #0007,0 0 24px #c0ad8920;
+}
+body.release-mode button{
+  background:linear-gradient(135deg,#d9e2df35,#a9977425 58%,#ffffff0a);
+  color:#f1f3f0;
+  border:1px solid #aebbb7a6;
+  border-top-color:#e4ece8;
+  box-shadow:inset 0 1px 0 #ffffff30,0 6px 22px #0005;
+}
+body.release-mode button:hover{
+  background:linear-gradient(135deg,#e1eae955,#b6a17b55);
+  border-color:#e3d3b5;
+  box-shadow:inset 0 1px 0 #ffffff50,0 8px 28px #0007;
+}
+body.release-mode .lyrics-button,
+body.release-mode .gallery-dot{
+  background:#485150;
+  color:#e5d6b8;
+  border-color:#9ca9a6;
+}
+body.release-mode .platform{
+  background:linear-gradient(135deg,#dce5e322,#a9977420 58%,#ffffff08);
+  border-color:#77827f;
+  color:#f0f2ef;
+}
+body.release-mode .platform:hover{border-color:#e0d0b1;background:#dce5e333}
+body.release-mode .platform-icon{
+  background:linear-gradient(145deg,#56615f,#353c3b);
+  color:#e6d6b8;
+}
+body.release-mode .links-note,
+body.release-mode footer{color:#a7b0ad}
+body.release-mode .now{
+  background:#252c2c;
+  border-color:#899693;
+  color:#edf1ee;
+}
+body.release-mode .lyrics-overlay,
+body.release-mode .karaoke-overlay{background:#080b0bed}
+body.release-mode .lyrics-window,
+body.release-mode .karaoke-window{
+  background:radial-gradient(ellipse at 50% 0%,#cbd9d91c,transparent 55%),linear-gradient(145deg,#303738,#171b1c);
+  border-color:#82908c;
+}
+body.release-mode .lyrics-header,
+body.release-mode .karaoke-top,
+body.release-mode .karaoke-controls{border-color:#687370}
+body.release-mode .lyrics-content{color:#e0e5e1}
+body.release-mode .lyrics-header p,
+body.release-mode .karaoke-top p,
+body.release-mode .karaoke-time,
+body.release-mode .karaoke-hint{color:#b7c1bd}
+body.release-mode .karaoke-line{color:#9ba6a2}
+body.release-mode .karaoke-line.past{color:#c1c9c4}
+body.release-mode .karaoke-line.active{
+  color:#f5f4ed;
+  text-shadow:0 0 12px #d5e0dc99,0 0 30px #a9977466;
+}
+body.release-mode .karaoke-progress{accent-color:#c7b28d}
+body.release-mode .release-cover{
+  border-color:#d6e0dc;
+  box-shadow:0 0 0 1px #a9977455,0 12px 30px #0008;
+}
+body.release-mode .artist-gallery-frame{
+  border-color:#77827f;
+  box-shadow:0 12px 40px #0008;
+}
+body.release-mode .gallery-arrow{
+  background:#1b2020e8;
+  border-color:#b7c2be;
+  color:#f1e7d4;
+}
+body.release-mode .gallery-dot.active{background:#d6c19a}
+body.release-mode .release .question{
+  background:linear-gradient(145deg,#596461,#303737);
+  color:#eee2c9;
+  box-shadow:0 0 28px #d5e0dc22;
+}
+
 </style>
 </head>
 <body>
