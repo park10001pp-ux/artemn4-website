@@ -163,7 +163,7 @@
 .karaoke-progress{display:block;width:100%;height:4px;margin:0;accent-color:#c5a8ff}
 .karaoke-time-row{display:flex;justify-content:space-between;margin-top:8px}
 .karaoke-time{font-size:12px;color:#a99bb8}
-.karaoke-main-controls{display:flex;align-items:center;justify-content:center;gap:clamp(42px,15vw,86px);margin-top:22px}
+.karaoke-main-controls{display:flex;align-items:center;justify-content:center;gap:0;margin-top:22px}
 .karaoke-play{width:76px;height:76px;min-width:76px;margin:0;padding:0;border-radius:50%;font-size:31px;background:#f4efff;color:#21182d;border:0;box-shadow:0 8px 28px #0005;display:grid;place-items:center}
 .karaoke-play:hover{background:#fff;box-shadow:0 8px 30px #b99aff44}
 .player-side{width:44px;height:44px;margin:0;padding:0;border:0;border-radius:50%;background:transparent;box-shadow:none;color:#cfc4dc;font-size:31px;display:grid;place-items:center}
@@ -172,7 +172,7 @@
 .favorite-track.active{color:#ff8db7}
 .karaoke-hint{margin-top:17px;font-size:11px;color:#766b83;text-align:center}
 @media(min-width:700px){.karaoke-window{height:min(900px,94vh);max-height:94vh;border:1px solid #765b9a;border-radius:24px;padding:0 30px}.karaoke-overlay{padding:18px}}
-@media(max-width:600px){.karaoke-window{padding:0 18px}.karaoke-track-meta{padding:12px 0 15px}.karaoke-cover{width:58px;height:58px;flex-basis:58px}.karaoke-track-title h3{font-size:19px}.karaoke-stage{padding:calc(50% - 42px) 12px;gap:20px}.karaoke-line{font-size:18px;line-height:1.5}.karaoke-play{width:70px;height:70px;min-width:70px}.karaoke-main-controls{gap:58px}}
+@media(max-width:600px){.karaoke-window{padding:0 18px}.karaoke-track-meta{padding:12px 0 15px}.karaoke-cover{width:58px;height:58px;flex-basis:58px}.karaoke-track-title h3{font-size:19px}.karaoke-stage{padding:calc(50% - 42px) 12px;gap:20px}.karaoke-line{font-size:18px;line-height:1.5}.karaoke-play{width:70px;height:70px;min-width:70px}.karaoke-main-controls{gap:0}}
 
 
 /* Финальная геометрия караоке: активная строка всегда по центру окна */
@@ -196,6 +196,35 @@
   .karaoke-stage{padding:0 8px;gap:18px;}
   .karaoke-line{font-size:18px;line-height:1.5;padding:5px 4px;}
 }
+
+/* Исправление караоке: ограниченное окно, первая строка сразу по центру */
+.karaoke-window{height:min(920px,100dvh);max-height:100dvh;min-height:0;}
+.karaoke-stage-wrap{flex:1 1 0;min-height:0;height:auto;align-items:stretch;overflow:hidden;}
+.karaoke-stage{
+  box-sizing:border-box;width:100%;height:100%;min-height:0;max-height:none;flex:1 1 0;
+  display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;
+  padding:0 14px;gap:14px;text-align:center;
+  overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;overflow-anchor:none;
+  scroll-behavior:smooth;scrollbar-width:none;-ms-overflow-style:none;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 19%,#000 81%,transparent 100%);
+  mask-image:linear-gradient(to bottom,transparent 0%,#000 19%,#000 81%,transparent 100%);
+}
+.karaoke-stage::before,.karaoke-stage::after{content:"";display:block;flex:0 0 calc(50% - 19px);pointer-events:none;}
+.karaoke-stage::-webkit-scrollbar{display:none}
+.karaoke-line{display:block;flex:0 0 auto;width:100%;margin:0;padding:4px 8px;text-align:center;font-size:clamp(17px,4vw,22px);line-height:1.45;overflow-wrap:normal;word-break:normal;color:#a99bb8;opacity:.14;transform:none!important;}
+.karaoke-line.past{color:#c7b8d8;opacity:.24;}
+.karaoke-line.near{color:#d8cce5;opacity:.52;}
+.karaoke-line.active{color:#fff;opacity:1;text-shadow:0 0 14px #c59aff77;transform:none!important;}
+@media(max-width:600px){
+  .karaoke-window{width:100%;height:100dvh;max-height:100dvh;padding:0 18px;}
+  .karaoke-top{flex-basis:58px;height:58px;}
+  .karaoke-track-meta{flex:0 0 auto;padding:12px 0 15px;}
+  .karaoke-stage-wrap{flex:1 1 0;min-height:0;}
+  .karaoke-stage{padding:0 8px;gap:14px;}
+  .karaoke-line{font-size:18px;line-height:1.45;padding:4px 4px;}
+  .karaoke-controls{flex:0 0 auto;padding:14px 0 max(18px,env(safe-area-inset-bottom));}
+}
+
 </style>
 </head>
 <body>
@@ -256,7 +285,7 @@ G.O.A.T, как collector — не считаю money (деньги).
   <div class="karaoke-track-meta"><div class="karaoke-cover"><img src="covers/ТРАНЖИРА.jpg" alt="Обложка Транжира"></div><div class="karaoke-track-title"><h3>Транжира</h3><p>Artemn4 feat. Bubrusuk</p></div><div class="karaoke-meta-actions"><button class="meta-icon" id="shareTrack" aria-label="Поделиться" title="Поделиться">↗</button><button class="meta-icon" id="moreTrack" aria-label="Ещё" title="Ещё">•••</button></div><div class="karaoke-more-menu" id="karaokeMoreMenu"><button id="copyTrackLink">Скопировать ссылку</button><button id="openFullLyrics">Открыть полный текст</button></div></div>
   <div class="karaoke-stage-wrap"><div class="karaoke-stage" id="karaokeStage"></div></div>
   <div class="karaoke-controls"><input class="karaoke-progress" id="karaokeProgress" type="range" min="0" max="99" step="0.05" value="0" aria-label="Перемотка трека"><div class="karaoke-time-row"><span class="karaoke-time" id="karaokeCurrent">0:00</span><span class="karaoke-time" id="karaokeDuration">1:39</span></div>
-    <div class="karaoke-main-controls"><button class="player-side" id="repeatTrack" aria-label="Повторять трек" title="Повтор">⟲</button><button class="karaoke-play" id="karaokePlay" aria-label="Пауза">Ⅱ</button><button class="player-side favorite-track" id="favoriteTrack" aria-label="Добавить в избранное" title="В избранное">♡</button></div>
+    <div class="karaoke-main-controls"><button class="karaoke-play" id="karaokePlay" aria-label="Пауза">Ⅱ</button></div>
     <p class="karaoke-hint">Нажми на строку, чтобы перейти к ней</p></div>
 </div></div>
 <footer>© 2026 Artemn4. ALL RIGHTS RESERVED.</footer>
@@ -325,13 +354,14 @@ document.addEventListener('DOMContentLoaded',()=>{
     const lineRect=line.getBoundingClientRect();
     const lineTop=lineRect.top-stageRect.top+karaokeStage.scrollTop;
     const target=lineTop-(karaokeStage.clientHeight-line.offsetHeight)/2;
-    karaokeStage.scrollTo({top:Math.max(0,target),behavior});
+    karaokeStage.scrollTo({top:Math.max(0,Math.min(target,karaokeStage.scrollHeight-karaokeStage.clientHeight)),behavior});
   }
   function updateKaraoke(){
     const time=player.currentTime||0;
     if(!karaokeSeeking)karaokeProgress.value=time;
     karaokeCurrent.textContent=formatTime(time);
-    const duration=Number.isFinite(player.duration)&&player.duration>0?player.duration:99.24;
+    const isTранжира=(player.dataset.trackPath||'').includes('Транжира');
+    const duration=isTранжира?99.242:(Number.isFinite(player.duration)&&player.duration>0?player.duration:99.24);
     karaokeProgress.max=duration;
     karaokeDuration.textContent=formatTime(duration);
 
@@ -343,12 +373,14 @@ document.addEventListener('DOMContentLoaded',()=>{
     }
     if(player.ended)active=karaokeLines.length-1;
     if(active!==karaokeActiveIndex){
+      const firstUpdate=karaokeActiveIndex===-1;
       karaokeActiveIndex=active;
       [...karaokeStage.children].forEach((el,index)=>{
         el.classList.toggle('active',index===active);
         el.classList.toggle('past',index<active);
+        el.classList.toggle('near',Math.abs(index-active)===1);
       });
-      requestAnimationFrame(()=>centerKaraokeLine(active,'smooth'));
+      requestAnimationFrame(()=>centerKaraokeLine(active,firstUpdate?'auto':'smooth'));
     }
     karaokePlay.textContent=player.paused?'▶':'Ⅱ';
   }
@@ -385,13 +417,11 @@ document.addEventListener('DOMContentLoaded',()=>{
     updateKaraoke();
     startCurrentTrack();
   }
-  renderKaraoke();player.addEventListener('timeupdate',updateKaraoke);player.addEventListener('loadedmetadata',updateKaraoke);player.addEventListener('durationchange',updateKaraoke);
+  renderKaraoke();player.addEventListener('timeupdate',()=>{if((player.dataset.trackPath||'').includes('Транжира')&&player.currentTime>=99.242){player.pause();player.currentTime=99.242;updateKaraoke();return;}updateKaraoke()});player.addEventListener('loadedmetadata',updateKaraoke);player.addEventListener('durationchange',updateKaraoke);
   karaokePlay.addEventListener('click',()=>{if(player.ended){player.currentTime=0;updateKaraoke()}if(player.paused)startCurrentTrack();else player.pause()});
   karaokeProgress.addEventListener('input',()=>{karaokeSeeking=true;karaokeCurrent.textContent=formatTime(Number(karaokeProgress.value))});karaokeProgress.addEventListener('change',()=>{player.currentTime=Number(karaokeProgress.value);karaokeSeeking=false;updateKaraoke()});
   const closeKaraoke=()=>karaokeOverlay.classList.remove('open');document.getElementById('closeKaraoke').addEventListener('click',closeKaraoke);karaokeOverlay.addEventListener('click',e=>{if(e.target===karaokeOverlay)closeKaraoke()});
-  const repeatTrack=document.getElementById('repeatTrack'),favoriteTrack=document.getElementById('favoriteTrack'),moreTrack=document.getElementById('moreTrack'),moreMenu=document.getElementById('karaokeMoreMenu');
-  repeatTrack.addEventListener('click',()=>{player.loop=!player.loop;repeatTrack.classList.toggle('active',player.loop);repeatTrack.setAttribute('aria-pressed',String(player.loop))});
-  favoriteTrack.addEventListener('click',()=>{favoriteTrack.classList.toggle('active');favoriteTrack.textContent=favoriteTrack.classList.contains('active')?'♥':'♡';favoriteTrack.setAttribute('aria-pressed',String(favoriteTrack.classList.contains('active')))});
+  const moreTrack=document.getElementById('moreTrack'),moreMenu=document.getElementById('karaokeMoreMenu');
   moreTrack.addEventListener('click',()=>moreMenu.classList.toggle('open'));
   document.getElementById('copyTrackLink').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(location.href+'#release');document.getElementById('copyTrackLink').textContent='Ссылка скопирована'}catch(e){document.getElementById('copyTrackLink').textContent='Не удалось скопировать'}moreMenu.classList.remove('open')});
   document.getElementById('openFullLyrics').addEventListener('click',()=>{moreMenu.classList.remove('open');closeKaraoke();document.getElementById('lyricsOverlay').classList.add('open')});
