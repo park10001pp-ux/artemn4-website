@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -6,934 +5,123 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#100b19">
 <title>Artemn4 — Official Website</title>
-
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{
-background:linear-gradient(135deg,#100b19,#09070e 45%,#171024);
-background-attachment:fixed;color:#fff;font-family:Arial,sans-serif;
-min-height:100vh;overflow-x:hidden;
-}
-body::before{
-content:"";position:fixed;inset:0;
-background:radial-gradient(ellipse at 50% 0%,#6e43a51c,transparent 55%);
-pointer-events:none;z-index:-1;
-}
-header{
-padding:25px 7%;display:flex;justify-content:space-between;
-align-items:center;border-bottom:1px solid #392b49;
-background:#0d0915cc;backdrop-filter:blur(15px);
-position:relative;z-index:10;
-}
-.logo{font-size:25px;font-weight:900;letter-spacing:2px;animation:logoAppear 1.2s ease both}
-nav a{color:#aaa;text-decoration:none;margin-left:20px;font-size:13px;transition:.3s}
-nav a:hover{color:#c3a6ff}
-main{max-width:1100px;margin:auto;padding:55px 20px}
-.hero{text-align:center;padding:55px 0 65px}
-.hero h1{
-font-size:clamp(42px,9vw,85px);letter-spacing:5px;
-animation:logoAppear 1.3s ease both;text-shadow:0 0 35px #b99aff44;
-}
-.hero p{color:#a99bb8;margin-top:15px;letter-spacing:3px;animation:fadeUp 1.3s ease .2s both}
-/* Разделы должны оставаться видимыми даже если анимация или JavaScript не запустились */
-.section{margin-bottom:65px;opacity:1;transform:none;transition:opacity .8s ease,transform .8s ease}
-.section.visible{opacity:1;transform:translateY(0)}
-h2{font-size:25px;margin-bottom:25px}
-.album,.track,.release,.about-card{
-background:linear-gradient(135deg,#1b1525,#13101a);
-border:1px solid #392b49;border-radius:18px;padding:20px;
-transition:border-color .3s,box-shadow .3s,transform .3s;
-}
-.album:hover,.track:hover,.release:hover,.about-card:hover{
-border-color:#8060aa;box-shadow:0 8px 35px #9b70e51a;
-}
-.album-top{display:flex;gap:22px;align-items:center}
-.album-cover{width:180px;height:180px;object-fit:cover;border-radius:12px;box-shadow:0 8px 25px #0007}
-.album-info h3{font-size:27px;margin-bottom:10px}
-.muted{color:#a99bb8;font-size:14px}
-button{
-background:#b99aff;color:#100b18;border:0;padding:12px 19px;
-border-radius:9px;font-weight:bold;cursor:pointer;margin-top:17px;transition:.25s;
-}
-button:hover{background:#d1bdff;transform:translateY(-2px);box-shadow:0 5px 20px #b99aff55}
-.album-tracks{display:none;margin-top:25px}
-.album-tracks.open{display:block}
-.track-list{display:grid;gap:12px;margin-top:20px}
-.track{display:flex;align-items:center;gap:15px}
-.track img{width:76px;height:76px;object-fit:cover;border-radius:9px}
-.track-info{flex:1;min-width:0}
-.track-info h3{font-size:16px;margin-bottom:6px}
-.track button{margin:0;padding:10px 15px}
-.track-actions{display:flex;align-items:center;gap:8px}
-.lyrics-button{
-width:40px;height:40px;padding:0;margin:0;
-background:#302143;color:#d0b6ff;border:1px solid #624b7c;
-font-size:17px;flex-shrink:0;
-}
-.lyrics-button:hover{background:#49315f}
-.release{display:flex;align-items:center;gap:20px}
-.question{
-width:100px;height:100px;flex-shrink:0;display:grid;place-items:center;
-background:#302143;border-radius:12px;font-size:55px;color:#c5a8ff;
-box-shadow:0 0 25px #b99aff18;
-}
-.platform-group{margin-bottom:30px}
-.platform-heading{color:#a99bb8;font-size:13px;letter-spacing:2px;text-transform:uppercase;margin-bottom:14px}
-.platform-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
-.platform{
-display:flex;align-items:center;gap:14px;min-height:72px;padding:14px 18px;
-background:linear-gradient(135deg,#21182c,#110e17);
-border:1px solid #392b49;border-radius:13px;color:white;text-decoration:none;transition:.25s;
-}
-.platform:hover{border-color:#a987e8;background:#261b35;transform:translateY(-3px);box-shadow:0 8px 25px #9b70e522}
-.platform-icon{
-width:42px;height:42px;flex-shrink:0;display:grid;place-items:center;
-border-radius:11px;background:#352646;color:#d0b6ff;font-weight:900;font-size:18px;
-}
-.platform-name{font-size:15px;font-weight:bold}
-.links-note{color:#81768e;font-size:12px;margin-top:18px}
-.about-card{padding:30px}
-.about-card p{color:#b9afc5;font-size:15px;line-height:1.9;margin-bottom:16px}
-.about-card p:last-child{margin-bottom:0}
-.now{
-position:fixed;bottom:15px;left:50%;transform:translateX(-50%);
-background:#21182c;border:1px solid #55416c;border-radius:30px;
-padding:12px 20px;font-size:13px;display:none;max-width:90%;
-z-index:20;box-shadow:0 5px 25px #0008;
-}
-
-/* Окно текста песни */
-.lyrics-overlay{
-position:fixed;inset:0;background:#05030bd9;backdrop-filter:blur(12px);
-z-index:100;display:none;align-items:center;justify-content:center;padding:18px;
-}
-.lyrics-overlay.open{display:flex}
-.lyrics-window{
-width:100%;max-width:650px;max-height:85vh;overflow:hidden;
-background:linear-gradient(145deg,#21182d,#100c17);
-border:1px solid #55416c;border-radius:20px;
-box-shadow:0 20px 80px #000a;
-animation:fadeUp .3s ease both;
-display:flex;flex-direction:column;
-}
-.lyrics-header{
-padding:22px 24px;border-bottom:1px solid #392b49;
-display:flex;justify-content:space-between;align-items:center;
-}
-.lyrics-header h3{font-size:20px}
-.lyrics-header p{color:#a99bb8;font-size:13px;margin-top:5px}
-.lyrics-close{
-width:38px;height:38px;padding:0;margin:0;background:#302143;
-color:white;font-size:23px;border:1px solid #55416c;
-}
-.lyrics-content{
-padding:25px 24px 35px;overflow-y:auto;
-color:#d9d0e4;font-size:16px;line-height:1.9;
-white-space:pre-line;
-}
-.lyrics-content p{margin-bottom:22px}
-.lyrics-content p:last-child{margin-bottom:0}
-.lyrics-content::-webkit-scrollbar{width:5px}
-.lyrics-content::-webkit-scrollbar-thumb{background:#624b7c;border-radius:10px}
-
-
-/* Галерея фотографий артиста */
-.artist-gallery{width:min(100%,390px);margin:0 auto 30px;position:relative}
-.artist-gallery-frame{width:100%;height:430px;overflow:hidden;border-radius:18px;border:1px solid #49365e;background:#171024;box-shadow:0 12px 40px #0008}
-.artist-gallery-frame img{display:block;width:100%;height:100%;object-fit:cover;transition:opacity .25s ease}
-.gallery-arrow{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;padding:0;margin:0;border-radius:50%;background:#100b19cc;color:#fff;border:1px solid #ffffff44;font-size:25px;display:grid;place-items:center}
-.gallery-arrow:hover{background:#b99aff;color:#100b18}
-.gallery-prev{left:12px}.gallery-next{right:12px}
-.gallery-dots{display:flex;justify-content:center;gap:9px;margin-top:14px}
-.gallery-dot{width:9px;height:9px;padding:0;margin:0;border-radius:50%;background:#655873;box-shadow:none}
-.gallery-dot.active{background:#c5a8ff;transform:scale(1.25)}
-.gallery-dot:hover{background:#d1bdff;transform:none;box-shadow:none}
-@media(max-width:600px){.artist-gallery{width:min(100%,330px);margin-bottom:25px}.artist-gallery-frame{height:390px}}
-
-footer{text-align:center;color:#756b80;padding:30px;font-size:12px}
-@keyframes logoAppear{
-from{opacity:0;transform:translateY(18px);filter:blur(7px)}
-to{opacity:1;transform:translateY(0);filter:blur(0)}
-}
-@keyframes fadeUp{
-from{opacity:0;transform:translateY(15px)}
-to{opacity:1;transform:translateY(0)}
-}
-@media(max-width:700px){.platform-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:600px){
-header{padding:20px;flex-direction:column;gap:17px}
-nav a{margin:0 7px;font-size:12px}
-main{padding:30px 15px}
-.album-top{align-items:flex-start}
-.album-cover{width:115px;height:115px}
-.album-info h3{font-size:21px}
-.track{gap:10px;padding:12px}
-.track img{width:60px;height:60px}
-.track-info h3{font-size:14px}
-.track-actions{gap:6px}
-.track button{padding:9px;font-size:11px}
-.lyrics-button{width:35px;height:35px;padding:0;font-size:15px}
-.release{align-items:flex-start}
-.platform{padding:12px 10px;gap:9px}
-.platform-icon{width:35px;height:35px;font-size:15px}
-.platform-name{font-size:13px}
-.about-card{padding:20px}
-.about-card p{font-size:14px}
-.lyrics-content{font-size:15px;padding:20px}
-}
-@media(prefers-reduced-motion:reduce){
-html{scroll-behavior:auto}
-*,*::before,*::after{animation:none!important;transition:none!important}
-.section{opacity:1;transform:none}
-}
-
-/* Liquid Glass + автоматические оформления */
-button{
-  background:linear-gradient(135deg,#ffffff35,#ffffff0b 55%,#b99aff22);
-  color:#f8f3ff;
-  border:1px solid #ffffff55;
-  border-top-color:#ffffff99;
-  border-radius:14px;
-  padding:12px 19px;
-  font-weight:700;
-  cursor:pointer;
-  margin-top:17px;
-  transition:background .25s ease,box-shadow .25s ease,border-color .25s ease;
-  -webkit-backdrop-filter:blur(18px) saturate(160%);
-  backdrop-filter:blur(18px) saturate(160%);
-  box-shadow:inset 0 1px 0 #ffffff35,0 6px 22px #0004;
-}
-button:hover{
-  background:linear-gradient(135deg,#ffffff50,#ffffff18 55%,#b99aff38);
-  border-color:#ffffff99;
-  box-shadow:inset 0 1px 0 #ffffff55,0 8px 28px #b99aff35;
-  transform:none;
-}
-button:active{transform:scale(.97);box-shadow:inset 0 2px 8px #0004}
-.platform{
-  background:linear-gradient(135deg,#ffffff20,#ffffff08 55%,#b99aff12);
-  border-color:#ffffff35;
-  -webkit-backdrop-filter:blur(18px) saturate(150%);
-  backdrop-filter:blur(18px) saturate(150%);
-  box-shadow:inset 0 1px 0 #ffffff20,0 6px 22px #0003;
-}
-.platform:hover{
-  background:linear-gradient(135deg,#ffffff35,#ffffff12 55%,#b99aff25);
-  border-color:#ffffff75;
-  transform:none;
-}
-.lyrics-button,.lyrics-close,.gallery-arrow,.gallery-dot{
-  -webkit-backdrop-filter:blur(16px);
-  backdrop-filter:blur(16px);
-}
-.gallery-arrow:hover,.gallery-dot:hover{transform:translateY(-50%)}
-.gallery-dot:hover{transform:none}
-
-/* Новый визуальный стиль после выхода релиза */
-body.release-mode{
-  background:radial-gradient(ellipse at 50% 0%,#4c2b72 0%,transparent 42%),
-             linear-gradient(135deg,#100b19,#09070e 48%,#1c1028);
-}
-body.release-mode .hero h1{
-  text-shadow:0 0 18px #d6b7ff88,0 0 55px #a46cff66;
-}
-body.release-mode .release{
-  border-color:#b99aff99;
-  box-shadow:0 0 35px #a46cff24,inset 0 1px 0 #ffffff18;
-}
-body.release-mode .release .question{
-  background:linear-gradient(145deg,#8b5bd0,#34204c);
-  color:#fff;
-  box-shadow:0 0 35px #b99aff66;
-}
-
-/* Новогодние украшения */
-#holidayGarland{
-  position:fixed;top:0;left:0;width:100%;height:34px;
-  z-index:30;pointer-events:none;overflow:hidden;
-  border-top:2px solid #d8c5a0;
-  background:linear-gradient(180deg,#0b0910aa,transparent);
-}
-#holidayGarland::before{
-  content:"";position:absolute;left:-2%;top:-19px;width:104%;height:38px;
-  border-bottom:2px solid #d8c5a0;border-radius:0 0 50% 50%;
-}
-.garland-lights{
-  position:absolute;inset:0;display:flex;justify-content:space-around;
-  align-items:flex-start;padding:12px 3% 0;
-}
-.garland-lights i{
-  width:8px;height:12px;border-radius:50% 50% 45% 45%;
-  background:#ffdf8a;box-shadow:0 0 9px 3px #ffdf8a99;
-  animation:lightGlow 1.8s ease-in-out infinite alternate;
-}
-.garland-lights i:nth-child(3n){background:#ff6578;box-shadow:0 0 10px 3px #ff657899;animation-delay:.4s}
-.garland-lights i:nth-child(3n + 1){background:#8ee8bd;box-shadow:0 0 10px 3px #8ee8bd99;animation-delay:.8s}
-#snowLayer{
-  position:fixed;inset:0;pointer-events:none;z-index:25;overflow:hidden;
-}
-.snowflake{
-  position:absolute;top:-20px;color:#fff;opacity:.85;
-  text-shadow:0 0 8px #fff;
-  animation:snowFall linear infinite;
-  user-select:none;
-}
-@keyframes snowFall{
-  0%{transform:translate3d(0,-5vh,0) rotate(0deg);opacity:0}
-  10%{opacity:.9}
-  90%{opacity:.8}
-  100%{transform:translate3d(45px,110vh,0) rotate(260deg);opacity:0}
-}
-@keyframes lightGlow{
-  from{filter:brightness(.7);opacity:.65}
-  to{filter:brightness(1.5);opacity:1}
-}
-@media(prefers-reduced-motion:reduce){
-  .snowflake,.garland-lights i{animation:none!important}
-}
-
-
-/* Караоке Artemn4 — Транжира */
-.karaoke-overlay{
-  position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;
-  padding:18px;background:#05030bf0;backdrop-filter:blur(16px);
-}
-.karaoke-overlay.open{display:flex}
-.karaoke-window{
-  width:100%;max-width:760px;max-height:90vh;display:flex;flex-direction:column;overflow:hidden;
-  border:1px solid #765b9a;border-radius:22px;
-  background:radial-gradient(ellipse at 50% 0%,#50316d66,transparent 55%),linear-gradient(145deg,#21182d,#100c17);
-  box-shadow:0 24px 90px #000c,inset 0 1px 0 #ffffff20;
-}
-.karaoke-top{padding:20px 22px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff18}
-.karaoke-top h3{font-size:20px}.karaoke-top p{color:#aa9ab9;font-size:12px;margin-top:5px}
-.karaoke-close{margin:0;width:38px;height:38px;padding:0;font-size:22px}
-.karaoke-stage{
-  min-height:310px;max-height:52vh;overflow-y:auto;padding:35px 24px;
-  display:flex;flex-direction:column;justify-content:center;gap:17px;text-align:center;
-}
-.karaoke-line{
-  color:#82768f;font-size:clamp(17px,3vw,23px);font-weight:700;line-height:1.55;
-  transition:color .22s,text-shadow .22s,transform .22s;opacity:.62;
-}
-.karaoke-line.active{
-  color:#fff;opacity:1;transform:scale(1.025);
-  text-shadow:0 0 12px #c59aff,0 0 32px #9b70e577;
-}
-.karaoke-line.past{color:#b9a7ce;opacity:.78}
-.karaoke-controls{padding:18px 22px 22px;border-top:1px solid #ffffff18}
-.karaoke-progress{width:100%;accent-color:#c5a8ff;cursor:pointer}
-.karaoke-control-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}
-.karaoke-play{min-width:125px;margin:0}
-.karaoke-time{font-size:12px;color:#a99bb8;font-variant-numeric:tabular-nums}
-.karaoke-hint{font-size:11px;color:#81768e;text-align:center;margin-top:12px}
-@media(max-width:600px){
-  .karaoke-window{max-height:92vh}
-  .karaoke-stage{min-height:290px;padding:25px 16px;gap:14px}
-  .karaoke-line{font-size:18px}
-}
-
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{background:linear-gradient(135deg,#100b19,#09070e 45%,#171024);background-attachment:fixed;color:#fff;font-family:Arial,sans-serif;min-height:100vh;overflow-x:hidden}body::before{content:"";position:fixed;inset:0;background:radial-gradient(ellipse at 50% 0%,#6e43a51c,transparent 55%);pointer-events:none;z-index:-1}header{padding:25px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #392b49;background:#0d0915cc;backdrop-filter:blur(15px);position:relative;z-index:10}.logo{font-size:25px;font-weight:900;letter-spacing:2px;animation:logoAppear 1.2s ease both}nav a{color:#aaa;text-decoration:none;margin-left:20px;font-size:13px;transition:.3s}nav a:hover{color:#c3a6ff}main{max-width:1100px;margin:auto;padding:55px 20px}.hero{text-align:center;padding:55px 0 65px}.hero h1{font-size:clamp(42px,9vw,85px);letter-spacing:5px;animation:logoAppear 1.3s ease both;text-shadow:0 0 35px #b99aff44}.hero p{color:#a99bb8;margin-top:15px;letter-spacing:3px;animation:fadeUp 1.3s ease .2s both}.section{margin-bottom:65px;opacity:1;transform:none;transition:opacity .8s ease,transform .8s ease}.section.visible{opacity:1;transform:translateY(0)}h2{font-size:25px;margin-bottom:25px}.album,.track,.release,.about-card{background:linear-gradient(135deg,#1b1525,#13101a);border:1px solid #392b49;border-radius:18px;padding:20px;transition:border-color .3s,box-shadow .3s,transform .3s}.album:hover,.track:hover,.release:hover,.about-card:hover{border-color:#8060aa;box-shadow:0 8px 35px #9b70e51a}.album-top{display:flex;gap:22px;align-items:center}.album-cover{width:180px;height:180px;object-fit:cover;border-radius:12px;box-shadow:0 8px 25px #0007}.album-info h3{font-size:27px;margin-bottom:10px}.muted{color:#a99bb8;font-size:14px}button{background:linear-gradient(135deg,#ffffff35,#ffffff0b 55%,#b99aff22);color:#f8f3ff;border:1px solid #ffffff55;border-top-color:#ffffff99;border-radius:14px;padding:12px 19px;font-weight:700;cursor:pointer;margin-top:17px;transition:.25s;backdrop-filter:blur(18px) saturate(160%);box-shadow:inset 0 1px 0 #ffffff35,0 6px 22px #0004}button:hover{background:linear-gradient(135deg,#ffffff50,#ffffff18 55%,#b99aff38);border-color:#ffffff99;box-shadow:inset 0 1px 0 #ffffff55,0 8px 28px #b99aff35}button:active{transform:scale(.97)}.album-tracks{display:none;margin-top:25px}.album-tracks.open{display:block}.track-list{display:grid;gap:12px;margin-top:20px}.track{display:flex;align-items:center;gap:15px}.track img{width:76px;height:76px;object-fit:cover;border-radius:9px}.track-info{flex:1;min-width:0}.track-info h3{font-size:16px;margin-bottom:6px}.track button{margin:0;padding:10px 15px}.track-actions{display:flex;align-items:center;gap:8px}.lyrics-button{width:40px;height:40px;padding:0;margin:0;background:#302143;color:#d0b6ff;border:1px solid #624b7c;font-size:17px;flex-shrink:0}.lyrics-button:hover{background:#49315f}.release{display:flex;align-items:center;gap:20px}.question{width:100px;height:100px;flex-shrink:0;display:grid;place-items:center;background:#302143;border-radius:12px;font-size:55px;color:#c5a8ff;box-shadow:0 0 25px #b99aff18}.platform-group{margin-bottom:30px}.platform-heading{color:#a99bb8;font-size:13px;letter-spacing:2px;text-transform:uppercase;margin-bottom:14px}.platform-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.platform{display:flex;align-items:center;gap:14px;min-height:72px;padding:14px 18px;background:linear-gradient(135deg,#ffffff20,#ffffff08 55%,#b99aff12);border:1px solid #ffffff35;border-radius:13px;color:white;text-decoration:none;transition:.25s;backdrop-filter:blur(18px) saturate(150%);box-shadow:inset 0 1px 0 #ffffff20,0 6px 22px #0003}.platform:hover{background:linear-gradient(135deg,#ffffff35,#ffffff12 55%,#b99aff25);border-color:#ffffff75}.platform-icon{width:42px;height:42px;flex-shrink:0;display:grid;place-items:center;border-radius:11px;background:#352646;color:#d0b6ff;font-weight:900;font-size:18px}.platform-name{font-size:15px;font-weight:bold}.links-note{color:#81768e;font-size:12px;margin-top:18px}.about-card{padding:30px}.about-card p{color:#b9afc5;font-size:15px;line-height:1.9;margin-bottom:16px}.about-card p:last-child{margin-bottom:0}.now{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);background:#21182c;border:1px solid #55416c;border-radius:30px;padding:12px 20px;font-size:13px;display:none;max-width:90%;z-index:20;box-shadow:0 5px 25px #0008}.lyrics-overlay,.karaoke-overlay{position:fixed;inset:0;background:#05030bd9;backdrop-filter:blur(12px);z-index:100;display:none;align-items:center;justify-content:center;padding:18px}.lyrics-overlay.open,.karaoke-overlay.open{display:flex}.lyrics-window{width:100%;max-width:650px;max-height:85vh;overflow:hidden;background:linear-gradient(145deg,#21182d,#100c17);border:1px solid #55416c;border-radius:20px;box-shadow:0 20px 80px #000a;animation:fadeUp .3s ease both;display:flex;flex-direction:column}.lyrics-header{padding:22px 24px;border-bottom:1px solid #392b49;display:flex;justify-content:space-between;align-items:center}.lyrics-header h3{font-size:20px}.lyrics-header p{color:#a99bb8;font-size:13px;margin-top:5px}.lyrics-close{width:38px;height:38px;padding:0;margin:0;background:#302143;color:white;font-size:23px;border:1px solid #55416c}.lyrics-content{padding:25px 24px 35px;overflow-y:auto;color:#d9d0e4;font-size:16px;line-height:1.9;white-space:pre-line}.lyrics-content p{margin-bottom:22px}.lyrics-content p:last-child{margin-bottom:0}.artist-gallery{width:min(100%,390px);margin:0 auto 30px;position:relative}.artist-gallery-frame{width:100%;height:430px;overflow:hidden;border-radius:18px;border:1px solid #49365e;background:#171024;box-shadow:0 12px 40px #0008}.artist-gallery-frame img{display:block;width:100%;height:100%;object-fit:cover;transition:opacity .25s ease}.gallery-arrow{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;padding:0;margin:0;border-radius:50%;background:#100b19cc;color:#fff;border:1px solid #ffffff44;font-size:25px;display:grid;place-items:center}.gallery-prev{left:12px}.gallery-next{right:12px}.gallery-dots{display:flex;justify-content:center;gap:9px;margin-top:14px}.gallery-dot{width:9px;height:9px;padding:0;margin:0;border-radius:50%;background:#655873;box-shadow:none}.gallery-dot.active{background:#c5a8ff;transform:scale(1.25)}footer{text-align:center;color:#756b80;padding:30px;font-size:12px}@keyframes logoAppear{from{opacity:0;transform:translateY(18px);filter:blur(7px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}@keyframes fadeUp{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}body.release-mode{background:radial-gradient(ellipse at 50% 0%,#4c2b72 0%,transparent 42%),linear-gradient(135deg,#100b19,#09070e 48%,#1c1028)}body.release-mode .hero h1{text-shadow:0 0 18px #d6b7ff88,0 0 55px #a46cff66}body.release-mode .release{border-color:#b99aff99;box-shadow:0 0 35px #a46cff24,inset 0 1px 0 #ffffff18}body.release-mode .release .question{background:linear-gradient(145deg,#8b5bd0,#34204c);color:#fff;box-shadow:0 0 35px #b99aff66}#holidayGarland{position:fixed;top:0;left:0;width:100%;height:34px;z-index:30;pointer-events:none;overflow:hidden;border-top:2px solid #d8c5a0;background:linear-gradient(180deg,#0b0910aa,transparent)}#holidayGarland::before{content:"";position:absolute;left:-2%;top:-19px;width:104%;height:38px;border-bottom:2px solid #d8c5a0;border-radius:0 0 50% 50%}.garland-lights{position:absolute;inset:0;display:flex;justify-content:space-around;align-items:flex-start;padding:12px 3% 0}.garland-lights i{width:8px;height:12px;border-radius:50%;background:#ffdf8a;box-shadow:0 0 9px 3px #ffdf8a99;animation:lightGlow 1.8s ease-in-out infinite alternate}.garland-lights i:nth-child(3n){background:#ff6578;box-shadow:0 0 10px 3px #ff657899;animation-delay:.4s}.garland-lights i:nth-child(3n + 1){background:#8ee8bd;box-shadow:0 0 10px 3px #8ee8bd99;animation-delay:.8s}#snowLayer{position:fixed;inset:0;pointer-events:none;z-index:25;overflow:hidden}.snowflake{position:absolute;top:-20px;color:#fff;opacity:.85;text-shadow:0 0 8px #fff;animation:snowFall linear infinite;user-select:none}@keyframes snowFall{0%{transform:translate3d(0,-5vh,0) rotate(0);opacity:0}10%{opacity:.9}90%{opacity:.8}100%{transform:translate3d(45px,110vh,0) rotate(260deg);opacity:0}}@keyframes lightGlow{from{filter:brightness(.7);opacity:.65}to{filter:brightness(1.5);opacity:1}}.karaoke-overlay{z-index:120;background:#05030bf0}.karaoke-window{width:100%;max-width:760px;max-height:90vh;display:flex;flex-direction:column;overflow:hidden;border:1px solid #765b9a;border-radius:22px;background:radial-gradient(ellipse at 50% 0%,#50316d66,transparent 55%),linear-gradient(145deg,#21182d,#100c17);box-shadow:0 24px 90px #000c,inset 0 1px 0 #ffffff20}.karaoke-top{padding:20px 22px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff18}.karaoke-top h3{font-size:20px}.karaoke-top p{color:#aa9ab9;font-size:12px;margin-top:5px}.karaoke-close{margin:0;width:38px;height:38px;padding:0;font-size:22px}.karaoke-stage{min-height:310px;max-height:52vh;overflow-y:auto;padding:35px 24px;display:flex;flex-direction:column;justify-content:center;gap:17px;text-align:center}.karaoke-line{color:#82768f;font-size:clamp(17px,3vw,23px);font-weight:700;line-height:1.55;transition:color .22s,text-shadow .22s,transform .22s;opacity:.62}.karaoke-line.active{color:#fff;opacity:1;transform:scale(1.025);text-shadow:0 0 12px #c59aff,0 0 32px #9b70e577}.karaoke-line.past{color:#b9a7ce;opacity:.78}.karaoke-controls{padding:18px 22px 22px;border-top:1px solid #ffffff18}.karaoke-progress{width:100%;accent-color:#c5a8ff;cursor:pointer}.karaoke-control-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}.karaoke-play{min-width:125px;margin:0}.karaoke-time{font-size:12px;color:#a99bb8;font-variant-numeric:tabular-nums}.karaoke-hint{font-size:11px;color:#81768e;text-align:center;margin-top:12px}@media(max-width:700px){.platform-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:600px){header{padding:20px;flex-direction:column;gap:17px}nav a{margin:0 7px;font-size:12px}main{padding:30px 15px}.album-top{align-items:flex-start}.album-cover{width:115px;height:115px}.album-info h3{font-size:21px}.track{gap:10px;padding:12px}.track img{width:60px;height:60px}.track-info h3{font-size:14px}.track-actions{gap:6px}.track button{padding:9px;font-size:11px}.lyrics-button{width:35px;height:35px;padding:0;font-size:15px}.release{align-items:flex-start}.platform{padding:12px 10px;gap:9px}.platform-icon{width:35px;height:35px;font-size:15px}.platform-name{font-size:13px}.about-card{padding:20px}.about-card p{font-size:14px}.lyrics-content{font-size:15px;padding:20px}.artist-gallery{width:min(100%,330px);margin-bottom:25px}.artist-gallery-frame{height:390px}.karaoke-window{max-height:92vh}.karaoke-stage{min-height:290px;padding:25px 16px;gap:14px}.karaoke-line{font-size:18px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.section{opacity:1;transform:none}.snowflake,.garland-lights i{animation:none!important}}
 </style>
 </head>
 <body>
-<div id="holidayGarland" aria-hidden="true" hidden><div class="garland-lights"></div></div>
-<div id="snowLayer" aria-hidden="true" hidden></div>
-
-<header>
-<div class="logo">Artemn4</div>
-<nav>
-<a href="#music">Музыка</a>
-<a href="#about">Обо мне</a>
-<a href="#release">Релиз</a>
-<a href="#platforms">Площадки</a>
-</nav>
-</header>
-
+<div id="holidayGarland" aria-hidden="true" hidden><div class="garland-lights"></div></div><div id="snowLayer" aria-hidden="true" hidden></div>
+<header><div class="logo">Artemn4</div><nav><a href="#music">Музыка</a><a href="#about">Обо мне</a><a href="#release">Релиз</a><a href="#platforms">Площадки</a></nav></header>
 <main>
-<section class="hero">
-
-<div class="artist-gallery" aria-label="Фотографии Artemn4">
-  <div class="artist-gallery-frame"><img id="artistPhoto" src="covers/artist-1.jpg" alt="Фотография Artemn4"></div>
-  <button class="gallery-arrow gallery-prev" id="galleryPrev" aria-label="Предыдущее фото">‹</button>
-  <button class="gallery-arrow gallery-next" id="galleryNext" aria-label="Следующее фото">›</button>
-  <div class="gallery-dots" id="galleryDots" aria-label="Выбрать фотографию"></div>
-</div>
-
-<h1>Artemn4</h1>
-<p>ARTIST · BEATMAKER</p>
-</section>
-
-<section class="section" id="music">
-<h2>Альбом</h2>
-<div class="album">
-<div class="album-top">
-<img class="album-cover" src="covers/15%20Young.jpg" alt="15 Young">
-<div class="album-info">
-<h3>15 YOUNG</h3>
-<p class="muted">Artemn4 · 4 трека</p>
-<button id="albumButton">ОТКРЫТЬ АЛЬБОМ</button>
-</div>
-</div>
-<div class="album-tracks" id="albumTracks">
-<div class="track-list" id="albumTrackList"></div>
-</div>
-</div>
-</section>
-
-<section class="section">
-<h2>Синглы</h2>
-<div class="track-list" id="singleTrackList"></div>
-</section>
-
-<section class="section" id="about">
-<h2>Обо мне</h2>
-<div class="about-card">
-<p><strong>Artemn4</strong> — молодой рэп- и трэп-артист из Кирова.</p>
-<p>Музыкальный путь Артёма начался в 2023 году с создания первых битов. Постепенно увлечение музыкой переросло в собственный творческий проект.</p>
-<p>К 2026 году Artemn4 выпустил ряд музыкальных релизов, сформировал небольшую аудиторию слушателей и продолжает развивать свою дискографию.</p>
-<p>В своём творчестве артист не ограничивает себя рамками одного звучания, экспериментирует с музыкой и стремится находить новые способы самовыражения.</p>
-<p>Главная цель Artemn4 — развивать свою аудиторию, становиться узнаваемым артистом и в будущем выступать на больших сценах.</p>
-</div>
-</section>
-
-<section class="section" id="release">
-<h2>Следующий релиз</h2>
-<div class="release">
-<div class="question">?</div>
-<div>
-<h3>Сделал</h3>
-<p class="muted">Artemn4 feat. Bubrusuk</p>
-<p class="muted" style="margin-top:7px">28.12.2026</p>
-<a href="https://band.link/TkELz" target="_blank" rel="noopener"><button id="releaseListenButton">PRE-SAVE</button></a>
-</div>
-</div>
-</section>
-
-<section class="section" id="platforms">
-<h2>Мои площадки</h2>
-<div class="platform-group">
-<p class="platform-heading">Социальные сети</p>
-<div class="platform-grid">
-<a class="platform" href="https://t.me/artemn4" target="_blank" rel="noopener"><span class="platform-icon">TG</span><span class="platform-name">Telegram</span></a>
-<a class="platform" href="https://vk.ru/artemn4" target="_blank" rel="noopener"><span class="platform-icon">VK</span><span class="platform-name">ВКонтакте</span></a>
-<a class="platform" href="https://www.tiktok.com/@artemn4official" target="_blank" rel="noopener"><span class="platform-icon">♪</span><span class="platform-name">TikTok</span></a>
-</div>
-</div>
-<div class="platform-group">
-<p class="platform-heading">Музыкальные площадки</p>
-<div class="platform-grid">
-<a class="platform" href="https://music.yandex.ru/artist/20632926" target="_blank" rel="noopener"><span class="platform-icon">Я</span><span class="platform-name">Яндекс Музыка</span></a>
-<a class="platform" href="https://vk.ru/artist/artemn4_mty5njc4nze2ng" target="_blank" rel="noopener"><span class="platform-icon">VK</span><span class="platform-name">VK Музыка</span></a>
-<a class="platform" href="https://music.apple.com/us/artist/artemn4/1709206586" target="_blank" rel="noopener"><span class="platform-icon">♪</span><span class="platform-name">Apple Music</span></a>
-<a class="platform" href="https://open.spotify.com/album/4mDvueiXhOthiFN8i7eMk4" target="_blank" rel="noopener"><span class="platform-icon">S</span><span class="platform-name">Spotify</span></a>
-</div>
-</div>
-<p class="links-note">Artemn4 — слушай музыку на удобной платформе.</p>
-</section>
+<section class="hero"><div class="artist-gallery" aria-label="Фотографии Artemn4"><div class="artist-gallery-frame"><img id="artistPhoto" src="covers/artist-1.jpg" alt="Фотография Artemn4"></div><button class="gallery-arrow gallery-prev" id="galleryPrev" aria-label="Предыдущее фото">‹</button><button class="gallery-arrow gallery-next" id="galleryNext" aria-label="Следующее фото">›</button><div class="gallery-dots" id="galleryDots" aria-label="Выбрать фотографию"></div></div><h1>Artemn4</h1><p>ARTIST · BEATMAKER</p></section>
+<section class="section" id="music"><h2>Альбом</h2><div class="album"><div class="album-top"><img class="album-cover" src="covers/15%20Young.jpg" alt="15 Young"><div class="album-info"><h3>15 YOUNG</h3><p class="muted">Artemn4 · 4 трека</p><button id="albumButton">ОТКРЫТЬ АЛЬБОМ</button></div></div><div class="album-tracks" id="albumTracks"><div class="track-list" id="albumTrackList"></div></div></div></section>
+<section class="section"><h2>Синглы</h2><div class="track-list" id="singleTrackList"></div></section>
+<section class="section" id="about"><h2>Обо мне</h2><div class="about-card"><p><strong>Artemn4</strong> — молодой рэп- и трэп-артист из Кирова.</p><p>Музыкальный путь Артёма начался в 2023 году с создания первых битов. Постепенно увлечение музыкой переросло в собственный творческий проект.</p><p>К 2026 году Artemn4 выпустил ряд музыкальных релизов, сформировал небольшую аудиторию слушателей и продолжает развивать свою дискографию.</p><p>В своём творчестве артист не ограничивает себя рамками одного звучания, экспериментирует с музыкой и стремится находить новые способы самовыражения.</p><p>Главная цель Artemn4 — развивать свою аудиторию, становиться узнаваемым артистом и в будущем выступать на больших сценах.</p></div></section>
+<section class="section" id="release"><h2>Следующий релиз</h2><div class="release"><div class="question">?</div><div><h3>Сделал</h3><p class="muted">Artemn4 feat. Bubrusuk</p><p class="muted" style="margin-top:7px">28.12.2026</p><a id="releaseLink" href="https://band.link/TkELz" target="_blank" rel="noopener"><button id="releaseListenButton">PRE-SAVE</button></a></div></div></section>
+<section class="section" id="platforms"><h2>Мои площадки</h2><div class="platform-group"><p class="platform-heading">Социальные сети</p><div class="platform-grid"><a class="platform" href="https://t.me/artemn4" target="_blank" rel="noopener"><span class="platform-icon">TG</span><span class="platform-name">Telegram</span></a><a class="platform" href="https://vk.ru/artemn4" target="_blank" rel="noopener"><span class="platform-icon">VK</span><span class="platform-name">ВКонтакте</span></a><a class="platform" href="https://www.tiktok.com/@artemn4official" target="_blank" rel="noopener"><span class="platform-icon">♪</span><span class="platform-name">TikTok</span></a></div></div><div class="platform-group"><p class="platform-heading">Музыкальные площадки</p><div class="platform-grid"><a class="platform" href="https://music.yandex.ru/artist/20632926" target="_blank" rel="noopener"><span class="platform-icon">Я</span><span class="platform-name">Яндекс Музыка</span></a><a class="platform" href="https://vk.ru/artist/artemn4_mty5njc4nze2ng" target="_blank" rel="noopener"><span class="platform-icon">VK</span><span class="platform-name">VK Музыка</span></a><a class="platform" href="https://music.apple.com/us/artist/artemn4/1709206586" target="_blank" rel="noopener"><span class="platform-icon">♪</span><span class="platform-name">Apple Music</span></a><a class="platform" href="https://open.spotify.com/album/4mDvueiXhOthiFN8i7eMk4" target="_blank" rel="noopener"><span class="platform-icon">S</span><span class="platform-name">Spotify</span></a></div></div><p class="links-note">Artemn4 — слушай музыку на удобной платформе.</p></section>
 </main>
-
-<div class="now" id="nowPlaying">Сейчас играет: <span id="playingName"></span></div>
-<audio id="player" preload="none"></audio>
-
-<!-- Окно текста Транжиры -->
-<div class="lyrics-overlay" id="lyricsOverlay">
-<div class="lyrics-window">
-<div class="lyrics-header">
-<div>
-<h3>Транжира</h3>
-<p>Artemn4 feat. Bubrusuk</p>
-</div>
-<button class="lyrics-close" id="closeLyrics" aria-label="Закрыть">×</button>
-</div>
-<div class="lyrics-content">
+<div class="now" id="nowPlaying">Сейчас играет: <span id="playingName"></span></div><audio id="player" preload="none"></audio>
+<div class="lyrics-overlay" id="lyricsOverlay"><div class="lyrics-window"><div class="lyrics-header"><div><h3>Транжира</h3><p>Artemn4 feat. Bubrusuk</p></div><button class="lyrics-close" id="closeLyrics" aria-label="Закрыть">×</button></div><div class="lyrics-content">
 <p>Йо, новый сниппак? Может, мерч?
 Не, бро, мерч потом. А, я понял.
 Artemn4, разъеби бит.</p>
-
 <p>Из кармана выпирает Glock (по).
 У них нету вопросов:
 если доебался — тебе красный dot на лоб.
 Если нужны брюлики — покажи мне love.
 У меня есть шутки (деньги), а ты ещё broke.
 Эти lame’ы меня хейтят, но им не поможет Бог (не поможет).</p>
-
 <p>Эй, детка, прыгай ко мне в Mansory.
 Если ты в палёных траках — я не буду тебя трахать.
 Я big spender, по-русски — транжира.
 Да, я снял TikTok, теперь я исполнитель,
 но я не употребляю **** (нет).</p>
-
 <p>Я как Power Ranger — делаю гуап.
 Убил типа на блоке (shot), но это стендап (ха-ха).
 Дропнул REAL TALK, и люди знают строчки (прррр).
 G.O.A.T, как collector — не считаю money (деньги).
 Забрал твою bae — ей хочется раздеться (прррр).</p>
-
 <p>Эй, детка, прыгай ко мне в Mansory.
 Если ты в палёных траках — я не буду тебя трахать.
 Я big spender, по-русски — транжира.
 Да, я снял TikTok, теперь я исполнитель,
 но я не употребляю ****</p>
-
 <p>Думаешь, я вру в текстах? Нет.
 То, что меня хейтят lame’ы — мне реально похуй, нет.
 Показал им Glock — перестали хейтить.
 Теперь я ебу игру (игру),
 и я делаю SWAG, но я не жирный man (суслик).</p>
-
 <p>Эй, детка, прыгай ко мне в Mansory.
 Если ты в палёных траках — я не буду тебя трахать.
 Я big spender, по-русски — транжира.
 Да, я снял TikTok, теперь я исполнитель,
 но я не употребляю ****</p>
-
 <p>Не верили в меня — теперь кричат: «респект» (no cap).
 Говорили: «не взлетишь», — а щас знают мой tag (это правда).</p>
-
 <p>Говорили, что не выйдет,
 но щас знают каждый трек
 и просят со мной фотку (факт).</p>
-</div>
-</div>
-</div>
-
-
-<!-- Полноэкранное караоке для Транжиры -->
-<div class="karaoke-overlay" id="karaokeOverlay" aria-label="Караоке Транжира">
-  <div class="karaoke-window">
-    <div class="karaoke-top">
-      <div><h3>Транжира · Караоке</h3><p>Artemn4 feat. Bubrusuk</p></div>
-      <button class="karaoke-close" id="closeKaraoke" aria-label="Закрыть караоке">×</button>
-    </div>
-    <div class="karaoke-stage" id="karaokeStage"></div>
-    <div class="karaoke-controls">
-      <input class="karaoke-progress" id="karaokeProgress" type="range" min="0" max="99" step="0.05" value="0" aria-label="Перемотка трека">
-      <div class="karaoke-control-row">
-        <span class="karaoke-time" id="karaokeCurrent">0:00</span>
-        <button class="karaoke-play" id="karaokePlay">ПАУЗА</button>
-        <span class="karaoke-time" id="karaokeDuration">1:39</span>
-      </div>
-      <p class="karaoke-hint">Текст синхронизирован с музыкой · нажми на шкалу, чтобы перемотать</p>
-    </div>
-  </div>
-</div>
-
+</div></div></div>
+<div class="karaoke-overlay" id="karaokeOverlay" aria-label="Караоке Транжира"><div class="karaoke-window"><div class="karaoke-top"><div><h3>Транжира · Караоке</h3><p>Artemn4 feat. Bubrusuk</p></div><button class="karaoke-close" id="closeKaraoke" aria-label="Закрыть караоке">×</button></div><div class="karaoke-stage" id="karaokeStage"></div><div class="karaoke-controls"><input class="karaoke-progress" id="karaokeProgress" type="range" min="0" max="99" step="0.05" value="0" aria-label="Перемотка трека"><div class="karaoke-control-row"><span class="karaoke-time" id="karaokeCurrent">0:00</span><button class="karaoke-play" id="karaokePlay">ПАУЗА</button><span class="karaoke-time" id="karaokeDuration">1:39</span></div><p class="karaoke-hint">Текст синхронизирован с музыкой · нажми на шкалу, чтобы перемотать</p></div></div></div>
 <footer>© 2026 Artemn4. ALL RIGHTS RESERVED.</footer>
-
 <script>
-
-/* Переключение фотографий артиста */
-const artistPhotos=["covers/artist-1.jpg","covers/artist-2.jpg","covers/artist-3.jpg"];
-let activeArtistPhoto=0;
-const artistPhoto=document.getElementById("artistPhoto");
-const galleryDots=document.getElementById("galleryDots");
-function showArtistPhoto(index){
-  activeArtistPhoto=(index+artistPhotos.length)%artistPhotos.length;
-  artistPhoto.style.opacity="0";
-  window.setTimeout(()=>{artistPhoto.src=artistPhotos[activeArtistPhoto];artistPhoto.style.opacity="1"},150);
-  galleryDots.querySelectorAll("button").forEach((dot,i)=>{
-    dot.classList.toggle("active",i===activeArtistPhoto);
-    dot.setAttribute("aria-current",i===activeArtistPhoto?"true":"false");
-  });
-}
-artistPhotos.forEach((photo,i)=>{
-  const dot=document.createElement("button");
-  dot.className="gallery-dot"+(i===0?" active":"");
-  dot.setAttribute("aria-label","Фото "+(i+1));
-  dot.addEventListener("click",()=>showArtistPhoto(i));
-  galleryDots.append(dot);
+'use strict';
+document.addEventListener('DOMContentLoaded',()=>{
+  // Все основные элементы объявлены до функций караоке — ошибка порядка инициализации исправлена.
+  const player=document.getElementById('player');
+  const nowPlaying=document.getElementById('nowPlaying');
+  const playingName=document.getElementById('playingName');
+  let currentButton=null;
+  const albumTracks=[
+    {name:'Бро',artist:'Artemn4 feat. Bubrusuk',audio:'audio/Artemn4, Bubrusuk — Бро.m4a',cover:'covers/15 Young.jpg'},
+    {name:'Big Drip',artist:'Artemn4',audio:'audio/Artemn4 — Big Drip.m4a',cover:'covers/15 Young.jpg'},
+    {name:'15 Young',artist:'Artemn4',audio:'audio/Artemn4 — 15 Young.m4a',cover:'covers/15 Young.jpg'},
+    {name:'Стопнули',artist:'Artemn4 feat. Bubrusuk',audio:'audio/Artemn4, Bubrusuk — Стопнули.m4a',cover:'covers/15 Young.jpg'}
+  ];
+  const singles=[
+    {name:'Транжира',artist:'Artemn4 feat. Bubrusuk',audio:'audio/Artemn4, Bubrusuk — Транжира.m4a',cover:'covers/ТРАНЖИРА.jpg'},
+    {name:'REAL TALK',artist:'Artemn4',audio:'audio/Artemn4 — REAL TALK.m4a',cover:'covers/REAL TALK.jpg'},
+    {name:'BABY',artist:'Artemn4',audio:'audio/Artemn4 — BABY.m4a',cover:'covers/BABY.jpg'}
+  ];
+  const karaokeLines=[
+    {s:.90,e:4.54,t:'Йо, новый сниппак? Может, мерч?'},{s:5.04,e:8.30,t:'Не, бро, мерч потом. А, я понял.'},{s:8.40,e:10.02,t:'Artemn4, разъеби бит.'},
+    {s:10.04,e:13.24,t:'Из кармана выпирает Glock (по).'},{s:13.36,e:14.36,t:'У них нету вопросов:'},{s:14.40,e:16.34,t:'если доебался — тебе красный dot на лоб.'},{s:16.48,e:18.48,t:'Если нужны брюлики — покажи мне love.'},{s:18.82,e:20.78,t:'У меня есть шутки (деньги), а ты ещё broke.'},{s:21.12,e:23.26,t:'Эти lame’ы меня хейтят, но им не поможет Бог (не поможет).'},
+    {s:23.98,e:25.60,t:'Эй, детка, прыгай ко мне в Mansory.'},{s:25.80,e:28.08,t:'Если ты в палёных траках — я не буду тебя трахать.'},{s:28.22,e:30.14,t:'Я big spender, по-русски — транжира.'},{s:30.46,e:32.76,t:'Да, я снял TikTok, теперь я исполнитель,'},{s:32.82,e:34.26,t:'но я не употребляю **** (нет).'},
+    {s:35.20,e:37.14,t:'Я как Power Ranger — делаю гуап.'},{s:37.36,e:39.46,t:'Убил типа на блоке (shot), но это стендап (ха-ха).'},{s:39.76,e:41.82,t:'Дропнул REAL TALK, и люди знают строчки (прррр).'},{s:42.12,e:44.30,t:'G.O.A.T, как collector — не считаю money (деньги).'},{s:44.42,e:46.54,t:'Забрал твою bae — ей хочется раздеться (прррр).'},
+    {s:47.34,e:48.96,t:'Эй, детка, прыгай ко мне в Mansory.'},{s:49.16,e:51.46,t:'Если ты в палёных траках — я не буду тебя трахать.'},{s:51.58,e:53.50,t:'Я big spender, по-русски — транжира.'},{s:53.84,e:56.14,t:'Да, я снял TikTok, теперь я исполнитель,'},{s:56.20,e:57.52,t:'но я не употребляю ****'},
+    {s:58.52,e:59.98,t:'Думаешь, я вру в текстах? Нет.'},{s:60.22,e:62.90,t:'То, что меня хейтят lame’ы — мне реально похуй, нет.'},{s:63.18,e:65.20,t:'Показал им Glock — перестали хейтить.'},{s:65.40,e:66.80,t:'Теперь я ебу игру (игру),'},{s:67.60,e:69.90,t:'и я делаю SWAG, но я не жирный man (суслик).'},
+    {s:70.70,e:72.34,t:'Эй, детка, прыгай ко мне в Mansory.'},{s:72.54,e:74.82,t:'Если ты в палёных траках — я не буду тебя трахать.'},{s:74.94,e:76.86,t:'Я big spender, по-русски — транжира.'},{s:77.18,e:79.50,t:'Да, я снял TikTok, теперь я исполнитель,'},{s:79.56,e:80.90,t:'но я не употребляю ****'},
+    {s:81.64,e:83.94,t:'Не верили в меня — теперь кричат: «респект» (no cap).'},{s:84.22,e:86.94,t:'Говорили: «не взлетишь», — а щас знают мой tag (это правда).'},{s:87.76,e:90.90,t:'Говорили, что не выйдет, но щас знают каждый трек и просят со мной фотку (факт).'}
+  ];
+  const karaokeOverlay=document.getElementById('karaokeOverlay'),karaokeStage=document.getElementById('karaokeStage'),karaokeProgress=document.getElementById('karaokeProgress'),karaokeCurrent=document.getElementById('karaokeCurrent'),karaokeDuration=document.getElementById('karaokeDuration'),karaokePlay=document.getElementById('karaokePlay');
+  let karaokeActiveIndex=-1,karaokeSeeking=false;
+  const enc=path=>encodeURI(path);
+  function formatTime(value){const n=Math.max(0,Math.floor(value||0));return Math.floor(n/60)+':'+String(n%60).padStart(2,'0')}
+  function renderKaraoke(){karaokeStage.replaceChildren();karaokeLines.forEach((line,index)=>{const el=document.createElement('div');el.className='karaoke-line';el.textContent=line.t;el.dataset.index=index;karaokeStage.appendChild(el)})}
+  function updateKaraoke(){const time=player.currentTime||0;if(!karaokeSeeking)karaokeProgress.value=time;karaokeCurrent.textContent=formatTime(time);const duration=Number.isFinite(player.duration)?player.duration:99;karaokeProgress.max=duration;karaokeDuration.textContent=formatTime(duration);const active=karaokeLines.findIndex(line=>time>=line.s&&time<line.e);if(active!==karaokeActiveIndex){karaokeActiveIndex=active;[...karaokeStage.children].forEach((el,index)=>{el.classList.toggle('active',index===active);el.classList.toggle('past',active>=0&&index<active)});if(active>=0)karaokeStage.children[active].scrollIntoView({behavior:'smooth',block:'center'})}karaokePlay.textContent=player.paused?'ПРОДОЛЖИТЬ':'ПАУЗА'}
+  function setTrack(track,button){if(currentButton&&currentButton!==button)currentButton.textContent='СЛУШАТЬ';player.pause();player.src=enc(track.audio);player.load();currentButton=button;if(button)button.textContent='ЗАГРУЗКА...';playingName.textContent=track.name;nowPlaying.style.display='block'}
+  function openKaraoke(track,button){const same=currentButton===button&&player.currentSrc&&decodeURI(player.currentSrc).endsWith(track.audio);if(!same){setTrack(track,button);player.currentTime=0}karaokeOverlay.classList.add('open');karaokeActiveIndex=-1;updateKaraoke();player.play().then(()=>{karaokePlay.textContent='ПАУЗА';if(currentButton)currentButton.textContent='ПАУЗА'}).catch(()=>{karaokePlay.textContent='ПРОДОЛЖИТЬ';alert('Не удалось запустить трек. Проверь имя аудиофайла и папку audio.')})}
+  renderKaraoke();player.addEventListener('timeupdate',updateKaraoke);player.addEventListener('loadedmetadata',updateKaraoke);
+  karaokePlay.addEventListener('click',()=>{if(player.ended)player.currentTime=0;if(player.paused)player.play().catch(()=>alert('Не удалось продолжить воспроизведение.'));else player.pause()});
+  karaokeProgress.addEventListener('input',()=>{karaokeSeeking=true;karaokeCurrent.textContent=formatTime(Number(karaokeProgress.value))});karaokeProgress.addEventListener('change',()=>{player.currentTime=Number(karaokeProgress.value);karaokeSeeking=false;updateKaraoke()});
+  const closeKaraoke=()=>karaokeOverlay.classList.remove('open');document.getElementById('closeKaraoke').addEventListener('click',closeKaraoke);karaokeOverlay.addEventListener('click',e=>{if(e.target===karaokeOverlay)closeKaraoke()});
+  function makeTrack(track,container){const card=document.createElement('div');card.className='track';const img=document.createElement('img');img.src=enc(track.cover);img.alt=track.name;img.loading='lazy';const info=document.createElement('div');info.className='track-info';const title=document.createElement('h3');title.textContent=track.name;const artist=document.createElement('p');artist.className='muted';artist.textContent=track.artist;info.append(title,artist);const actions=document.createElement('div');actions.className='track-actions';const button=document.createElement('button');button.textContent='СЛУШАТЬ';button.addEventListener('click',()=>{if(currentButton===button&&!player.paused){player.pause();button.textContent='СЛУШАТЬ';return}if(currentButton===button&&player.src){player.play().then(()=>button.textContent='ПАУЗА').catch(()=>alert('Не удалось продолжить воспроизведение.'));return}setTrack(track,button);player.play().then(()=>button.textContent='ПАУЗА').catch(()=>{button.textContent='СЛУШАТЬ';currentButton=null;nowPlaying.style.display='none';alert('Не удалось запустить трек. Проверь имя аудиофайла в папке audio.')})});actions.append(button);
+    if(track.name==='Транжира'){const lyricsButton=document.createElement('button');lyricsButton.className='lyrics-button';lyricsButton.textContent='Т';lyricsButton.title='Открыть текст песни';lyricsButton.setAttribute('aria-label','Открыть текст песни');lyricsButton.addEventListener('click',()=>document.getElementById('lyricsOverlay').classList.add('open'));actions.append(lyricsButton);const karaokeButton=document.createElement('button');karaokeButton.className='lyrics-button';karaokeButton.textContent='♫';karaokeButton.title='Открыть караоке';karaokeButton.setAttribute('aria-label','Открыть караоке');karaokeButton.addEventListener('click',()=>openKaraoke(track,button));actions.append(karaokeButton)}card.append(img,info,actions);container.append(card)}
+  albumTracks.forEach(track=>makeTrack(track,document.getElementById('albumTrackList')));singles.forEach(track=>makeTrack(track,document.getElementById('singleTrackList')));
+  document.getElementById('albumButton').addEventListener('click',()=>{const content=document.getElementById('albumTracks');content.classList.toggle('open');document.getElementById('albumButton').textContent=content.classList.contains('open')?'ЗАКРЫТЬ АЛЬБОМ':'ОТКРЫТЬ АЛЬБОМ'});
+  const lyricsOverlay=document.getElementById('lyricsOverlay');document.getElementById('closeLyrics').addEventListener('click',()=>lyricsOverlay.classList.remove('open'));lyricsOverlay.addEventListener('click',e=>{if(e.target===lyricsOverlay)lyricsOverlay.classList.remove('open')});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'){lyricsOverlay.classList.remove('open');karaokeOverlay.classList.remove('open')}});
+  player.addEventListener('ended',()=>{if(currentButton)currentButton.textContent='СЛУШАТЬ';currentButton=null;nowPlaying.style.display='none';karaokePlay.textContent='ПОВТОРИТЬ';karaokeActiveIndex=-1;[...karaokeStage.children].forEach(el=>el.classList.remove('active'))});
+  player.addEventListener('pause',()=>{if(currentButton&&player.currentTime>0)currentButton.textContent='СЛУШАТЬ'});player.addEventListener('play',()=>{if(currentButton)currentButton.textContent='ПАУЗА'});
+  // Галерея фотографий
+  const artistPhotos=['covers/artist-1.jpg','covers/artist-2.jpg','covers/artist-3.jpg'];let activePhoto=0;const artistPhoto=document.getElementById('artistPhoto'),galleryDots=document.getElementById('galleryDots');
+  function showPhoto(index){activePhoto=(index+artistPhotos.length)%artistPhotos.length;artistPhoto.style.opacity='0';window.setTimeout(()=>{artistPhoto.src=enc(artistPhotos[activePhoto]);artistPhoto.style.opacity='1'},150);galleryDots.querySelectorAll('button').forEach((dot,i)=>{dot.classList.toggle('active',i===activePhoto);dot.setAttribute('aria-current',i===activePhoto?'true':'false')})}
+  artistPhotos.forEach((photo,i)=>{const dot=document.createElement('button');dot.className='gallery-dot'+(i===0?' active':'');dot.setAttribute('aria-label','Фото '+(i+1));dot.addEventListener('click',()=>showPhoto(i));galleryDots.append(dot)});document.getElementById('galleryPrev').addEventListener('click',()=>showPhoto(activePhoto-1));document.getElementById('galleryNext').addEventListener('click',()=>showPhoto(activePhoto+1));
+  // Анимация появления разделов
+  const sections=document.querySelectorAll('.section');if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.12});sections.forEach(section=>observer.observe(section))}else sections.forEach(section=>section.classList.add('visible'));
+  // Автоматическое оформление по московскому времени
+  (function(){const formatter=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Moscow',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});function moscowNow(){const p=Object.fromEntries(formatter.formatToParts(new Date()).filter(x=>x.type!=='literal').map(x=>[x.type,x.value]));return `${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}`}const releaseStart='2026-12-27T23:59',holidayStart='2026-12-28T08:00',holidayEnd='2027-01-14T00:00';const garland=document.getElementById('holidayGarland'),lights=garland.querySelector('.garland-lights'),snow=document.getElementById('snowLayer'),releaseButton=document.getElementById('releaseListenButton');for(let i=0;i<24;i++)lights.append(document.createElement('i'));let holidayActive=null;function createSnow(){snow.replaceChildren();for(let i=0;i<55;i++){const f=document.createElement('span');f.className='snowflake';f.textContent=['❄','❅','❆','·'][i%4];f.style.left=Math.random()*100+'%';f.style.fontSize=8+Math.random()*13+'px';f.style.animationDuration=7+Math.random()*13+'s';f.style.animationDelay=-Math.random()*18+'s';snow.append(f)}}function update(){const now=moscowNow(),released=now>=releaseStart,holiday=now>=holidayStart&&now<holidayEnd;document.body.classList.toggle('release-mode',released);if(releaseButton){releaseButton.textContent=released?'СЛУШАТЬ':'PRE-SAVE';releaseButton.setAttribute('aria-label',released?'Слушать трек Сделал':'Предсохранить трек Сделал')}if(holiday!==holidayActive){holidayActive=holiday;garland.hidden=!holiday;snow.hidden=!holiday;if(holiday)createSnow()}}update();window.setInterval(update,15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)update()})})();
 });
-document.getElementById("galleryPrev").addEventListener("click",()=>showArtistPhoto(activeArtistPhoto-1));
-document.getElementById("galleryNext").addEventListener("click",()=>showArtistPhoto(activeArtistPhoto+1));
-
-
-
-/* Тайм-коды караоке «Транжира» (время в секундах) */
-const karaokeLines = [
-  {s:0.90,e:4.54,t:"Йо, новый сниппак? Может, мерч?"},
-  {s:5.04,e:8.30,t:"Не, бро, мерч потом. А, я понял."},
-  {s:8.40,e:10.02,t:"Artemn4, разъеби бит."},
-
-  {s:10.04,e:13.24,t:"Из кармана выпирает Glock (по)."},
-  {s:13.36,e:14.36,t:"У них нету вопросов:"},
-  {s:14.40,e:16.34,t:"если доебался — тебе красный dot на лоб."},
-  {s:16.48,e:18.48,t:"Если нужны брюлики — покажи мне love."},
-  {s:18.82,e:20.78,t:"У меня есть шутки (деньги), а ты ещё broke."},
-  {s:21.12,e:23.26,t:"Эти lame’ы меня хейтят, но им не поможет Бог (не поможет)."},
-
-  {s:23.98,e:25.60,t:"Эй, детка, прыгай ко мне в Mansory."},
-  {s:25.80,e:28.08,t:"Если ты в палёных траках — я не буду тебя трахать."},
-  {s:28.22,e:30.14,t:"Я big spender, по-русски — транжира."},
-  {s:30.46,e:32.76,t:"Да, я снял TikTok, теперь я исполнитель,"},
-  {s:32.82,e:34.26,t:"но я не употребляю **** (нет)."},
-
-  {s:35.20,e:37.14,t:"Я как Power Ranger — делаю гуап."},
-  {s:37.36,e:39.46,t:"Убил типа на блоке (shot), но это стендап (ха-ха)."},
-  {s:39.76,e:41.82,t:"Дропнул REAL TALK, и люди знают строчки (прррр)."},
-  {s:42.12,e:44.30,t:"G.O.A.T, как collector — не считаю money (деньги)."},
-  {s:44.42,e:46.54,t:"Забрал твою bae — ей хочется раздеться (прррр)."},
-
-  {s:47.34,e:48.96,t:"Эй, детка, прыгай ко мне в Mansory."},
-  {s:49.16,e:51.46,t:"Если ты в палёных траках — я не буду тебя трахать."},
-  {s:51.58,e:53.50,t:"Я big spender, по-русски — транжира."},
-  {s:53.84,e:56.14,t:"Да, я снял TikTok, теперь я исполнитель,"},
-  {s:56.20,e:57.52,t:"но я не употребляю ****"},
-
-  {s:58.52,e:59.98,t:"Думаешь, я вру в текстах? Нет."},
-  {s:60.22,e:62.90,t:"То, что меня хейтят lame’ы — мне реально похуй, нет."},
-  {s:63.18,e:65.20,t:"Показал им Glock — перестали хейтить."},
-  {s:65.40,e:66.80,t:"Теперь я ебу игру (игру),"},
-  {s:67.60,e:69.90,t:"и я делаю SWAG, но я не жирный man (суслик)."},
-
-  {s:70.70,e:72.34,t:"Эй, детка, прыгай ко мне в Mansory."},
-  {s:72.54,e:74.82,t:"Если ты в палёных траках — я не буду тебя трахать."},
-  {s:74.94,e:76.86,t:"Я big spender, по-русски — транжира."},
-  {s:77.18,e:79.50,t:"Да, я снял TikTok, теперь я исполнитель,"},
-  {s:79.56,e:80.90,t:"но я не употребляю ****"},
-
-  {s:81.64,e:83.94,t:"Не верили в меня — теперь кричат: «респект» (no cap)."},
-  {s:84.22,e:86.94,t:"Говорили: «не взлетишь», — а щас знают мой tag (это правда)."},
-  {s:87.76,e:90.90,t:"Говорили, что не выйдет, но щас знают каждый трек и просят со мной фотку (факт)."}
-];
-
-const karaokeOverlay=document.getElementById("karaokeOverlay");
-const karaokeStage=document.getElementById("karaokeStage");
-const karaokeProgress=document.getElementById("karaokeProgress");
-const karaokeCurrent=document.getElementById("karaokeCurrent");
-const karaokeDuration=document.getElementById("karaokeDuration");
-const karaokePlay=document.getElementById("karaokePlay");
-let karaokeActiveIndex=-1;
-let karaokeSeeking=false;
-
-function formatKaraokeTime(value){
-  const n=Math.max(0,Math.floor(value||0));
-  return Math.floor(n/60)+":"+String(n%60).padStart(2,"0");
-}
-function renderKaraoke(){
-  karaokeStage.replaceChildren();
-  karaokeLines.forEach((line,index)=>{
-    const el=document.createElement("div");
-    el.className="karaoke-line";
-    el.textContent=line.t;
-    el.dataset.index=index;
-    karaokeStage.appendChild(el);
-  });
-}
-function updateKaraoke(){
-  const time=player.currentTime||0;
-  if(!karaokeSeeking)karaokeProgress.value=time;
-  karaokeCurrent.textContent=formatKaraokeTime(time);
-  const duration=Number.isFinite(player.duration)?player.duration:99;
-  karaokeProgress.max=duration;
-  karaokeDuration.textContent=formatKaraokeTime(duration);
-
-  let active=karaokeLines.findIndex(line=>time>=line.s&&time<line.e);
-  if(active!==karaokeActiveIndex){
-    karaokeActiveIndex=active;
-    karaokeStage.querySelectorAll(".karaoke-line").forEach((el,index)=>{
-      el.classList.toggle("active",index===active);
-      el.classList.toggle("past",active>=0&&index<active);
-    });
-    if(active>=0){
-      const current=karaokeStage.children[active];
-      current.scrollIntoView({behavior:"smooth",block:"center"});
-    }
-  }
-  karaokePlay.textContent=player.paused?"ПРОДОЛЖИТЬ":"ПАУЗА";
-}
-function openKaraoke(track,button){
-  if(currentButton&&currentButton!==button)currentButton.textContent="СЛУШАТЬ";
-  if(currentButton!==button||!player.src||!player.src.includes(encodeURI(track.audio))){
-    player.pause();
-    player.src=encodeURI(track.audio);
-    player.load();
-    currentButton=button;
-    playingName.textContent=track.name;
-    nowPlaying.style.display="block";
-    player.currentTime=0;
-  }
-  karaokeOverlay.classList.add("open");
-  karaokeActiveIndex=-1;
-  updateKaraoke();
-  player.play().then(()=>{
-    karaokePlay.textContent="ПАУЗА";
-    if(currentButton)currentButton.textContent="ПАУЗА";
-  }).catch(()=>{
-    karaokePlay.textContent="ПРОДОЛЖИТЬ";
-    alert("Не удалось запустить трек. Проверь аудиофайл в папке audio.");
-  });
-}
-renderKaraoke();
-player.addEventListener("timeupdate",updateKaraoke);
-player.addEventListener("loadedmetadata",updateKaraoke);
-karaokePlay.addEventListener("click",()=>{
-  if(player.ended){
-    player.currentTime=0;
-    player.play().catch(()=>{});
-    return;
-  }
-  if(player.paused){
-    player.play().catch(()=>alert("Не удалось продолжить воспроизведение."));
-  }else player.pause();
-});
-karaokeProgress.addEventListener("input",()=>{
-  karaokeSeeking=true;
-  const time=Number(karaokeProgress.value);
-  karaokeCurrent.textContent=formatKaraokeTime(time);
-});
-karaokeProgress.addEventListener("change",()=>{
-  player.currentTime=Number(karaokeProgress.value);
-  karaokeSeeking=false;
-  updateKaraoke();
-});
-karaokeProgress.addEventListener("pointerup",()=>{karaokeSeeking=false;});
-document.getElementById("closeKaraoke").addEventListener("click",()=>{
-  karaokeOverlay.classList.remove("open");
-});
-karaokeOverlay.addEventListener("click",event=>{
-  if(event.target===karaokeOverlay)karaokeOverlay.classList.remove("open");
-});
-
-const albumTracks = [
-{name:"Бро",artist:"Artemn4 feat. Bubrusuk",audio:"audio/Artemn4, Bubrusuk — Бро.m4a",cover:"covers/15 Young.jpg"},
-{name:"Big Drip",artist:"Artemn4",audio:"audio/Artemn4 — Big Drip.m4a",cover:"covers/15 Young.jpg"},
-{name:"15 Young",artist:"Artemn4",audio:"audio/Artemn4 — 15 Young.m4a",cover:"covers/15 Young.jpg"},
-{name:"Стопнули",artist:"Artemn4 feat. Bubrusuk",audio:"audio/Artemn4, Bubrusuk — Стопнули.m4a",cover:"covers/15 Young.jpg"}
-];
-
-const singles = [
-{name:"Транжира",artist:"Artemn4 feat. Bubrusuk",audio:"audio/Artemn4, Bubrusuk — Транжира.m4a",cover:"covers/ТРАНЖИРА.jpg"},
-{name:"REAL TALK",artist:"Artemn4",audio:"audio/Artemn4 — REAL TALK.m4a",cover:"covers/REAL TALK.jpg"},
-{name:"BABY",artist:"Artemn4",audio:"audio/Artemn4 — BABY.m4a",cover:"covers/BABY.jpg"}
-];
-
-const player=document.getElementById("player");
-const nowPlaying=document.getElementById("nowPlaying");
-const playingName=document.getElementById("playingName");
-let currentButton=null;
-
-function makeTrack(track,container){
-const card=document.createElement("div");
-card.className="track";
-
-const img=document.createElement("img");
-img.src=encodeURI(track.cover);
-img.alt=track.name;
-
-const info=document.createElement("div");
-info.className="track-info";
-
-const title=document.createElement("h3");
-title.textContent=track.name;
-
-const artist=document.createElement("p");
-artist.className="muted";
-artist.textContent=track.artist;
-info.append(title,artist);
-
-const actions=document.createElement("div");
-actions.className="track-actions";
-
-const button=document.createElement("button");
-button.textContent="СЛУШАТЬ";
-
-button.addEventListener("click",()=>{
-if(currentButton===button&&!player.paused){
-player.pause();
-button.textContent="СЛУШАТЬ";
-return;
-}
-
-if(currentButton)currentButton.textContent="СЛУШАТЬ";
-
-if(currentButton===button&&player.src){
-player.play().then(()=>button.textContent="ПАУЗА").catch(()=>alert("Не удалось продолжить воспроизведение."));
-return;
-}
-
-player.pause();
-player.src=encodeURI(track.audio);
-player.load();
-
-currentButton=button;
-button.textContent="ЗАГРУЗКА...";
-playingName.textContent=track.name;
-nowPlaying.style.display="block";
-
-player.play().then(()=>{
-button.textContent="ПАУЗА";
-}).catch(()=>{
-button.textContent="СЛУШАТЬ";
-currentButton=null;
-nowPlaying.style.display="none";
-alert("Не удалось запустить трек. Проверь имя аудиофайла в папке audio.");
-});
-});
-
-actions.append(button);
-
-/* Кнопка текста только у Транжиры */
-if(track.name==="Транжира"){
-const lyricsButton=document.createElement("button");
-lyricsButton.className="lyrics-button";
-lyricsButton.textContent="Т";
-lyricsButton.title="Открыть текст песни";
-lyricsButton.setAttribute("aria-label","Открыть текст песни");
-lyricsButton.addEventListener("click",()=>{
-document.getElementById("lyricsOverlay").classList.add("open");
-});
-actions.append(lyricsButton);
-
-  const karaokeButton=document.createElement("button");
-  karaokeButton.className="lyrics-button";
-  karaokeButton.textContent="♫";
-  karaokeButton.title="Открыть караоке";
-  karaokeButton.setAttribute("aria-label","Открыть караоке");
-  karaokeButton.addEventListener("click",()=>openKaraoke(track,button));
-  actions.append(karaokeButton);
-}
-
-card.append(img,info,actions);
-container.append(card);
-}
-
-albumTracks.forEach(track=>makeTrack(track,document.getElementById("albumTrackList")));
-singles.forEach(track=>makeTrack(track,document.getElementById("singleTrackList")));
-
-document.getElementById("albumButton").addEventListener("click",()=>{
-const content=document.getElementById("albumTracks");
-const button=document.getElementById("albumButton");
-content.classList.toggle("open");
-button.textContent=content.classList.contains("open")?"ЗАКРЫТЬ АЛЬБОМ":"ОТКРЫТЬ АЛЬБОМ";
-});
-
-document.getElementById("closeLyrics").addEventListener("click",()=>{
-document.getElementById("lyricsOverlay").classList.remove("open");
-});
-
-document.getElementById("lyricsOverlay").addEventListener("click",(event)=>{
-if(event.target.id==="lyricsOverlay"){
-event.currentTarget.classList.remove("open");
-}
-});
-
-document.addEventListener("keydown",(event)=>{
-if(event.key==="Escape"){
-document.getElementById("lyricsOverlay").classList.remove("open");
-}
-});
-
-player.addEventListener("ended",()=>{
-if(currentButton)currentButton.textContent="СЛУШАТЬ";
-currentButton=null;
-nowPlaying.style.display="none";
-karaokePlay.textContent="ПОВТОРИТЬ";
-karaokeActiveIndex=-1;
-karaokeStage.querySelectorAll(".karaoke-line").forEach(el=>el.classList.remove("active"));
-});
-
-player.addEventListener("pause",()=>{
-if(currentButton&&player.currentTime>0){
-currentButton.textContent="СЛУШАТЬ";
-}
-});
-
-player.addEventListener("play",()=>{
-if(currentButton)currentButton.textContent="ПАУЗА";
-});
-
-const sections=document.querySelectorAll(".section");
-
-if("IntersectionObserver" in window){
-const observer=new IntersectionObserver((entries)=>{
-entries.forEach(entry=>{
-if(entry.isIntersecting){
-entry.target.classList.add("visible");
-observer.unobserve(entry.target);
-}
-});
-},{threshold:0.12});
-sections.forEach(section=>observer.observe(section));
-}else{
-sections.forEach(section=>section.classList.add("visible"));
-}
-
-/* Автоматическое переключение по московскому времени */
-(function(){
-  const timeZone = "Europe/Moscow";
-  const formatter = new Intl.DateTimeFormat("en-CA", {
-    timeZone,
-    year:"numeric", month:"2-digit", day:"2-digit",
-    hour:"2-digit", minute:"2-digit", second:"2-digit",
-    hourCycle:"h23"
-  });
-
-  function moscowDateTime(){
-    const parts = Object.fromEntries(
-      formatter.formatToParts(new Date())
-        .filter(p => p.type !== "literal")
-        .map(p => [p.type,p.value])
-    );
-    return `${parts.year}-${parts.month}-${parts.day}T${parts.hour}:${parts.minute}`;
-  }
-
-  const releaseStart = "2026-12-27T23:59";
-  const holidayStart = "2026-12-28T08:00";
-  const holidayEnd = "2027-01-14T00:00";
-
-  const garland = document.getElementById("holidayGarland");
-  const lights = garland.querySelector(".garland-lights");
-  const snowLayer = document.getElementById("snowLayer");
-  const releaseButton = document.getElementById("releaseListenButton");
-
-  for(let i=0;i<24;i++){
-    const bulb=document.createElement("i");
-    lights.appendChild(bulb);
-  }
-
-  let holidayActive = null;
-  function createSnow(){
-    snowLayer.replaceChildren();
-    for(let i=0;i<55;i++){
-      const flake=document.createElement("span");
-      flake.className="snowflake";
-      flake.textContent=["❄","❅","❆","·"][i%4];
-      flake.style.left=(Math.random()*100)+"%";
-      flake.style.fontSize=(8+Math.random()*13)+"px";
-      flake.style.animationDuration=(7+Math.random()*13)+"s";
-      flake.style.animationDelay=(-Math.random()*18)+"s";
-      snowLayer.appendChild(flake);
-    }
-  }
-
-  function updateSchedule(){
-    const now=moscowDateTime();
-    const released=now>=releaseStart;
-    const holiday=now>=holidayStart && now<holidayEnd;
-
-    document.body.classList.toggle("release-mode",released);
-
-    if(releaseButton){
-      releaseButton.textContent=released?"СЛУШАТЬ":"PRE-SAVE";
-      releaseButton.setAttribute("aria-label",released?"Слушать трек Сделал":"Предсохранить трек Сделал");
-    }
-
-    if(holiday!==holidayActive){
-      holidayActive=holiday;
-      garland.hidden=!holiday;
-      snowLayer.hidden=!holiday;
-      if(holiday) createSnow();
-    }
-  }
-
-  updateSchedule();
-  window.setInterval(updateSchedule,15000);
-  document.addEventListener("visibilitychange",()=>{
-    if(!document.hidden) updateSchedule();
-  });
-})();
-
 </script>
 </body>
 </html>
