@@ -7,6 +7,43 @@
 <title>Artemn4 — Official Website</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{background:linear-gradient(135deg,#100b19,#09070e 45%,#171024);background-attachment:fixed;color:#fff;font-family:Arial,sans-serif;min-height:100vh;overflow-x:hidden}body::before{content:"";position:fixed;inset:0;background:radial-gradient(ellipse at 50% 0%,#6e43a51c,transparent 55%);pointer-events:none;z-index:-1}header{padding:25px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #392b49;background:#0d0915cc;backdrop-filter:blur(15px);position:relative;z-index:10}.logo{font-size:25px;font-weight:900;letter-spacing:2px;animation:logoAppear 1.2s ease both}nav a{color:#aaa;text-decoration:none;margin-left:20px;font-size:13px;transition:.3s}nav a:hover{color:#c3a6ff}main{max-width:1100px;margin:auto;padding:55px 20px}.hero{text-align:center;padding:55px 0 65px}.hero h1{font-size:clamp(42px,9vw,85px);letter-spacing:5px;animation:logoAppear 1.3s ease both;text-shadow:0 0 35px #b99aff44}.hero p{color:#a99bb8;margin-top:15px;letter-spacing:3px;animation:fadeUp 1.3s ease .2s both}.section{margin-bottom:65px;opacity:1;transform:none;transition:opacity .8s ease,transform .8s ease}.section.visible{opacity:1;transform:translateY(0)}h2{font-size:25px;margin-bottom:25px}.album,.track,.release,.about-card{background:linear-gradient(135deg,#1b1525,#13101a);border:1px solid #392b49;border-radius:18px;padding:20px;transition:border-color .3s,box-shadow .3s,transform .3s}.album:hover,.track:hover,.release:hover,.about-card:hover{border-color:#8060aa;box-shadow:0 8px 35px #9b70e51a}.album-top{display:flex;gap:22px;align-items:center}.album-cover{width:180px;height:180px;object-fit:cover;border-radius:12px;box-shadow:0 8px 25px #0007}.album-info h3{font-size:27px;margin-bottom:10px}.muted{color:#a99bb8;font-size:14px}button{background:linear-gradient(135deg,#ffffff35,#ffffff0b 55%,#b99aff22);color:#f8f3ff;border:1px solid #ffffff55;border-top-color:#ffffff99;border-radius:14px;padding:12px 19px;font-weight:700;cursor:pointer;margin-top:17px;transition:.25s;backdrop-filter:blur(18px) saturate(160%);box-shadow:inset 0 1px 0 #ffffff35,0 6px 22px #0004}button:hover{background:linear-gradient(135deg,#ffffff50,#ffffff18 55%,#b99aff38);border-color:#ffffff99;box-shadow:inset 0 1px 0 #ffffff55,0 8px 28px #b99aff35}button:active{transform:scale(.97)}.album-tracks{display:none;margin-top:25px}.album-tracks.open{display:block}.track-list{display:grid;gap:12px;margin-top:20px}.track{display:flex;align-items:center;gap:15px}.track img{width:76px;height:76px;object-fit:cover;border-radius:9px}.track-info{flex:1;min-width:0}.track-info h3{font-size:16px;margin-bottom:6px}.track button{margin:0;padding:10px 15px}.track-actions{display:flex;align-items:center;gap:8px}.lyrics-button{width:40px;height:40px;padding:0;margin:0;background:#302143;color:#d0b6ff;border:1px solid #624b7c;font-size:17px;flex-shrink:0}.lyrics-button:hover{background:#49315f}.release{display:flex;align-items:center;gap:20px}.question{width:100px;height:100px;flex-shrink:0;display:grid;place-items:center;background:#302143;border-radius:12px;font-size:55px;color:#c5a8ff;box-shadow:0 0 25px #b99aff18}.platform-group{margin-bottom:30px}.platform-heading{color:#a99bb8;font-size:13px;letter-spacing:2px;text-transform:uppercase;margin-bottom:14px}.platform-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.platform{display:flex;align-items:center;gap:14px;min-height:72px;padding:14px 18px;background:linear-gradient(135deg,#ffffff20,#ffffff08 55%,#b99aff12);border:1px solid #ffffff35;border-radius:13px;color:white;text-decoration:none;transition:.25s;backdrop-filter:blur(18px) saturate(150%);box-shadow:inset 0 1px 0 #ffffff20,0 6px 22px #0003}.platform:hover{background:linear-gradient(135deg,#ffffff35,#ffffff12 55%,#b99aff25);border-color:#ffffff75}.platform-icon{width:42px;height:42px;flex-shrink:0;display:grid;place-items:center;border-radius:11px;background:#352646;color:#d0b6ff;font-weight:900;font-size:18px}.platform-name{font-size:15px;font-weight:bold}.links-note{color:#81768e;font-size:12px;margin-top:18px}.about-card{padding:30px}.about-card p{color:#b9afc5;font-size:15px;line-height:1.9;margin-bottom:16px}.about-card p:last-child{margin-bottom:0}.now{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);background:#21182c;border:1px solid #55416c;border-radius:30px;padding:12px 20px;font-size:13px;display:none;max-width:90%;z-index:20;box-shadow:0 5px 25px #0008}.lyrics-overlay,.karaoke-overlay{position:fixed;inset:0;background:#05030bd9;backdrop-filter:blur(12px);z-index:100;display:none;align-items:center;justify-content:center;padding:18px}.lyrics-overlay.open,.karaoke-overlay.open{display:flex}.lyrics-window{width:100%;max-width:650px;max-height:85vh;overflow:hidden;background:linear-gradient(145deg,#21182d,#100c17);border:1px solid #55416c;border-radius:20px;box-shadow:0 20px 80px #000a;animation:fadeUp .3s ease both;display:flex;flex-direction:column}.lyrics-header{padding:22px 24px;border-bottom:1px solid #392b49;display:flex;justify-content:space-between;align-items:center}.lyrics-header h3{font-size:20px}.lyrics-header p{color:#a99bb8;font-size:13px;margin-top:5px}.lyrics-close{width:38px;height:38px;padding:0;margin:0;background:#302143;color:white;font-size:23px;border:1px solid #55416c}.lyrics-content{padding:25px 24px 35px;overflow-y:auto;color:#d9d0e4;font-size:16px;line-height:1.9;white-space:pre-line}.lyrics-content p{margin-bottom:22px}.lyrics-content p:last-child{margin-bottom:0}.artist-gallery{width:min(100%,390px);margin:0 auto 30px;position:relative}.artist-gallery-frame{width:100%;height:430px;overflow:hidden;border-radius:18px;border:1px solid #49365e;background:#171024;box-shadow:0 12px 40px #0008}.artist-gallery-frame img{display:block;width:100%;height:100%;object-fit:cover;transition:opacity .25s ease}.gallery-arrow{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;padding:0;margin:0;border-radius:50%;background:#100b19cc;color:#fff;border:1px solid #ffffff44;font-size:25px;display:grid;place-items:center}.gallery-prev{left:12px}.gallery-next{right:12px}.gallery-dots{display:flex;justify-content:center;gap:9px;margin-top:14px}.gallery-dot{width:9px;height:9px;padding:0;margin:0;border-radius:50%;background:#655873;box-shadow:none}.gallery-dot.active{background:#c5a8ff;transform:scale(1.25)}footer{text-align:center;color:#756b80;padding:30px;font-size:12px}@keyframes logoAppear{from{opacity:0;transform:translateY(18px);filter:blur(7px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}@keyframes fadeUp{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}body.release-mode{background:radial-gradient(ellipse at 50% 0%,#4c2b72 0%,transparent 42%),linear-gradient(135deg,#100b19,#09070e 48%,#1c1028)}body.release-mode .hero h1{text-shadow:0 0 18px #d6b7ff88,0 0 55px #a46cff66}body.release-mode .release{border-color:#b99aff99;box-shadow:0 0 35px #a46cff24,inset 0 1px 0 #ffffff18}body.release-mode .release .question{background:linear-gradient(145deg,#8b5bd0,#34204c);color:#fff;box-shadow:0 0 35px #b99aff66}#holidayGarland{position:fixed;top:0;left:0;width:100%;height:34px;z-index:30;pointer-events:none;overflow:hidden;border-top:2px solid #d8c5a0;background:linear-gradient(180deg,#0b0910aa,transparent)}#holidayGarland::before{content:"";position:absolute;left:-2%;top:-19px;width:104%;height:38px;border-bottom:2px solid #d8c5a0;border-radius:0 0 50% 50%}.garland-lights{position:absolute;inset:0;display:flex;justify-content:space-around;align-items:flex-start;padding:12px 3% 0}.garland-lights i{width:8px;height:12px;border-radius:50%;background:#ffdf8a;box-shadow:0 0 9px 3px #ffdf8a99;animation:lightGlow 1.8s ease-in-out infinite alternate}.garland-lights i:nth-child(3n){background:#ff6578;box-shadow:0 0 10px 3px #ff657899;animation-delay:.4s}.garland-lights i:nth-child(3n + 1){background:#8ee8bd;box-shadow:0 0 10px 3px #8ee8bd99;animation-delay:.8s}#snowLayer{position:fixed;inset:0;pointer-events:none;z-index:25;overflow:hidden}.snowflake{position:absolute;top:-20px;color:#fff;opacity:.85;text-shadow:0 0 8px #fff;animation:snowFall linear infinite;user-select:none}@keyframes snowFall{0%{transform:translate3d(0,-5vh,0) rotate(0);opacity:0}10%{opacity:.9}90%{opacity:.8}100%{transform:translate3d(45px,110vh,0) rotate(260deg);opacity:0}}@keyframes lightGlow{from{filter:brightness(.7);opacity:.65}to{filter:brightness(1.5);opacity:1}}.karaoke-overlay{z-index:120;background:#05030bf0}.karaoke-window{width:100%;max-width:760px;max-height:90vh;display:flex;flex-direction:column;overflow:hidden;border:1px solid #765b9a;border-radius:22px;background:radial-gradient(ellipse at 50% 0%,#50316d66,transparent 55%),linear-gradient(145deg,#21182d,#100c17);box-shadow:0 24px 90px #000c,inset 0 1px 0 #ffffff20}.karaoke-top{padding:20px 22px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff18}.karaoke-top h3{font-size:20px}.karaoke-top p{color:#aa9ab9;font-size:12px;margin-top:5px}.karaoke-close{margin:0;width:38px;height:38px;padding:0;font-size:22px}.karaoke-stage{min-height:310px;max-height:52vh;overflow-y:auto;padding:35px 24px;display:flex;flex-direction:column;justify-content:center;gap:17px;text-align:center}.karaoke-line{color:#82768f;font-size:clamp(17px,3vw,23px);font-weight:700;line-height:1.55;transition:color .22s,text-shadow .22s,transform .22s;opacity:.62}.karaoke-line.active{color:#fff;opacity:1;transform:scale(1.025);text-shadow:0 0 12px #c59aff,0 0 32px #9b70e577}.karaoke-line.past{color:#b9a7ce;opacity:.78}.karaoke-controls{padding:18px 22px 22px;border-top:1px solid #ffffff18}.karaoke-progress{width:100%;accent-color:#c5a8ff;cursor:pointer}.karaoke-control-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}.karaoke-play{min-width:125px;margin:0}.karaoke-time{font-size:12px;color:#a99bb8;font-variant-numeric:tabular-nums}.karaoke-hint{font-size:11px;color:#81768e;text-align:center;margin-top:12px}@media(max-width:700px){.platform-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:600px){header{padding:20px;flex-direction:column;gap:17px}nav a{margin:0 7px;font-size:12px}main{padding:30px 15px}.album-top{align-items:flex-start}.album-cover{width:115px;height:115px}.album-info h3{font-size:21px}.track{gap:10px;padding:12px}.track img{width:60px;height:60px}.track-info h3{font-size:14px}.track-actions{gap:6px}.track button{padding:9px;font-size:11px}.lyrics-button{width:35px;height:35px;padding:0;font-size:15px}.release{align-items:flex-start}.platform{padding:12px 10px;gap:9px}.platform-icon{width:35px;height:35px;font-size:15px}.platform-name{font-size:13px}.about-card{padding:20px}.about-card p{font-size:14px}.lyrics-content{font-size:15px;padding:20px}.artist-gallery{width:min(100%,330px);margin-bottom:25px}.artist-gallery-frame{height:390px}.karaoke-window{max-height:92vh}.karaoke-stage{min-height:290px;padding:25px 16px;gap:14px}.karaoke-line{font-size:18px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.section{opacity:1;transform:none}.snowflake,.garland-lights i{animation:none!important}}
+
+/* Исправления караоке: строки не сжимаются и доступны для перехода по тайм-коду */
+.karaoke-stage{
+  min-height:180px;
+  max-height:52vh;
+  flex:1 1 auto;
+  justify-content:flex-start;
+  align-items:stretch;
+  overflow-y:auto;
+  overflow-x:hidden;
+  overscroll-behavior:contain;
+  scroll-behavior:smooth;
+  scroll-padding-block:35px;
+}
+.karaoke-line{
+  display:block;
+  flex:0 0 auto;
+  width:100%;
+  padding:5px 8px;
+  overflow-wrap:anywhere;
+  cursor:pointer;
+  border-radius:9px;
+  transform:none!important;
+  user-select:none;
+  -webkit-tap-highlight-color:transparent;
+}
+.karaoke-line:hover,.karaoke-line:focus-visible{
+  color:#e7d8ff;
+  opacity:1;
+  outline:1px solid #b99aff66;
+}
+.karaoke-line.active{transform:none!important}
+@media(max-width:600px){
+  .karaoke-stage{min-height:180px;max-height:48vh;padding:18px 12px;gap:12px}
+  .karaoke-line{font-size:17px;line-height:1.5;padding:6px 5px}
+}
+
 </style>
 </head>
 <body>
@@ -94,14 +131,74 @@ document.addEventListener('DOMContentLoaded',()=>{
     {s:81.64,e:83.94,t:'Не верили в меня — теперь кричат: «респект» (no cap).'},{s:84.22,e:86.94,t:'Говорили: «не взлетишь», — а щас знают мой tag (это правда).'},{s:87.76,e:90.90,t:'Говорили, что не выйдет, но щас знают каждый трек и просят со мной фотку (факт).'}
   ];
   const karaokeOverlay=document.getElementById('karaokeOverlay'),karaokeStage=document.getElementById('karaokeStage'),karaokeProgress=document.getElementById('karaokeProgress'),karaokeCurrent=document.getElementById('karaokeCurrent'),karaokeDuration=document.getElementById('karaokeDuration'),karaokePlay=document.getElementById('karaokePlay');
-  let karaokeActiveIndex=-1,karaokeSeeking=false;
+  let karaokeActiveIndex=-1,karaokeSeeking=false,karaokeFrame=0;
+  function startKaraokeSync(){
+    if(karaokeFrame) cancelAnimationFrame(karaokeFrame);
+    const tick=()=>{
+      updateKaraoke();
+      if(!player.paused&&!player.ended) karaokeFrame=requestAnimationFrame(tick);
+      else karaokeFrame=0;
+    };
+    karaokeFrame=requestAnimationFrame(tick);
+  }
+  function stopKaraokeSync(){if(karaokeFrame){cancelAnimationFrame(karaokeFrame);karaokeFrame=0;} updateKaraoke();}
   const enc=path=>encodeURI(path);
   function formatTime(value){const n=Math.max(0,Math.floor(value||0));return Math.floor(n/60)+':'+String(n%60).padStart(2,'0')}
-  function renderKaraoke(){karaokeStage.replaceChildren();karaokeLines.forEach((line,index)=>{const el=document.createElement('div');el.className='karaoke-line';el.textContent=line.t;el.dataset.index=index;karaokeStage.appendChild(el)})}
-  function updateKaraoke(){const time=player.currentTime||0;if(!karaokeSeeking)karaokeProgress.value=time;karaokeCurrent.textContent=formatTime(time);const duration=Number.isFinite(player.duration)?player.duration:99;karaokeProgress.max=duration;karaokeDuration.textContent=formatTime(duration);const active=karaokeLines.findIndex(line=>time>=line.s&&time<line.e);if(active!==karaokeActiveIndex){karaokeActiveIndex=active;[...karaokeStage.children].forEach((el,index)=>{el.classList.toggle('active',index===active);el.classList.toggle('past',active>=0&&index<active)});if(active>=0)karaokeStage.children[active].scrollIntoView({behavior:'smooth',block:'center'})}karaokePlay.textContent=player.paused?'ПРОДОЛЖИТЬ':'ПАУЗА'}
+  function renderKaraoke(){
+    karaokeStage.replaceChildren();
+    karaokeLines.forEach((line,index)=>{
+      const el=document.createElement('div');
+      el.className='karaoke-line';
+      el.textContent=line.t;
+      el.dataset.index=index;
+      el.tabIndex=0;
+      el.setAttribute('role','button');
+      el.setAttribute('aria-label',`Перейти к ${formatTime(line.s)}: ${line.t}`);
+      el.title=`Перейти к ${formatTime(line.s)}`;
+      const seekToLine=()=>{
+        karaokeSeeking=false;
+        player.currentTime=line.s;
+        karaokeProgress.value=line.s;
+        updateKaraoke();
+        if(player.paused) player.play().catch(()=>{});
+      };
+      el.addEventListener('click',seekToLine);
+      el.addEventListener('keydown',event=>{
+        if(event.key==='Enter'||event.key===' '){event.preventDefault();seekToLine()}
+      });
+      karaokeStage.appendChild(el);
+    });
+  }
+  function updateKaraoke(){
+    const time=player.currentTime||0;
+    if(!karaokeSeeking)karaokeProgress.value=time;
+    karaokeCurrent.textContent=formatTime(time);
+    const duration=Number.isFinite(player.duration)?player.duration:99;
+    karaokeProgress.max=duration;
+    karaokeDuration.textContent=formatTime(duration);
+    const active=karaokeLines.findIndex(line=>time>=line.s&&time<line.e);
+    if(active!==karaokeActiveIndex){
+      karaokeActiveIndex=active;
+      [...karaokeStage.children].forEach((el,index)=>{
+        el.classList.toggle('active',index===active);
+        el.classList.toggle('past',active>=0&&index<active);
+      });
+      if(active>=0){
+        const activeLine=karaokeStage.children[active];
+        const targetTop=activeLine.offsetTop-karaokeStage.offsetTop-(karaokeStage.clientHeight-activeLine.offsetHeight)/2+karaokeStage.scrollTop;
+        karaokeStage.scrollTop=Math.max(0,targetTop);
+      }
+    }
+    karaokePlay.textContent=player.paused?'ПРОДОЛЖИТЬ':'ПАУЗА';
+  }
   function setTrack(track,button){if(currentButton&&currentButton!==button)currentButton.textContent='СЛУШАТЬ';player.pause();player.src=enc(track.audio);player.load();currentButton=button;if(button)button.textContent='ЗАГРУЗКА...';playingName.textContent=track.name;nowPlaying.style.display='block'}
   function openKaraoke(track,button){const same=currentButton===button&&player.currentSrc&&decodeURI(player.currentSrc).endsWith(track.audio);if(!same){setTrack(track,button);player.currentTime=0}karaokeOverlay.classList.add('open');karaokeActiveIndex=-1;updateKaraoke();player.play().then(()=>{karaokePlay.textContent='ПАУЗА';if(currentButton)currentButton.textContent='ПАУЗА'}).catch(()=>{karaokePlay.textContent='ПРОДОЛЖИТЬ';alert('Не удалось запустить трек. Проверь имя аудиофайла и папку audio.')})}
-  renderKaraoke();player.addEventListener('timeupdate',updateKaraoke);player.addEventListener('loadedmetadata',updateKaraoke);
+  renderKaraoke();
+  player.addEventListener('timeupdate',updateKaraoke);
+  player.addEventListener('loadedmetadata',updateKaraoke);
+  player.addEventListener('play',startKaraokeSync);
+  player.addEventListener('pause',stopKaraokeSync);
+  player.addEventListener('ended',stopKaraokeSync);
   karaokePlay.addEventListener('click',()=>{if(player.ended)player.currentTime=0;if(player.paused)player.play().catch(()=>alert('Не удалось продолжить воспроизведение.'));else player.pause()});
   karaokeProgress.addEventListener('input',()=>{karaokeSeeking=true;karaokeCurrent.textContent=formatTime(Number(karaokeProgress.value))});karaokeProgress.addEventListener('change',()=>{player.currentTime=Number(karaokeProgress.value);karaokeSeeking=false;updateKaraoke()});
   const closeKaraoke=()=>karaokeOverlay.classList.remove('open');document.getElementById('closeKaraoke').addEventListener('click',closeKaraoke);karaokeOverlay.addEventListener('click',e=>{if(e.target===karaokeOverlay)closeKaraoke()});
