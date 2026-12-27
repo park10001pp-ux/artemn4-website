@@ -36,7 +36,8 @@ font-size:clamp(42px,9vw,85px);letter-spacing:5px;
 animation:logoAppear 1.3s ease both;text-shadow:0 0 35px #b99aff44;
 }
 .hero p{color:#a99bb8;margin-top:15px;letter-spacing:3px;animation:fadeUp 1.3s ease .2s both}
-.section{margin-bottom:65px;opacity:0;transform:translateY(25px);transition:opacity .8s ease,transform .8s ease}
+/* Разделы должны оставаться видимыми даже если анимация или JavaScript не запустились */
+.section{margin-bottom:65px;opacity:1;transform:none;transition:opacity .8s ease,transform .8s ease}
 .section.visible{opacity:1;transform:translateY(0)}
 h2{font-size:25px;margin-bottom:25px}
 .album,.track,.release,.about-card{
