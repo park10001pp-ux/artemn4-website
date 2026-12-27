@@ -323,16 +323,17 @@ document.addEventListener('DOMContentLoaded',()=>{
   let karaokeActiveIndex=-1,karaokeSeeking=false;
   const enc=path=>encodeURI(path);
 
-  // Данные для экрана блокировки iPhone/Android через Media Session API.
+  // Передаём в iPhone/Android данные ИМЕННО выбранной песни, а не название сайта.
   function updateLockScreen(track){
-    if(!('mediaSession' in navigator) || typeof MediaMetadata==='undefined' || !track) return;
+    if(!track) return;
+    document.title=`${track.name} — ${track.artist}`; // запасной вариант для браузеров без Media Session
+    if(!('mediaSession' in navigator) || typeof MediaMetadata==='undefined') return;
     try{
       const artworkUrl=new URL(enc(track.cover),document.baseURI).href;
-      const isAlbumTrack=albumTracks.some(item=>item.audio===track.audio);
       navigator.mediaSession.metadata=new MediaMetadata({
         title:track.name,
         artist:track.artist,
-        album:isAlbumTrack?'15 YOUNG':'Синглы Artemn4',
+        album:albumTracks.some(item=>item.audio===track.audio)?'15 YOUNG':'Синглы Artemn4',
         artwork:[
           {src:artworkUrl,sizes:'96x96',type:'image/jpeg'},
           {src:artworkUrl,sizes:'128x128',type:'image/jpeg'},
@@ -342,30 +343,21 @@ document.addEventListener('DOMContentLoaded',()=>{
           {src:artworkUrl,sizes:'512x512',type:'image/jpeg'}
         ]
       });
-    }catch(error){console.warn('Не удалось передать данные трека на экран блокировки',error)}
-  }
-  function updateMediaPlaybackState(){
-    if(!('mediaSession' in navigator)) return;
-    try{navigator.mediaSession.playbackState=player.ended?'none':(player.paused?'paused':'playing')}catch(error){}
-  }
-  function updateMediaPosition(){
-    if(!('mediaSession' in navigator) || typeof navigator.mediaSession.setPositionState!=='function') return;
-    const duration=(activeTrack&&activeTrack.name==='Транжира')?99.242:player.duration;
-    if(!Number.isFinite(duration) || duration<=0) return;
-    try{navigator.mediaSession.setPositionState({duration,playbackRate:player.playbackRate||1,position:Math.min(player.currentTime,duration)})}catch(error){}
+    }catch(error){console.warn('Media Session metadata error:',error)}
   }
   if('mediaSession' in navigator){
-    const mediaActions={
-      play:()=>{if(player.paused)player.play().catch(()=>{});},
-      pause:()=>{if(!player.paused)player.pause();},
-      seekto:details=>{if(Number.isFinite(details.seekTime)){player.currentTime=Math.max(0,Math.min(details.seekTime,Number.isFinite(player.duration)?player.duration:details.seekTime));}},
-      seekbackward:details=>{player.currentTime=Math.max(0,player.currentTime-(details.seekOffset||10));},
-      seekforward:details=>{player.currentTime=Math.min(Number.isFinite(player.duration)?player.duration:Infinity,player.currentTime+(details.seekOffset||10));}
+    const handlers={
+      play:()=>{if(player.paused)player.play().catch(()=>{})},
+      pause:()=>{if(!player.paused)player.pause()},
+      seekbackward:details=>{player.currentTime=Math.max(0,player.currentTime-(details.seekOffset||10))},
+      seekforward:details=>{const d=Number.isFinite(player.duration)?player.duration:Infinity;player.currentTime=Math.min(d,player.currentTime+(details.seekOffset||10))},
+      seekto:details=>{if(Number.isFinite(details.seekTime))player.currentTime=details.seekTime}
     };
-    Object.entries(mediaActions).forEach(([action,handler])=>{try{navigator.mediaSession.setActionHandler(action,handler)}catch(error){}});
+    Object.entries(handlers).forEach(([action,handler])=>{try{navigator.mediaSession.setActionHandler(action,handler)}catch(error){}});
   }
-  player.addEventListener('timeupdate',updateMediaPosition);
-  player.addEventListener('loadedmetadata',updateMediaPosition);
+  player.addEventListener('play',()=>{if(activeTrack)updateLockScreen(activeTrack);if('mediaSession' in navigator)try{navigator.mediaSession.playbackState='playing'}catch(error){}});
+  player.addEventListener('pause',()=>{if('mediaSession' in navigator)try{navigator.mediaSession.playbackState='paused'}catch(error){}});
+  player.addEventListener('ended',()=>{if('mediaSession' in navigator)try{navigator.mediaSession.playbackState='none'}catch(error){}});
   function formatTime(value){const n=Math.max(0,Math.floor(value||0));return Math.floor(n/60)+':'+String(n%60).padStart(2,'0')}
   function renderKaraoke(){
     karaokeStage.replaceChildren();
@@ -446,6 +438,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   }
   async function startCurrentTrack(){
     try{
+      if(activeTrack)updateLockScreen(activeTrack);
       await player.play();
       karaokePlay.textContent='Ⅱ';
       if(currentButton)currentButton.textContent='ПАУЗА';
@@ -481,7 +474,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   const lyricsOverlay=document.getElementById('lyricsOverlay');document.getElementById('closeLyrics').addEventListener('click',()=>lyricsOverlay.classList.remove('open'));lyricsOverlay.addEventListener('click',e=>{if(e.target===lyricsOverlay)lyricsOverlay.classList.remove('open')});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'){lyricsOverlay.classList.remove('open');karaokeOverlay.classList.remove('open')}});
   player.addEventListener('ended',()=>{if(currentButton)currentButton.textContent='СЛУШАТЬ';currentButton=null;nowPlaying.style.display='none';karaokePlay.textContent='▶';const last=karaokeStage.children[karaokeLines.length-1];if(last){karaokeStage.querySelectorAll('.karaoke-line').forEach((el,i)=>{el.classList.toggle('active',i===karaokeLines.length-1);el.classList.toggle('past',i<karaokeLines.length-1)});karaokeActiveIndex=karaokeLines.length-1;centerKaraokeLine(karaokeLines.length-1,'smooth');}});
-  player.addEventListener('pause',()=>{updateMediaPlaybackState();if(currentButton&&player.currentTime>0)currentButton.textContent='СЛУШАТЬ'});player.addEventListener('play',()=>{updateMediaPlaybackState();if(activeTrack)updateLockScreen(activeTrack);if(currentButton)currentButton.textContent='ПАУЗА'});player.addEventListener('ended',updateMediaPlaybackState);
+  player.addEventListener('pause',()=>{if(currentButton&&player.currentTime>0)currentButton.textContent='СЛУШАТЬ'});player.addEventListener('play',()=>{if(currentButton)currentButton.textContent='ПАУЗА'});
   // Галерея фотографий
   const artistPhotos=['covers/artist-1.jpg','covers/artist-2.jpg','covers/artist-3.jpg'];let activePhoto=0;const artistPhoto=document.getElementById('artistPhoto'),galleryDots=document.getElementById('galleryDots');
   function showPhoto(index){activePhoto=(index+artistPhotos.length)%artistPhotos.length;artistPhoto.style.opacity='0';window.setTimeout(()=>{artistPhoto.src=enc(artistPhotos[activePhoto]);artistPhoto.style.opacity='1'},150);galleryDots.querySelectorAll('button').forEach((dot,i)=>{dot.classList.toggle('active',i===activePhoto);dot.setAttribute('aria-current',i===activePhoto?'true':'false')})}
