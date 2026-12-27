@@ -73,6 +73,67 @@
   .karaoke-line{font-size:16px; line-height:1.35; padding:3px 6px; flex:0 0 auto;}
 }
 
+
+/* Караоке в стиле Яндекс Музыки: видна только часть текста */
+.karaoke-stage{
+  height:220px;
+  min-height:220px;
+  max-height:220px;
+  flex:0 0 220px;
+  padding:70px 24px;
+  gap:12px;
+  justify-content:flex-start;
+  align-items:stretch;
+  overflow-y:auto;
+  overflow-x:hidden;
+  overscroll-behavior:contain;
+  overflow-anchor:none;
+  scroll-behavior:smooth;
+  scrollbar-width:none;
+  -ms-overflow-style:none;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 18%,#000 82%,transparent 100%);
+  mask-image:linear-gradient(to bottom,transparent 0%,#000 18%,#000 82%,transparent 100%);
+}
+.karaoke-stage::-webkit-scrollbar{display:none}
+.karaoke-line{
+  display:block;
+  flex:0 0 auto;
+  width:100%;
+  margin:0;
+  padding:4px 8px;
+  border:0;
+  border-radius:9px;
+  background:transparent;
+  box-shadow:none;
+  backdrop-filter:none;
+  line-height:1.4;
+  overflow-wrap:anywhere;
+  cursor:pointer;
+  user-select:none;
+  -webkit-tap-highlight-color:transparent;
+  transition:color .25s ease,opacity .25s ease,text-shadow .25s ease;
+}
+.karaoke-line.active{
+  color:#fff;
+  opacity:1;
+  text-shadow:0 0 12px #c59aff,0 0 30px #9b70e577;
+  transform:none!important;
+}
+.karaoke-line.past{color:#b9a7ce;opacity:.65}
+.karaoke-line:hover,.karaoke-line:focus-visible{background:#ffffff0b;outline:1px solid #b99aff44}
+@media(max-width:600px){
+  .karaoke-window{max-height:92vh}
+  .karaoke-stage{
+    height:160px;
+    min-height:160px;
+    max-height:160px;
+    flex:0 0 160px;
+    padding:54px 12px;
+    gap:10px;
+  }
+  .karaoke-line{font-size:16px;line-height:1.4;padding:3px 6px}
+}
+
 </style>
 </head>
 <body>
@@ -207,17 +268,17 @@ document.addEventListener('DOMContentLoaded',()=>{
         el.classList.toggle('active',index===active);
         el.classList.toggle('past',active>=0&&index<active);
       });
-      if(active>=0 && active<karaokeLines.length-1){
+      if(active>=0){
         const line=karaokeStage.children[active];
-        const target=Math.max(0,line.offsetTop-karaokeStage.offsetTop-karaokeStage.clientTop-5);
-        karaokeStage.scrollTo({top:target,behavior:'smooth'});
+        const target=line.offsetTop-(karaokeStage.clientHeight-line.offsetHeight)/2;
+        karaokeStage.scrollTo({top:Math.max(0,target),behavior:'smooth'});
       }
     }
     karaokePlay.textContent=player.ended?'ПОВТОРИТЬ':(player.paused?'ПРОДОЛЖИТЬ':'ПАУЗА');
   }
   function setTrack(track,button){if(currentButton&&currentButton!==button)currentButton.textContent='СЛУШАТЬ';player.pause();player.src=enc(track.audio);player.load();currentButton=button;if(button)button.textContent='ЗАГРУЗКА...';playingName.textContent=track.name;nowPlaying.style.display='block'}
   function openKaraoke(track,button){const same=currentButton===button&&player.currentSrc&&decodeURI(player.currentSrc).endsWith(track.audio);if(!same){setTrack(track,button);player.currentTime=0}karaokeOverlay.classList.add('open');karaokeActiveIndex=-1;updateKaraoke();player.play().then(()=>{karaokePlay.textContent='ПАУЗА';if(currentButton)currentButton.textContent='ПАУЗА'}).catch(()=>{karaokePlay.textContent='ПРОДОЛЖИТЬ';alert('Не удалось запустить трек. Проверь имя аудиофайла и папку audio.')})}
-  renderKaraoke();player.addEventListener('timeupdate',updateKaraoke);player.addEventListener('loadedmetadata',updateKaraoke);
+  renderKaraoke();player.addEventListener('timeupdate',updateKaraoke);player.addEventListener('loadedmetadata',updateKaraoke);player.addEventListener('durationchange',updateKaraoke);
   karaokePlay.addEventListener('click',()=>{if(player.ended)player.currentTime=0;if(player.paused)player.play().catch(()=>alert('Не удалось продолжить воспроизведение.'));else player.pause()});
   karaokeProgress.addEventListener('input',()=>{karaokeSeeking=true;karaokeCurrent.textContent=formatTime(Number(karaokeProgress.value))});karaokeProgress.addEventListener('change',()=>{player.currentTime=Number(karaokeProgress.value);karaokeSeeking=false;updateKaraoke()});
   const closeKaraoke=()=>karaokeOverlay.classList.remove('open');document.getElementById('closeKaraoke').addEventListener('click',closeKaraoke);karaokeOverlay.addEventListener('click',e=>{if(e.target===karaokeOverlay)closeKaraoke()});
@@ -227,7 +288,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   document.getElementById('albumButton').addEventListener('click',()=>{const content=document.getElementById('albumTracks');content.classList.toggle('open');document.getElementById('albumButton').textContent=content.classList.contains('open')?'ЗАКРЫТЬ АЛЬБОМ':'ОТКРЫТЬ АЛЬБОМ'});
   const lyricsOverlay=document.getElementById('lyricsOverlay');document.getElementById('closeLyrics').addEventListener('click',()=>lyricsOverlay.classList.remove('open'));lyricsOverlay.addEventListener('click',e=>{if(e.target===lyricsOverlay)lyricsOverlay.classList.remove('open')});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'){lyricsOverlay.classList.remove('open');karaokeOverlay.classList.remove('open')}});
-  player.addEventListener('ended',()=>{if(currentButton)currentButton.textContent='СЛУШАТЬ';currentButton=null;nowPlaying.style.display='none';karaokePlay.textContent='ПОВТОРИТЬ';const last=karaokeStage.children[karaokeLines.length-1];if(last){last.classList.add('active');last.classList.remove('past');karaokeActiveIndex=karaokeLines.length-1;}});
+  player.addEventListener('ended',()=>{if(currentButton)currentButton.textContent='СЛУШАТЬ';currentButton=null;nowPlaying.style.display='none';karaokePlay.textContent='ПОВТОРИТЬ';const last=karaokeStage.children[karaokeLines.length-1];if(last){karaokeStage.querySelectorAll('.karaoke-line').forEach((el,i)=>{el.classList.toggle('active',i===karaokeLines.length-1);el.classList.toggle('past',i<karaokeLines.length-1)});karaokeActiveIndex=karaokeLines.length-1;const target=last.offsetTop-(karaokeStage.clientHeight-last.offsetHeight)/2;karaokeStage.scrollTo({top:Math.max(0,target),behavior:'smooth'});}});
   player.addEventListener('pause',()=>{if(currentButton&&player.currentTime>0)currentButton.textContent='СЛУШАТЬ'});player.addEventListener('play',()=>{if(currentButton)currentButton.textContent='ПАУЗА'});
   // Галерея фотографий
   const artistPhotos=['covers/artist-1.jpg','covers/artist-2.jpg','covers/artist-3.jpg'];let activePhoto=0;const artistPhoto=document.getElementById('artistPhoto'),galleryDots=document.getElementById('galleryDots');
