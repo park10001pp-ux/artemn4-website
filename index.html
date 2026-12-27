@@ -134,6 +134,46 @@
   .karaoke-line{font-size:16px;line-height:1.4;padding:3px 6px}
 }
 
+
+/* Новый экран плеера Artemn4: текст в отдельном окне, как в музыкальных приложениях */
+.karaoke-overlay{padding:0;background:#09070ff2;backdrop-filter:blur(22px)}
+.karaoke-window{position:relative;width:min(100%,560px);height:min(920px,100dvh);max-height:100dvh;border:0;border-radius:0;background:radial-gradient(ellipse at 50% 20%,#7042a044,transparent 58%),linear-gradient(160deg,#21172e,#0b0911 78%);box-shadow:none;padding:0 24px;display:flex;flex-direction:column;overflow:hidden}
+.karaoke-top{height:58px;flex:0 0 58px;padding:0;justify-content:center;border:0;position:relative}
+.karaoke-top-label{font-size:11px;letter-spacing:2px;color:#a99bb8;font-weight:800}
+.karaoke-close{position:absolute;right:0;top:10px;width:38px;height:38px;border-radius:50%;font-size:25px;background:#ffffff0d;border:1px solid #ffffff20}
+.karaoke-track-meta{position:relative;display:flex;align-items:center;gap:14px;padding:14px 0 18px;flex:0 0 auto}
+.karaoke-cover{width:64px;height:64px;flex:0 0 64px;border-radius:10px;overflow:hidden;background:#21182d;box-shadow:0 8px 24px #0008}
+.karaoke-cover img{width:100%;height:100%;object-fit:cover;display:block}
+.karaoke-track-title{min-width:0;flex:1}
+.karaoke-track-title h3{font-size:21px;line-height:1.2;margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.karaoke-track-title p{font-size:14px;color:#a99bb8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.karaoke-meta-actions{display:flex;gap:5px}
+.meta-icon{width:38px;height:38px;margin:0;padding:0;border-radius:50%;background:transparent;border:0;box-shadow:none;color:#cfc4dc;font-size:23px}
+.meta-icon:hover,.player-side:hover{background:#ffffff12;box-shadow:none}
+.karaoke-more-menu{display:none;position:absolute;z-index:5;right:0;top:62px;padding:7px;min-width:190px;border:1px solid #ffffff20;border-radius:13px;background:#21182d;box-shadow:0 12px 35px #0009}
+.karaoke-more-menu.open{display:grid}
+.karaoke-more-menu button{margin:0;text-align:left;background:transparent;border:0;box-shadow:none;padding:11px 12px;font-size:13px}
+.karaoke-stage-wrap{flex:1 1 auto;min-height:0;display:flex;align-items:center;overflow:hidden;border-radius:18px;background:linear-gradient(180deg,#ffffff05,#ffffff0a 50%,#ffffff04);border:1px solid #ffffff0d}
+.karaoke-stage{width:100%;height:100%;min-height:0;max-height:none;overflow-y:auto;scrollbar-width:none;padding:calc(50% - 48px) 18px;gap:22px;justify-content:flex-start;scroll-behavior:smooth;overscroll-behavior:contain}
+.karaoke-stage::-webkit-scrollbar{display:none}
+.karaoke-line{font-size:clamp(18px,4vw,23px);line-height:1.45;min-height:1.45em;color:#82768f;opacity:.38;transition:opacity .35s,color .35s,text-shadow .35s;transform:none!important}
+.karaoke-line.past{opacity:.48;color:#b9a7ce}
+.karaoke-line.active{opacity:1;color:#fff;text-shadow:0 0 18px #c59aff66;transform:none!important}
+.karaoke-controls{flex:0 0 auto;padding:18px 0 max(20px,env(safe-area-inset-bottom));border:0}
+.karaoke-progress{display:block;width:100%;height:4px;margin:0;accent-color:#c5a8ff}
+.karaoke-time-row{display:flex;justify-content:space-between;margin-top:8px}
+.karaoke-time{font-size:12px;color:#a99bb8}
+.karaoke-main-controls{display:flex;align-items:center;justify-content:center;gap:clamp(42px,15vw,86px);margin-top:22px}
+.karaoke-play{width:76px;height:76px;min-width:76px;margin:0;padding:0;border-radius:50%;font-size:31px;background:#f4efff;color:#21182d;border:0;box-shadow:0 8px 28px #0005;display:grid;place-items:center}
+.karaoke-play:hover{background:#fff;box-shadow:0 8px 30px #b99aff44}
+.player-side{width:44px;height:44px;margin:0;padding:0;border:0;border-radius:50%;background:transparent;box-shadow:none;color:#cfc4dc;font-size:31px;display:grid;place-items:center}
+.player-side.active{color:#d5b5ff;text-shadow:0 0 15px #b99aff}
+.favorite-track{font-size:30px}
+.favorite-track.active{color:#ff8db7}
+.karaoke-hint{margin-top:17px;font-size:11px;color:#766b83;text-align:center}
+@media(min-width:700px){.karaoke-window{height:min(900px,94vh);max-height:94vh;border:1px solid #765b9a;border-radius:24px;padding:0 30px}.karaoke-overlay{padding:18px}}
+@media(max-width:600px){.karaoke-window{padding:0 18px}.karaoke-track-meta{padding:12px 0 15px}.karaoke-cover{width:58px;height:58px;flex-basis:58px}.karaoke-track-title h3{font-size:19px}.karaoke-stage{padding:calc(50% - 42px) 12px;gap:20px}.karaoke-line{font-size:18px;line-height:1.5}.karaoke-play{width:70px;height:70px;min-width:70px}.karaoke-main-controls{gap:58px}}
+
 </style>
 </head>
 <body>
@@ -189,7 +229,14 @@ G.O.A.T, как collector — не считаю money (деньги).
 но щас знают каждый трек
 и просят со мной фотку (факт).</p>
 </div></div></div>
-<div class="karaoke-overlay" id="karaokeOverlay" aria-label="Караоке Транжира"><div class="karaoke-window"><div class="karaoke-top"><div><h3>Транжира · Караоке</h3><p>Artemn4 feat. Bubrusuk</p></div><button class="karaoke-close" id="closeKaraoke" aria-label="Закрыть караоке">×</button></div><div class="karaoke-stage" id="karaokeStage"></div><div class="karaoke-controls"><input class="karaoke-progress" id="karaokeProgress" type="range" min="0" max="99" step="0.05" value="0" aria-label="Перемотка трека"><div class="karaoke-control-row"><span class="karaoke-time" id="karaokeCurrent">0:00</span><button class="karaoke-play" id="karaokePlay">ПАУЗА</button><span class="karaoke-time" id="karaokeDuration">1:39</span></div><p class="karaoke-hint">Текст синхронизирован с музыкой · нажми на шкалу, чтобы перемотать</p></div></div></div>
+<div class="karaoke-overlay" id="karaokeOverlay" aria-label="Плеер Artemn4 — Транжира"><div class="karaoke-window">
+  <div class="karaoke-top"><div class="karaoke-top-label">СЕЙЧАС ИГРАЕТ</div><button class="karaoke-close" id="closeKaraoke" aria-label="Закрыть плеер">×</button></div>
+  <div class="karaoke-track-meta"><div class="karaoke-cover"><img src="covers/ТРАНЖИРА.jpg" alt="Обложка Транжира"></div><div class="karaoke-track-title"><h3>Транжира</h3><p>Artemn4 feat. Bubrusuk</p></div><div class="karaoke-meta-actions"><button class="meta-icon" id="shareTrack" aria-label="Поделиться" title="Поделиться">↗</button><button class="meta-icon" id="moreTrack" aria-label="Ещё" title="Ещё">•••</button></div><div class="karaoke-more-menu" id="karaokeMoreMenu"><button id="copyTrackLink">Скопировать ссылку</button><button id="openFullLyrics">Открыть полный текст</button></div></div>
+  <div class="karaoke-stage-wrap"><div class="karaoke-stage" id="karaokeStage"></div></div>
+  <div class="karaoke-controls"><input class="karaoke-progress" id="karaokeProgress" type="range" min="0" max="99" step="0.05" value="0" aria-label="Перемотка трека"><div class="karaoke-time-row"><span class="karaoke-time" id="karaokeCurrent">0:00</span><span class="karaoke-time" id="karaokeDuration">1:39</span></div>
+    <div class="karaoke-main-controls"><button class="player-side" id="repeatTrack" aria-label="Повторять трек" title="Повтор">⟲</button><button class="karaoke-play" id="karaokePlay" aria-label="Пауза">Ⅱ</button><button class="player-side favorite-track" id="favoriteTrack" aria-label="Добавить в избранное" title="В избранное">♡</button></div>
+    <p class="karaoke-hint">Нажми на строку, чтобы перейти к ней</p></div>
+</div></div>
 <footer>© 2026 Artemn4. ALL RIGHTS RESERVED.</footer>
 <script>
 'use strict';
@@ -274,21 +321,29 @@ document.addEventListener('DOMContentLoaded',()=>{
         karaokeStage.scrollTo({top:Math.max(0,target),behavior:'smooth'});
       }
     }
-    karaokePlay.textContent=player.ended?'ПОВТОРИТЬ':(player.paused?'ПРОДОЛЖИТЬ':'ПАУЗА');
+    karaokePlay.textContent=player.paused?'▶':'Ⅱ';
   }
   function setTrack(track,button){if(currentButton&&currentButton!==button)currentButton.textContent='СЛУШАТЬ';player.pause();player.src=enc(track.audio);player.load();currentButton=button;if(button)button.textContent='ЗАГРУЗКА...';playingName.textContent=track.name;nowPlaying.style.display='block'}
-  function openKaraoke(track,button){const same=currentButton===button&&player.currentSrc&&decodeURI(player.currentSrc).endsWith(track.audio);if(!same){setTrack(track,button);player.currentTime=0}karaokeOverlay.classList.add('open');karaokeActiveIndex=-1;updateKaraoke();player.play().then(()=>{karaokePlay.textContent='ПАУЗА';if(currentButton)currentButton.textContent='ПАУЗА'}).catch(()=>{karaokePlay.textContent='ПРОДОЛЖИТЬ';alert('Не удалось запустить трек. Проверь имя аудиофайла и папку audio.')})}
+  function openKaraoke(track,button){const same=currentButton===button&&player.currentSrc&&decodeURI(player.currentSrc).endsWith(track.audio);if(!same){setTrack(track,button);player.currentTime=0}karaokeOverlay.classList.add('open');karaokeActiveIndex=-1;updateKaraoke();player.play().then(()=>{karaokePlay.textContent='Ⅱ';if(currentButton)currentButton.textContent='ПАУЗА'}).catch(()=>{karaokePlay.textContent='▶';alert('Не удалось запустить трек. Проверь имя аудиофайла и папку audio.')})}
   renderKaraoke();player.addEventListener('timeupdate',updateKaraoke);player.addEventListener('loadedmetadata',updateKaraoke);player.addEventListener('durationchange',updateKaraoke);
   karaokePlay.addEventListener('click',()=>{if(player.ended)player.currentTime=0;if(player.paused)player.play().catch(()=>alert('Не удалось продолжить воспроизведение.'));else player.pause()});
   karaokeProgress.addEventListener('input',()=>{karaokeSeeking=true;karaokeCurrent.textContent=formatTime(Number(karaokeProgress.value))});karaokeProgress.addEventListener('change',()=>{player.currentTime=Number(karaokeProgress.value);karaokeSeeking=false;updateKaraoke()});
   const closeKaraoke=()=>karaokeOverlay.classList.remove('open');document.getElementById('closeKaraoke').addEventListener('click',closeKaraoke);karaokeOverlay.addEventListener('click',e=>{if(e.target===karaokeOverlay)closeKaraoke()});
+  const repeatTrack=document.getElementById('repeatTrack'),favoriteTrack=document.getElementById('favoriteTrack'),moreTrack=document.getElementById('moreTrack'),moreMenu=document.getElementById('karaokeMoreMenu');
+  repeatTrack.addEventListener('click',()=>{player.loop=!player.loop;repeatTrack.classList.toggle('active',player.loop);repeatTrack.setAttribute('aria-pressed',String(player.loop))});
+  favoriteTrack.addEventListener('click',()=>{favoriteTrack.classList.toggle('active');favoriteTrack.textContent=favoriteTrack.classList.contains('active')?'♥':'♡';favoriteTrack.setAttribute('aria-pressed',String(favoriteTrack.classList.contains('active')))});
+  moreTrack.addEventListener('click',()=>moreMenu.classList.toggle('open'));
+  document.getElementById('copyTrackLink').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(location.href+'#release');document.getElementById('copyTrackLink').textContent='Ссылка скопирована'}catch(e){document.getElementById('copyTrackLink').textContent='Не удалось скопировать'}moreMenu.classList.remove('open')});
+  document.getElementById('openFullLyrics').addEventListener('click',()=>{moreMenu.classList.remove('open');closeKaraoke();document.getElementById('lyricsOverlay').classList.add('open')});
+  document.getElementById('shareTrack').addEventListener('click',async()=>{const shareData={title:'Транжира — Artemn4 feat. Bubrusuk',text:'Слушай «Транжира» — Artemn4 feat. Bubrusuk',url:location.href+'#release'};try{if(navigator.share)await navigator.share(shareData);else{await navigator.clipboard.writeText(shareData.url);alert('Ссылка скопирована')}}catch(e){}});
+  document.addEventListener('click',e=>{if(!e.target.closest('.karaoke-meta-actions')&&!e.target.closest('.karaoke-more-menu'))moreMenu.classList.remove('open')});
   function makeTrack(track,container){const card=document.createElement('div');card.className='track';const img=document.createElement('img');img.src=enc(track.cover);img.alt=track.name;img.loading='lazy';const info=document.createElement('div');info.className='track-info';const title=document.createElement('h3');title.textContent=track.name;const artist=document.createElement('p');artist.className='muted';artist.textContent=track.artist;info.append(title,artist);const actions=document.createElement('div');actions.className='track-actions';const button=document.createElement('button');button.textContent='СЛУШАТЬ';button.addEventListener('click',()=>{if(currentButton===button&&!player.paused){player.pause();button.textContent='СЛУШАТЬ';return}if(currentButton===button&&player.src){player.play().then(()=>button.textContent='ПАУЗА').catch(()=>alert('Не удалось продолжить воспроизведение.'));return}setTrack(track,button);player.play().then(()=>button.textContent='ПАУЗА').catch(()=>{button.textContent='СЛУШАТЬ';currentButton=null;nowPlaying.style.display='none';alert('Не удалось запустить трек. Проверь имя аудиофайла в папке audio.')})});actions.append(button);
     if(track.name==='Транжира'){const lyricsButton=document.createElement('button');lyricsButton.className='lyrics-button';lyricsButton.textContent='Т';lyricsButton.title='Открыть текст песни';lyricsButton.setAttribute('aria-label','Открыть текст песни');lyricsButton.addEventListener('click',()=>document.getElementById('lyricsOverlay').classList.add('open'));actions.append(lyricsButton);const karaokeButton=document.createElement('button');karaokeButton.className='lyrics-button';karaokeButton.textContent='♫';karaokeButton.title='Открыть караоке';karaokeButton.setAttribute('aria-label','Открыть караоке');karaokeButton.addEventListener('click',()=>openKaraoke(track,button));actions.append(karaokeButton)}card.append(img,info,actions);container.append(card)}
   albumTracks.forEach(track=>makeTrack(track,document.getElementById('albumTrackList')));singles.forEach(track=>makeTrack(track,document.getElementById('singleTrackList')));
   document.getElementById('albumButton').addEventListener('click',()=>{const content=document.getElementById('albumTracks');content.classList.toggle('open');document.getElementById('albumButton').textContent=content.classList.contains('open')?'ЗАКРЫТЬ АЛЬБОМ':'ОТКРЫТЬ АЛЬБОМ'});
   const lyricsOverlay=document.getElementById('lyricsOverlay');document.getElementById('closeLyrics').addEventListener('click',()=>lyricsOverlay.classList.remove('open'));lyricsOverlay.addEventListener('click',e=>{if(e.target===lyricsOverlay)lyricsOverlay.classList.remove('open')});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'){lyricsOverlay.classList.remove('open');karaokeOverlay.classList.remove('open')}});
-  player.addEventListener('ended',()=>{if(currentButton)currentButton.textContent='СЛУШАТЬ';currentButton=null;nowPlaying.style.display='none';karaokePlay.textContent='ПОВТОРИТЬ';const last=karaokeStage.children[karaokeLines.length-1];if(last){karaokeStage.querySelectorAll('.karaoke-line').forEach((el,i)=>{el.classList.toggle('active',i===karaokeLines.length-1);el.classList.toggle('past',i<karaokeLines.length-1)});karaokeActiveIndex=karaokeLines.length-1;const target=last.offsetTop-(karaokeStage.clientHeight-last.offsetHeight)/2;karaokeStage.scrollTo({top:Math.max(0,target),behavior:'smooth'});}});
+  player.addEventListener('ended',()=>{if(currentButton)currentButton.textContent='СЛУШАТЬ';currentButton=null;nowPlaying.style.display='none';karaokePlay.textContent='▶';const last=karaokeStage.children[karaokeLines.length-1];if(last){karaokeStage.querySelectorAll('.karaoke-line').forEach((el,i)=>{el.classList.toggle('active',i===karaokeLines.length-1);el.classList.toggle('past',i<karaokeLines.length-1)});karaokeActiveIndex=karaokeLines.length-1;const target=last.offsetTop-(karaokeStage.clientHeight-last.offsetHeight)/2;karaokeStage.scrollTo({top:Math.max(0,target),behavior:'smooth'});}});
   player.addEventListener('pause',()=>{if(currentButton&&player.currentTime>0)currentButton.textContent='СЛУШАТЬ'});player.addEventListener('play',()=>{if(currentButton)currentButton.textContent='ПАУЗА'});
   // Галерея фотографий
   const artistPhotos=['covers/artist-1.jpg','covers/artist-2.jpg','covers/artist-3.jpg'];let activePhoto=0;const artistPhoto=document.getElementById('artistPhoto'),galleryDots=document.getElementById('galleryDots');
