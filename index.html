@@ -136,6 +136,20 @@ white-space:pre-line;
 .lyrics-content::-webkit-scrollbar{width:5px}
 .lyrics-content::-webkit-scrollbar-thumb{background:#624b7c;border-radius:10px}
 
+
+/* Галерея фотографий артиста */
+.artist-gallery{width:min(100%,390px);margin:0 auto 30px;position:relative}
+.artist-gallery-frame{width:100%;height:430px;overflow:hidden;border-radius:18px;border:1px solid #49365e;background:#171024;box-shadow:0 12px 40px #0008}
+.artist-gallery-frame img{display:block;width:100%;height:100%;object-fit:cover;transition:opacity .25s ease}
+.gallery-arrow{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;padding:0;margin:0;border-radius:50%;background:#100b19cc;color:#fff;border:1px solid #ffffff44;font-size:25px;display:grid;place-items:center}
+.gallery-arrow:hover{background:#b99aff;color:#100b18}
+.gallery-prev{left:12px}.gallery-next{right:12px}
+.gallery-dots{display:flex;justify-content:center;gap:9px;margin-top:14px}
+.gallery-dot{width:9px;height:9px;padding:0;margin:0;border-radius:50%;background:#655873;box-shadow:none}
+.gallery-dot.active{background:#c5a8ff;transform:scale(1.25)}
+.gallery-dot:hover{background:#d1bdff;transform:none;box-shadow:none}
+@media(max-width:600px){.artist-gallery{width:min(100%,330px);margin-bottom:25px}.artist-gallery-frame{height:390px}}
+
 footer{text-align:center;color:#756b80;padding:30px;font-size:12px}
 @keyframes logoAppear{
 from{opacity:0;transform:translateY(18px);filter:blur(7px)}
@@ -188,6 +202,14 @@ html{scroll-behavior:auto}
 
 <main>
 <section class="hero">
+
+<div class="artist-gallery" aria-label="Фотографии Artemn4">
+  <div class="artist-gallery-frame"><img id="artistPhoto" src="covers/artist-1.jpg" alt="Фотография Artemn4"></div>
+  <button class="gallery-arrow gallery-prev" id="galleryPrev" aria-label="Предыдущее фото">‹</button>
+  <button class="gallery-arrow gallery-next" id="galleryNext" aria-label="Следующее фото">›</button>
+  <div class="gallery-dots" id="galleryDots" aria-label="Выбрать фотографию"></div>
+</div>
+
 <h1>Artemn4</h1>
 <p>ARTIST · BEATMAKER</p>
 </section>
@@ -329,6 +351,32 @@ G.O.A.T, как collector — не считаю money (деньги).
 <footer>© 2026 Artemn4. ALL RIGHTS RESERVED.</footer>
 
 <script>
+
+/* Переключение фотографий артиста */
+const artistPhotos=["covers/artist-1.jpg","covers/artist-2.jpg","covers/artist-3.jpg"];
+let activeArtistPhoto=0;
+const artistPhoto=document.getElementById("artistPhoto");
+const galleryDots=document.getElementById("galleryDots");
+function showArtistPhoto(index){
+  activeArtistPhoto=(index+artistPhotos.length)%artistPhotos.length;
+  artistPhoto.style.opacity="0";
+  window.setTimeout(()=>{artistPhoto.src=artistPhotos[activeArtistPhoto];artistPhoto.style.opacity="1"},150);
+  galleryDots.querySelectorAll("button").forEach((dot,i)=>{
+    dot.classList.toggle("active",i===activeArtistPhoto);
+    dot.setAttribute("aria-current",i===activeArtistPhoto?"true":"false");
+  });
+}
+artistPhotos.forEach((photo,i)=>{
+  const dot=document.createElement("button");
+  dot.className="gallery-dot"+(i===0?" active":"");
+  dot.setAttribute("aria-label","Фото "+(i+1));
+  dot.addEventListener("click",()=>showArtistPhoto(i));
+  galleryDots.append(dot);
+});
+document.getElementById("galleryPrev").addEventListener("click",()=>showArtistPhoto(activeArtistPhoto-1));
+document.getElementById("galleryNext").addEventListener("click",()=>showArtistPhoto(activeArtistPhoto+1));
+
+
 const albumTracks = [
 {name:"Бро",artist:"Artemn4 feat. Bubrusuk",audio:"audio/Artemn4, Bubrusuk — Бро.m4a",cover:"covers/15 Young.jpg"},
 {name:"Big Drip",artist:"Artemn4",audio:"audio/Artemn4 — Big Drip.m4a",cover:"covers/15 Young.jpg"},
