@@ -309,7 +309,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     {name:'REAL TALK',artist:'Artemn4',audio:'audio/Artemn4 — REAL TALK.m4a',cover:'covers/REAL TALK.jpg'},
     {name:'BABY',artist:'Artemn4',audio:'audio/Artemn4 — BABY.m4a',cover:'covers/BABY.jpg'}
   ];
-  const karaokeLines=[
+  const tranжiraLines=[
     {s:.90,e:4.54,t:'Йо, новый сниппак? Может, мерч?'},{s:5.04,e:8.30,t:'Не, бро, мерч потом. А, я понял.'},{s:8.40,e:10.02,t:'Artemn4, разъеби бит.'},
     {s:10.04,e:13.24,t:'Из кармана выпирает Glock (по).'},{s:13.36,e:14.36,t:'У них нету вопросов:'},{s:14.40,e:16.34,t:'если доебался — тебе красный dot на лоб.'},{s:16.48,e:18.48,t:'Если нужны брюлики — покажи мне love.'},{s:18.82,e:20.78,t:'У меня есть шутки (деньги), а ты ещё broke.'},{s:21.12,e:23.26,t:'Эти lame’ы меня хейтят, но им не поможет Бог (не поможет).'},
     {s:23.98,e:25.60,t:'Эй, детка, прыгай ко мне в Mansory.'},{s:25.80,e:28.08,t:'Если ты в палёных траках — я не буду тебя трахать.'},{s:28.22,e:30.14,t:'Я big spender, по-русски — транжира.'},{s:30.46,e:32.76,t:'Да, я снял TikTok, теперь я исполнитель,'},{s:32.82,e:34.26,t:'но я не употребляю **** (нет).'},
@@ -319,6 +319,8 @@ document.addEventListener('DOMContentLoaded',()=>{
     {s:70.70,e:72.34,t:'Эй, детка, прыгай ко мне в Mansory.'},{s:72.54,e:74.82,t:'Если ты в палёных траках — я не буду тебя трахать.'},{s:74.94,e:76.86,t:'Я big spender, по-русски — транжира.'},{s:77.18,e:79.50,t:'Да, я снял TikTok, теперь я исполнитель,'},{s:79.56,e:80.90,t:'но я не употребляю ****'},
     {s:81.64,e:83.94,t:'Не верили в меня — теперь кричат: «респект» (no cap).'},{s:84.22,e:86.94,t:'Говорили: «не взлетишь», — а щас знают мой tag (это правда).'},{s:87.76,e:88.75,t:'Говорили, что не выйдет,'},{s:88.75,e:89.75,t:'но щас знают каждый трек'},{s:89.75,e:90.90,t:'и просят со мной фотку (факт).'}
   ];
+  const realTalkLines=[{"s":5.0,"e":7.54,"t":"Damn! Я вхожу — это go mode"},{"s":7.66,"e":10.2,"t":"Киров на карте, район — Заводская, code"},{"s":10.32,"e":12.86,"t":"G19 — это street-tag, not a gun"},{"s":12.98,"e":15.88,"t":"Мой flow on fire, yeah, we don’t run"},{"s":16.0,"e":18.18,"t":"Go, go, мы летим, no cap"},{"s":18.3,"e":20.11,"t":"Свет фар, ночь, dirty map"},{"s":20.23,"e":22.41,"t":"Я Artemn4, Киров — мой start(Киров)"},{"s":22.53,"e":23.98,"t":"Заводская улица, cold-heart art(Заводская)"},{"s":24.1,"e":25.55,"t":"Панельный вайб, серый block"},{"s":25.67,"e":28.21,"t":"Но мой sound — это city shock(по,G19)"},{"s":28.33,"e":30.88,"t":"Я young, but my mind on cash"},{"s":31.0,"e":32.81,"t":"Fast moves, I don’t crash"},{"s":32.93,"e":35.47,"t":"Они talk too much — all fake(cash)"},{"s":35.59,"e":37.4,"t":"Я stay low, I calculate(go,yeah,calculate)"},{"s":37.52,"e":39.34,"t":"Damn! — когда бит включён(Damn)"},{"s":39.46,"e":41.64,"t":"Мой стиль clean, but pressure strong"},{"s":41.76,"e":44.3,"t":"Damn! Я вхожу — это go mode(Damn)"},{"s":44.42,"e":47.32,"t":"Киров на карте, район — Заводская, code(go mode)"},{"s":47.44,"e":49.98,"t":"G19 — это street-tag, not a gun(Заводская)"},{"s":50.1,"e":53.0,"t":"Мой flow on fire, yeah, we don’t run(G19)"},{"s":53.12,"e":55.3,"t":"Go, go, мы летим, no cap"},{"s":55.42,"e":57.23,"t":"Свет фар, ночь, dirty map"},{"s":57.35,"e":59.53,"t":"Money talk, but I stay calm"},{"s":59.65,"e":61.46,"t":"New drip, but no fraud(e)"},{"s":61.58,"e":63.76,"t":"World so cold, trust so rare"},{"s":63.88,"e":65.33,"t":"I move smart, everywhere(go)"},{"s":65.45,"e":66.9,"t":"From Zavodskaya to skyline"},{"s":67.02,"e":69.2,"t":"One goal только — long time(cash)"},{"s":69.32,"e":71.14,"t":"No sleep, but big dreams(G19)"},{"s":71.26,"e":73.07,"t":"Whole squad in same scheme"},{"s":73.19,"e":75.0,"t":"Go! — когда шанс рядом"},{"s":75.12,"e":78.03,"t":"Damn! — мой звук,е мой флаг над районом"},{"s":78.15,"e":79.6,"t":"Cold nights, bright plans(go)"},{"s":79.72,"e":82.26,"t":"I don’t talk, I make bands(no cap)"},{"s":82.38,"e":83.83,"t":"City know my nickname"},{"s":83.95,"e":85.04,"t":"Заводская помнит flame"},{"s":85.16,"e":87.7,"t":"Damn! Я вхожу — это go mode(Заводская)"},{"s":87.82,"e":90.72,"t":"Киров на карте, район — Заводская, code(go mode)"},{"s":90.84,"e":93.38,"t":"G19 — это street-tag, not a gun(Киров)"},{"s":93.5,"e":96.41,"t":"Мой flow on fire, yeah, we don’t run(е)"},{"s":96.53,"e":98.7,"t":"Go, go, мы летим, no cap(go)"},{"s":98.82,"e":101.0,"t":"Свет фар, ночь, dirty map(no cap)"}];
+  let activeKaraokeLines=tranжiraLines;
   const karaokeOverlay=document.getElementById('karaokeOverlay'),karaokeStage=document.getElementById('karaokeStage'),karaokeProgress=document.getElementById('karaokeProgress'),karaokeCurrent=document.getElementById('karaokeCurrent'),karaokeDuration=document.getElementById('karaokeDuration'),karaokePlay=document.getElementById('karaokePlay');
   let karaokeActiveIndex=-1,karaokeSeeking=false;
   const enc=path=>encodeURI(path);
@@ -361,7 +363,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   function formatTime(value){const n=Math.max(0,Math.floor(value||0));return Math.floor(n/60)+':'+String(n%60).padStart(2,'0')}
   function renderKaraoke(){
     karaokeStage.replaceChildren();
-    karaokeLines.forEach((line,index)=>{
+    activeKaraokeLines.forEach((line,index)=>{
       const el=document.createElement('div');
       el.className='karaoke-line';
       el.textContent=line.t;
@@ -398,17 +400,17 @@ document.addEventListener('DOMContentLoaded',()=>{
     if(!karaokeSeeking)karaokeProgress.value=time;
     karaokeCurrent.textContent=formatTime(time);
     const isTранжира=(player.dataset.trackPath||'').includes('Транжира');
-    const duration=isTранжира?99.242:(Number.isFinite(player.duration)&&player.duration>0?player.duration:99.24);
+    const duration=isTранжира?99.242:(Number.isFinite(player.duration)&&player.duration>0?player.duration:101.22);
     karaokeProgress.max=duration;
     karaokeDuration.textContent=formatTime(duration);
 
     // Пока не началась первая фраза, показываем её в центре вместо пустого окна.
     let active=0;
-    for(let i=0;i<karaokeLines.length;i++){
-      if(time>=karaokeLines[i].s)active=i;
+    for(let i=0;i<activeKaraokeLines.length;i++){
+      if(time>=activeKaraokeLines[i].s)active=i;
       else break;
     }
-    if(player.ended)active=karaokeLines.length-1;
+    if(player.ended)active=activeKaraokeLines.length-1;
     if(active!==karaokeActiveIndex){
       const firstUpdate=karaokeActiveIndex===-1;
       karaokeActiveIndex=active;
@@ -423,6 +425,18 @@ document.addEventListener('DOMContentLoaded',()=>{
   }
   function setTrack(track,button){
     activeTrack=track;
+    activeKaraokeLines=track.name==='REAL TALK'?realTalkLines:tranжiraLines;
+    karaokeActiveIndex=-1;
+    renderKaraoke();
+    const meta=karaokeOverlay.querySelector('.karaoke-track-meta');
+    if(meta){
+      const cover=meta.querySelector('.karaoke-cover img');
+      const title=meta.querySelector('.karaoke-track-title h3');
+      const artist=meta.querySelector('.karaoke-track-title p');
+      if(cover){cover.src=enc(track.cover);cover.alt='Обложка '+track.name}
+      if(title)title.textContent=track.name;
+      if(artist)artist.textContent=track.artist;
+    }
     updateLockScreen(track);
     if(currentButton&&currentButton!==button)currentButton.textContent='СЛУШАТЬ';
     player.pause();
@@ -464,16 +478,17 @@ document.addEventListener('DOMContentLoaded',()=>{
   const moreTrack=document.getElementById('moreTrack'),moreMenu=document.getElementById('karaokeMoreMenu');
   moreTrack.addEventListener('click',()=>moreMenu.classList.toggle('open'));
   document.getElementById('copyTrackLink').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(location.href+'#release');document.getElementById('copyTrackLink').textContent='Ссылка скопирована'}catch(e){document.getElementById('copyTrackLink').textContent='Не удалось скопировать'}moreMenu.classList.remove('open')});
-  document.getElementById('openFullLyrics').addEventListener('click',()=>{moreMenu.classList.remove('open');closeKaraoke();document.getElementById('lyricsOverlay').classList.add('open')});
-  document.getElementById('shareTrack').addEventListener('click',async()=>{const shareData={title:'Транжира — Artemn4 feat. Bubrusuk',text:'Слушай «Транжира» — Artemn4 feat. Bubrusuk',url:location.href+'#release'};try{if(navigator.share)await navigator.share(shareData);else{await navigator.clipboard.writeText(shareData.url);alert('Ссылка скопирована')}}catch(e){}});
+  document.getElementById('openFullLyrics').addEventListener('click',()=>{moreMenu.classList.remove('open');closeKaraoke();const content=document.querySelector('#lyricsOverlay .lyrics-content');if(activeTrack&&activeTrack.name==='REAL TALK'){content.replaceChildren(...realTalkLines.map(line=>{const p=document.createElement('p');p.textContent=line.t;return p}))}else{content.innerHTML=originalLyricsHtml}document.getElementById('lyricsOverlay').classList.add('open')});
+  document.getElementById('shareTrack').addEventListener('click',async()=>{const shareData={title:(activeTrack?.name||'Транжира')+' — '+(activeTrack?.artist||'Artemn4 feat. Bubrusuk'),text:'Слушай «'+(activeTrack?.name||'Транжира')+'» — '+(activeTrack?.artist||'Artemn4 feat. Bubrusuk'),url:location.href+'#release'};try{if(navigator.share)await navigator.share(shareData);else{await navigator.clipboard.writeText(shareData.url);alert('Ссылка скопирована')}}catch(e){}});
   document.addEventListener('click',e=>{if(!e.target.closest('.karaoke-meta-actions')&&!e.target.closest('.karaoke-more-menu'))moreMenu.classList.remove('open')});
   function makeTrack(track,container){const card=document.createElement('div');card.className='track';const img=document.createElement('img');img.src=enc(track.cover);img.alt=track.name;img.loading='lazy';const info=document.createElement('div');info.className='track-info';const title=document.createElement('h3');title.textContent=track.name;const artist=document.createElement('p');artist.className='muted';artist.textContent=track.artist;info.append(title,artist);const actions=document.createElement('div');actions.className='track-actions';const button=document.createElement('button');button.textContent='СЛУШАТЬ';button.addEventListener('click',()=>{if(currentButton===button&&!player.paused){player.pause();button.textContent='СЛУШАТЬ';return}if(currentButton===button&&player.dataset.trackPath===track.audio){startCurrentTrack();return}setTrack(track,button);startCurrentTrack()});actions.append(button);
-    if(track.name==='Транжира'){const lyricsButton=document.createElement('button');lyricsButton.className='lyrics-button';lyricsButton.textContent='Т';lyricsButton.title='Открыть текст песни';lyricsButton.setAttribute('aria-label','Открыть текст песни');lyricsButton.addEventListener('click',()=>document.getElementById('lyricsOverlay').classList.add('open'));actions.append(lyricsButton);const karaokeButton=document.createElement('button');karaokeButton.className='lyrics-button';karaokeButton.textContent='♫';karaokeButton.title='Открыть караоке';karaokeButton.setAttribute('aria-label','Открыть караоке');karaokeButton.addEventListener('click',()=>openKaraoke(track,button));actions.append(karaokeButton)}card.append(img,info,actions);container.append(card)}
+    if(track.name==='Транжира'||track.name==='REAL TALK'){const lyricsButton=document.createElement('button');lyricsButton.className='lyrics-button';lyricsButton.textContent='Т';lyricsButton.title='Открыть текст песни';lyricsButton.setAttribute('aria-label','Открыть текст песни');lyricsButton.addEventListener('click',()=>{if(track.name==='REAL TALK'){const content=document.querySelector('#lyricsOverlay .lyrics-content');content.replaceChildren(...realTalkLines.map(line=>{const p=document.createElement('p');p.textContent=line.t;return p}))}else{document.querySelector('#lyricsOverlay .lyrics-content').innerHTML=originalLyricsHtml}document.getElementById('lyricsOverlay').classList.add('open')});actions.append(lyricsButton);const karaokeButton=document.createElement('button');karaokeButton.className='lyrics-button';karaokeButton.textContent='♫';karaokeButton.title='Открыть караоке';karaokeButton.setAttribute('aria-label','Открыть караоке');karaokeButton.addEventListener('click',()=>openKaraoke(track,button));actions.append(karaokeButton)}card.append(img,info,actions);container.append(card)}
   albumTracks.forEach(track=>makeTrack(track,document.getElementById('albumTrackList')));singles.forEach(track=>makeTrack(track,document.getElementById('singleTrackList')));
   document.getElementById('albumButton').addEventListener('click',()=>{const content=document.getElementById('albumTracks');content.classList.toggle('open');document.getElementById('albumButton').textContent=content.classList.contains('open')?'ЗАКРЫТЬ АЛЬБОМ':'ОТКРЫТЬ АЛЬБОМ'});
+  const originalLyricsHtml=document.querySelector('#lyricsOverlay .lyrics-content').innerHTML;
   const lyricsOverlay=document.getElementById('lyricsOverlay');document.getElementById('closeLyrics').addEventListener('click',()=>lyricsOverlay.classList.remove('open'));lyricsOverlay.addEventListener('click',e=>{if(e.target===lyricsOverlay)lyricsOverlay.classList.remove('open')});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'){lyricsOverlay.classList.remove('open');karaokeOverlay.classList.remove('open')}});
-  player.addEventListener('ended',()=>{if(currentButton)currentButton.textContent='СЛУШАТЬ';currentButton=null;nowPlaying.style.display='none';karaokePlay.textContent='▶';const last=karaokeStage.children[karaokeLines.length-1];if(last){karaokeStage.querySelectorAll('.karaoke-line').forEach((el,i)=>{el.classList.toggle('active',i===karaokeLines.length-1);el.classList.toggle('past',i<karaokeLines.length-1)});karaokeActiveIndex=karaokeLines.length-1;centerKaraokeLine(karaokeLines.length-1,'smooth');}});
+  player.addEventListener('ended',()=>{if(currentButton)currentButton.textContent='СЛУШАТЬ';currentButton=null;nowPlaying.style.display='none';karaokePlay.textContent='▶';const last=karaokeStage.children[activeKaraokeLines.length-1];if(last){karaokeStage.querySelectorAll('.karaoke-line').forEach((el,i)=>{el.classList.toggle('active',i===activeKaraokeLines.length-1);el.classList.toggle('past',i<activeKaraokeLines.length-1)});karaokeActiveIndex=activeKaraokeLines.length-1;centerKaraokeLine(activeKaraokeLines.length-1,'smooth');}});
   player.addEventListener('pause',()=>{if(currentButton&&player.currentTime>0)currentButton.textContent='СЛУШАТЬ'});player.addEventListener('play',()=>{if(currentButton)currentButton.textContent='ПАУЗА'});
   // Галерея фотографий
   const artistPhotos=['covers/artist-1.jpg','covers/artist-2.jpg','covers/artist-3.jpg'];let activePhoto=0;const artistPhoto=document.getElementById('artistPhoto'),galleryDots=document.getElementById('galleryDots');
