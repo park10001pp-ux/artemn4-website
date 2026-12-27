@@ -62,6 +62,17 @@
   background:#ffffff0b;
 }
 .karaoke-line.active:hover{background:#ffffff0b}
+
+/* На телефонах показываем две строки караоке, остальные плавно прокручиваются */
+@media(max-width:600px){
+  .karaoke-stage{
+    height:68px; min-height:68px; max-height:68px; flex:0 0 68px;
+    padding:5px 12px; gap:6px; justify-content:flex-start;
+    overflow-y:auto; scroll-behavior:smooth;
+  }
+  .karaoke-line{font-size:16px; line-height:1.35; padding:3px 6px; flex:0 0 auto;}
+}
+
 </style>
 </head>
 <body>
@@ -181,34 +192,28 @@ document.addEventListener('DOMContentLoaded',()=>{
     const time=player.currentTime||0;
     if(!karaokeSeeking)karaokeProgress.value=time;
     karaokeCurrent.textContent=formatTime(time);
-    const duration=Number.isFinite(player.duration)?player.duration:99;
+    const duration=Number.isFinite(player.duration)&&player.duration>0?player.duration:99.24;
     karaokeProgress.max=duration;
     karaokeDuration.textContent=formatTime(duration);
 
-    // Активной остаётся последняя начавшаяся строка — подсветка не мигает в паузах.
     let active=-1;
     for(let i=0;i<karaokeLines.length;i++){
       if(time>=karaokeLines[i].s)active=i;
       else break;
     }
-
     if(active!==karaokeActiveIndex){
       karaokeActiveIndex=active;
       [...karaokeStage.children].forEach((el,index)=>{
         el.classList.toggle('active',index===active);
         el.classList.toggle('past',active>=0&&index<active);
       });
-
-      // Прокручиваем только окно караоке, удерживая текущую строку ближе к центру.
-      if(active>=0){
+      if(active>=0 && active<karaokeLines.length-1){
         const line=karaokeStage.children[active];
-        const stageRect=karaokeStage.getBoundingClientRect();
-        const lineRect=line.getBoundingClientRect();
-        const target=karaokeStage.scrollTop+lineRect.top-stageRect.top-(karaokeStage.clientHeight-line.offsetHeight)*0.38;
-        karaokeStage.scrollTo({top:Math.max(0,target),behavior:'smooth'});
+        const target=Math.max(0,line.offsetTop-karaokeStage.offsetTop-karaokeStage.clientTop-5);
+        karaokeStage.scrollTo({top:target,behavior:'smooth'});
       }
     }
-    karaokePlay.textContent=player.paused?'ПРОДОЛЖИТЬ':'ПАУЗА';
+    karaokePlay.textContent=player.ended?'ПОВТОРИТЬ':(player.paused?'ПРОДОЛЖИТЬ':'ПАУЗА');
   }
   function setTrack(track,button){if(currentButton&&currentButton!==button)currentButton.textContent='СЛУШАТЬ';player.pause();player.src=enc(track.audio);player.load();currentButton=button;if(button)button.textContent='ЗАГРУЗКА...';playingName.textContent=track.name;nowPlaying.style.display='block'}
   function openKaraoke(track,button){const same=currentButton===button&&player.currentSrc&&decodeURI(player.currentSrc).endsWith(track.audio);if(!same){setTrack(track,button);player.currentTime=0}karaokeOverlay.classList.add('open');karaokeActiveIndex=-1;updateKaraoke();player.play().then(()=>{karaokePlay.textContent='ПАУЗА';if(currentButton)currentButton.textContent='ПАУЗА'}).catch(()=>{karaokePlay.textContent='ПРОДОЛЖИТЬ';alert('Не удалось запустить трек. Проверь имя аудиофайла и папку audio.')})}
@@ -222,7 +227,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   document.getElementById('albumButton').addEventListener('click',()=>{const content=document.getElementById('albumTracks');content.classList.toggle('open');document.getElementById('albumButton').textContent=content.classList.contains('open')?'ЗАКРЫТЬ АЛЬБОМ':'ОТКРЫТЬ АЛЬБОМ'});
   const lyricsOverlay=document.getElementById('lyricsOverlay');document.getElementById('closeLyrics').addEventListener('click',()=>lyricsOverlay.classList.remove('open'));lyricsOverlay.addEventListener('click',e=>{if(e.target===lyricsOverlay)lyricsOverlay.classList.remove('open')});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'){lyricsOverlay.classList.remove('open');karaokeOverlay.classList.remove('open')}});
-  player.addEventListener('ended',()=>{if(currentButton)currentButton.textContent='СЛУШАТЬ';currentButton=null;nowPlaying.style.display='none';karaokePlay.textContent='ПОВТОРИТЬ';karaokeActiveIndex=-1;[...karaokeStage.children].forEach(el=>el.classList.remove('active'))});
+  player.addEventListener('ended',()=>{if(currentButton)currentButton.textContent='СЛУШАТЬ';currentButton=null;nowPlaying.style.display='none';karaokePlay.textContent='ПОВТОРИТЬ';const last=karaokeStage.children[karaokeLines.length-1];if(last){last.classList.add('active');last.classList.remove('past');karaokeActiveIndex=karaokeLines.length-1;}});
   player.addEventListener('pause',()=>{if(currentButton&&player.currentTime>0)currentButton.textContent='СЛУШАТЬ'});player.addEventListener('play',()=>{if(currentButton)currentButton.textContent='ПАУЗА'});
   // Галерея фотографий
   const artistPhotos=['covers/artist-1.jpg','covers/artist-2.jpg','covers/artist-3.jpg'];let activePhoto=0;const artistPhoto=document.getElementById('artistPhoto'),galleryDots=document.getElementById('galleryDots');
